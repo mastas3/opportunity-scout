@@ -30,6 +30,14 @@ test('project examples are distinct from real network activity and privacy is ex
       assert.ok(markup.includes('aria-controls="'+stage+'"'))
       assert.ok(markup.includes('<article id="'+stage+'">'))
     }
+    assert.ok(markup.indexOf('id="examples"') < markup.indexOf('id="community"'))
+    assert.equal(markup.match(/loading="lazy"/g).length,2)
+    assert.ok(markup.includes('aria-pressed="true" aria-controls="build"'))
+    for (const stage of ['build','plan','grow']) {
+      const story=markup.split('<article id="'+stage+'">')[1].split('</article>')[0]
+      assert.ok(story.includes(stage+'.webp"') && story.includes('class="caption"'))
+      assert.match(story, /alt="[^"]+"/)
+    }
     assert.equal(markup.match(/aria-pressed="true"/g).length,1)
     assert.equal(markup.match(/class="tag">(Example|דוגמה) · /g).length,3)
     for (const empty of ['<p id="people" hidden></p>','<p id="activity" hidden></p>','<ul id="skills" hidden></ul>','<ul id="wanted" hidden></ul>']){
@@ -55,7 +63,7 @@ test('BizCupid explains the network, first customer, mutual consent and the no-m
     assert.ok(markup.includes("default-src 'none'") && markup.includes("style-src 'self'") && markup.includes("script-src 'self'"))
     assert.doesNotMatch(markup,/\sstyle=|<style|\son[a-z]+=/)
     const base = file === 'index.html' ? '' : '../'
-    for (const asset of ['pair.svg','letter.svg','hoopoe.webp','scout.css','scout.js']){
+    for (const asset of ['pair.svg','letter.svg','build.webp','plan.webp','grow.webp','scout.css','scout.js']){
       assert.ok(markup.includes('"'+base+asset))
     }
   }
@@ -86,7 +94,7 @@ test('every entry point starts a temporary network check and shows both sides of
       assert.ok(markup.includes('id="'+id+'"'))
     }
     const card = 'share-'+lang+'.png'
-    assert.ok(markup.includes('https://mastas3.github.io/opportunity-scout/'+card))
+    assert.ok(markup.includes('https://bizcupid.com/'+card))
     const png = readFileSync(new URL('../docs/'+card,import.meta.url))
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
   }

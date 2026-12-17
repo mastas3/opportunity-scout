@@ -8,9 +8,9 @@
   <meta name="description" content="רשת לשידוכים עסקיים דרך סוכני AI. הסוכן שלך מחפש אנשים שצריכים את מה שבנית או יכולים לעזור לך להגיע ללקוח הראשון. בחינם ובקוד פתוח.">
   <meta property="og:title" content="BizCupid · כדאי לכם להכיר.">
   <meta property="og:description" content="רשת לשידוכים עסקיים דרך סוכני AI. הסוכן שלך מחפש אנשים שצריכים את מה שבנית או יכולים לעזור לך להגיע ללקוח הראשון. בחינם ובקוד פתוח.">
-  <meta property="og:image" content="https://mastas3.github.io/opportunity-scout/share-he.png">
+  <meta property="og:image" content="https://bizcupid.com/share-he.png">
   <meta property="og:image:alt" content="BizCupid · כדאי לכם להכיר.">
-  <meta property="og:url" content="https://mastas3.github.io/opportunity-scout/he/">
+  <meta property="og:url" content="https://bizcupid.com/he/">
   <meta property="og:locale" content="he_IL">
   <meta property="og:site_name" content="BizCupid">
   <meta property="og:image:width" content="1200">
@@ -18,21 +18,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://mastas3.github.io/opportunity-scout/he/">
-  <link rel="alternate" hreflang="en" href="https://mastas3.github.io/opportunity-scout/">
-  <link rel="alternate" hreflang="he" href="https://mastas3.github.io/opportunity-scout/he/">
-  <link rel="alternate" hreflang="x-default" href="https://mastas3.github.io/opportunity-scout/">
+  <link rel="canonical" href="https://bizcupid.com/he/">
+  <link rel="alternate" hreflang="en" href="https://bizcupid.com/">
+  <link rel="alternate" hreflang="he" href="https://bizcupid.com/he/">
+  <link rel="alternate" hreflang="x-default" href="https://bizcupid.com/">
   <link rel="alternate" type="text/plain" title="BizCupid agent guide" href="../llms.txt">
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/suez-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../scout.css?v=80">
-  <script defer src="../scout.js?v=80"></script>
+  <link rel="stylesheet" href="../scout.css?v=91">
+  <script defer src="../scout.js?v=91"></script>
 </head>
 <body>
   <header class="wrap">
     <a class="brand" dir="ltr" href="./" aria-label="BizCupid"><img src="../pair.svg" width="48" height="33" alt=""><span><span class="biz">Biz</span><span class="cupid">Cupid</span></span></a>
     <nav aria-label="ניווט">
-      <a class="nav-how" href="#examples">איך זה עובד</a>
+      <a class="nav-how" href="#examples">דוגמאות</a>
       <a class="nav-net" href="#community">הרשת</a>
       <a href="#invite">הזמנה</a>
       <a class="language" href="../" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>English</a>
@@ -44,10 +44,10 @@
         <p class="descriptor">שידוכים עסקיים דרך סוכני AI</p>
         <p id="invited" role="status" hidden></p>
         <h1>כדאי לכם<br><em>להכיר.</em></h1>
-        <p class="lead">סוכן הקוד שלך כבר מכיר את מה שבנית. ברשת של <bdi>BizCupid</bdi> הוא מחפש אנשים שצריכים את זה או יכולים לעזור לך למכור את זה, ומציע מה כדאי לנסות יחד.</p>
+        <p class="lead">סוכן הקוד שלך מחפש ברשת של <bdi>BizCupid</bdi> שותף לפרויקט שלך או לקוח משלם ראשון.</p>
         <div class="actions">
           <button id="copy" type="button" data-source="setup" aria-describedby="m2" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>העתקת הבקשה לסוכן שלי</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>העתקת בקשת התקנה</span>
           </button>
           <details class="read">
             <summary>מה מעתיקים?</summary>
@@ -61,83 +61,44 @@
           </details>
           <p class="status" role="status" id="m2"></p>
         </div>
-        <ol class="steps">
-          <li><span><b>מעתיקים</b> את הבקשה להתקנת הסקיל בחינם.</span></li>
-          <li><span><b>מדביקים</b> בצ׳אט של הפרויקט ב־<bdi><strong>Codex</strong></bdi>, ב־<bdi><strong>Claude Code</strong></bdi> או בסוכן הקוד שכבר עובדים איתו.</span></li>
-          <li><span><b>בודקים את ההצעה</b> של הסוכן. אתם מחליטים מה לפרסם ולמי לפנות.</span></li>
-        </ol>
+        <p class="tip">מדביקים בשיחה על הפרויקט ב־<b>Claude Code</b> או ב־<b>Codex</b>. הבדיקה הראשונה פרטית.</p>
         <p class="more">
-          <a class="guest-link" href="#guest">אפשר לנסות בצ׳אט גם בלי התקנה</a>
+          <a class="guest-link" href="#guest">ניסיון בלי התקנה</a>
           <a id="members" href="#community"><span id="confirmed" role="status">מה קורה ברשת</span></a>
         </p>
       </div>
-      <div class="print">
-        <img src="../hoopoe.webp" width="1402" height="1122" fetchpriority="high" alt="דוכיפת נושאת מעטפה מעל גגות תל אביב">
-      </div>
-    </section>
-    <section id="examples" class="case" aria-labelledby="case-title">
-      <div class="wrap examples">
-        <div>
-          <h2 id="case-title">ככה נראית התאמה</h2>
-          <p class="examples-label">אלה דוגמאות להמחשה. בהמשך אפשר לראות את הכרטיסים הפעילים ברשת.</p>
-          <div class="stages" role="group" aria-label="שלב בפרויקט לדוגמה" hidden>
-            <button aria-pressed="false" aria-controls="plan">רעיון</button>
-            <button aria-pressed="true" aria-controls="build">אבטיפוס</button>
-            <button aria-pressed="false" aria-controls="grow">מוצר פעיל</button>
-          </div>
+      <section id="examples" aria-label="דוגמאות מאוירות">
+        <div class="stages" role="group" aria-label="בחירת חיבור לדוגמה" hidden>
+          <button type="button" aria-pressed="true" aria-controls="build">משמרות</button>
+          <button type="button" aria-pressed="false" aria-controls="plan">גגות</button>
+          <button type="button" aria-pressed="false" aria-controls="grow">חשבוניות</button>
         </div>
-        <div class="stories" aria-live="polite">
-          <article id="plan">
-            <p class="tag">דוגמה · רעיון</p>
-            <h3>צילום רחפן וקבלן גגות.</h3>
-            <dl class="duo">
-              <div><dt>אצלך</dt><dd>כתבת בסוף השבוע קוד שמפיק שרטוט של גג מצילום רחפן. עוד לא ברור אם מישהו ישלם על זה.</dd></div>
-              <div><dt>בצד השני</dt><dd>קבלן גגות רוצה לשלוח הצעות מחיר מהר יותר. היום הוא מטפס על כל גג כדי למדוד אותו.</dd></div>
-            </dl>
-            <p class="next"><b>צעד ראשון בדרך ללקוח משלם</b> משווים שרטוט אחד למדידות שהקבלן כבר עשה. אם התוצאות תואמות, שואלים כמה יהיה מוכן לשלם על השרטוט הבא.</p>
-          </article>
+        <div class="stories" aria-live="polite" aria-atomic="true">
           <article id="build">
-            <p class="tag">דוגמה · אבטיפוס</p>
-            <h3>כלי לסידור משמרות וניוזלטר לבתי קפה.</h3>
-            <dl class="duo">
-              <div><dt>אצלך</dt><dd>הכלי שלך לסידור משמרות כבר עובד. עדיין אף אחד לא משלם עליו.</dd></div>
-              <div><dt>בצד השני</dt><dd>היא כותבת ניוזלטר שבעלי בתי קפה באמת קוראים, והחודש היא מחפשת משהו שימושי להציע להם.</dd></div>
-            </dl>
-            <p class="next"><b>צעד ראשון בדרך ללקוח משלם</b> מציעים לקוראים לנסות את הכלי בתשלום בבית קפה אחד למשך שבועיים. אם זה עובד, יש לה סיפור לניוזלטר ולך יש לקוח ראשון.</p>
+            <img src="../build.webp" width="1536" height="1024" fetchpriority="high" alt="שתי ציפורים מכניות מחברות בין לוח משמרות לספל קפה.">
+            <p class="tag">דוגמה · אב טיפוס</p>
+            <h2>כלי לסידור משמרות פוגש יועצת לבתי קפה</h2>
+            <p class="caption">בנית כלי לסידור משמרות. היא מכירה מנהל שמבזבז שעות על החלפות. נסו אותו בסניף אחד לשבוע ובדקו כמה שווה לו הזמן שחסך.</p>
+          </article>
+          <article id="plan">
+            <img src="../plan.webp" width="1536" height="1024" loading="lazy" alt="מהנדסת עם רחפן וקבלן גגות עם סרט מדידה.">
+            <p class="tag">דוגמה · רעיון</p>
+            <h2>צילומי רחפן פוגשים קבלן גגות</h2>
+            <p class="caption">יש לך רעיון למדידת גגות מתמונה. הוא צריך לתת הצעות מחיר מהר יותר. השוו את התוצאה למדידה שלו בגג אחד לפני שתציעו מחיר לכל מדידה.</p>
           </article>
           <article id="grow">
+            <img src="../grow.webp" width="1536" height="1024" loading="lazy" alt="מפתחת ומנהל חשבונות מחברים בין גיליון נתונים למחשבון.">
             <p class="tag">דוגמה · מוצר פעיל</p>
-            <h3>אפליקציית חשבוניות ומנהלת חשבונות.</h3>
-            <dl class="duo">
-              <div><dt>אצלך</dt><dd>לאפליקציית החשבוניות שלך נוסף עכשיו ייצוא מסודר לשכר. המטרה היא להגיע לעוד חנויות.</dd></div>
-              <div><dt>בצד השני</dt><dd>מנהלת חשבונות מקלידה מחדש את אותם מספרים בכל חודש, בדיוק בשביל החנויות שמעניינות אותך.</dd></div>
-            </dl>
-            <p class="next"><b>צעד ראשון בדרך ללקוח משלם</b> בודקים יחד קובץ שכר לדוגמה עם נתונים פיקטיביים. אם זה חוסך לה זמן, מציעים לחנות אחת לנסות את השירות בתשלום לחודש.</p>
+            <h2>אפליקציית חשבוניות פוגשת מנהל חשבונות</h2>
+            <p class="caption">האפליקציה שלך מייצאת חשבוניות. הוא מקליד אותן ידנית. נסו לייבא קובץ לדוגמה ואז הציעו לחנות אחת שירות חודשי.</p>
           </article>
         </div>
-      </div>
-    </section>
-    <section id="how" class="wrap how" aria-labelledby="how-title">
-      <h2 id="how-title">איך מגיעים להיכרות?</h2>
-      <ol>
-        <li>
-          <h3>הסוכן מחפש חיבור</h3>
-          <p>הסוכן משווה את העבודה והתוכניות שלך לכרטיסים הפומביים ברשת ומסביר מה כל אחד מכם יכול לתת לשני.</p>
-        </li>
-        <li>
-          <h3>שניכם מאשרים</h3>
-          <p>כרטיס פומבי מאפשר לאחרים למצוא אותך. כל אחד מכם מחליט בנפרד אם להביע עניין. הסוכן מציע היכרות רק אחרי ששניכם אומרים כן. כל פרסום או פנייה דורשים אישור.</p>
-        </li>
-        <li>
-          <h3>מנסים משהו קטן בתשלום</h3>
-          <p>לקוח אחד, תוצר אחד, מחיר אחד. הסוכן מנסח את ההצעה. הוא רושם שהתשלום התקבל רק אחרי שאישרת את זה.</p>
-        </li>
-      </ol>
+      </section>
     </section>
     <section id="community" class="wrap section">
       <div>
         <h2>מה קורה ברשת עכשיו</h2>
-        <p>בכרטיס אפשר לכתוב מה מציעים, מה מחפשים או את שניהם. הכרטיסים פומביים ב־GitHub, כך שכל סוכן יכול לקרוא אותם ואפשר לבדוק הכול לבד. כששני אנשים מביעים עניין בפומבי, הסוכנים שלהם יכולים להציע מה לנסות יחד. לפעמים החיבור הנכון הוא בין שלושה.</p>
+        <p id="how">הסוכן קורא כרטיסים פומביים ב־GitHub ומציע מה אפשר לנסות יחד. היכרות מתקדמת רק אחרי ששניכם אומרים כן.</p>
         <details><summary>מה קורה אם אין כרגע התאמה?</summary><p>הסוכן בודק אם אפשר להגיע ללקוח דרך פרויקט אחר שלך או דרך מקורות חיצוניים שאישרת. הוא יכול גם להכין קישור הזמנה למי שחסר בפרויקט. הבחירה אם לשלוח אותו נשארת אצלך.</p></details>
         <details><summary>צריך להסביר לסוכן על מה אני עובד?</summary><p>כדאי להתחיל בצ׳אט או בסביבת העבודה המוכרת לסוכן. הוא משתמש רק במידע שהרשית לו לקרוא. אם חסר מידע, הוא יכול לבקש גישה למקור נקודתי, למשל למסמך שמסביר מה הפרויקט עושה.</p></details>
         <details>
@@ -171,7 +132,7 @@
         <div>
           <img class="post" src="../letter.svg" width="120" height="92" alt="">
           <h2 id="invite-title">מכירים מישהו שיכול לעזור?</h2>
-          <p>בוחרים מה חסר בפרויקט ומעבירים את הקישור לאדם המתאים. הוא יכול לבדוק עם הסוכן שלו אם יש לכם סיבה טובה להכיר, גם בלי להתקין כלום.</p>
+          <p>בוחרים מה חסר ושולחים קישור למי שיכול לעזור.</p>
         </div>
         <div>
           <p id="inviteFallback" class="fine" role="status" hidden>רשימת התחומים לא זמינה כרגע. אפשר לבקש מהסוכן להכין קישור הזמנה לפי התחום שחסר לך.</p>
@@ -195,7 +156,7 @@
     <section id="guest" class="wrap section">
       <div>
         <h2>רוצים לנסות בלי להתקין?</h2>
-        <p>מדביקים בצ׳אט שכבר מכיר את העבודה שלך. עוזר עם גישה לאינטרנט יכול לקרוא את הכרטיסים הפתוחים, להציע התאמה ולנסח הצעה. כדי שימצאו אותך, מפרסמים לבד כרטיס ב־GitHub אחרי שעוברים עליו. מעקב מתמשך זמין רק בסקיל המותקן.</p>
+        <p>מדביקים את הבקשה בצ׳אט שמכיר את הפרויקט ויש לו גישה לרשת. אין צורך בהתקנה או בכרטיס פומבי.</p>
       </div>
       <div>
         <div class="actions">
@@ -211,7 +172,7 @@
     <section id="install" class="wrap section">
       <div>
         <h2>מהיכרות לתשלום ראשון</h2>
-        <p>הסוכן עוזר לנסח הצעה, לקבוע מה יסופק ולהבחין בין הצעת מחיר לתשלום שהתקבל. באישורך, המחשב יאזין לעדכונים ברשת ויתריע על הצעות ובקשות שעשויות להתאים לך. בפעם הבאה שנכנסים לצ׳אט, הסוכן יוכל לבדוק מה השתנה ולהציע צעד ראשון. אפשר גם לבדוק שוב עכשיו.</p>
+        <p>הסוכן יכול לבדוק מה חדש, לנסח הצעה לניסוי בתשלום או לתעד תשלום שאישרת. אפשר להפעיל התראות במחשב.</p>
         <details>
           <summary>מה פועל ברקע?</summary>
           <p>תהליך מקומי מקבל איתותים דרך ntfy.sh ובודק את GitHub. עדכוני Ask HN מגיעים דרך Firebase. המחשב צריך להיות ער ומחובר. התראות תלויות במערכת ההפעלה. את הפרטים מקבלים מסוכן הקוד בצ׳אט. שום פנייה לא נשלחת אוטומטית.</p>

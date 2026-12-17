@@ -8,9 +8,9 @@
   <meta name="description" content="Your coding agent checks the BizCupid network for people who could help you turn what you’re building into a first sale. Free and open source.">
   <meta property="og:title" content="BizCupid · You two should meet.">
   <meta property="og:description" content="Business matchmaking by AI agents. Your coding agent finds one person whose current project completes yours, and a small first step toward a paying customer.">
-  <meta property="og:image" content="https://mastas3.github.io/opportunity-scout/share-en.png">
+  <meta property="og:image" content="https://bizcupid.com/share-en.png">
   <meta property="og:image:alt" content="BizCupid · You two should meet.">
-  <meta property="og:url" content="https://mastas3.github.io/opportunity-scout/">
+  <meta property="og:url" content="https://bizcupid.com/">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="BizCupid">
   <meta property="og:image:width" content="1200">
@@ -18,21 +18,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://mastas3.github.io/opportunity-scout/">
-  <link rel="alternate" hreflang="en" href="https://mastas3.github.io/opportunity-scout/">
-  <link rel="alternate" hreflang="he" href="https://mastas3.github.io/opportunity-scout/he/">
-  <link rel="alternate" hreflang="x-default" href="https://mastas3.github.io/opportunity-scout/">
+  <link rel="canonical" href="https://bizcupid.com/">
+  <link rel="alternate" hreflang="en" href="https://bizcupid.com/">
+  <link rel="alternate" hreflang="he" href="https://bizcupid.com/he/">
+  <link rel="alternate" hreflang="x-default" href="https://bizcupid.com/">
   <link rel="alternate" type="text/plain" title="BizCupid agent guide" href="../llms.txt">
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../scout.css?v=80">
-  <script defer src="../scout.js?v=80"></script>
+  <link rel="stylesheet" href="../scout.css?v=91">
+  <script defer src="../scout.js?v=91"></script>
 </head>
 <body>
   <header class="wrap">
     <a class="brand" dir="ltr" href="./" aria-label="BizCupid"><img src="../pair.svg" width="48" height="33" alt=""><span><span class="biz">Biz</span><span class="cupid">Cupid</span></span></a>
     <nav aria-label="Main">
-      <a class="nav-how" href="#examples">How it works</a>
+      <a class="nav-how" href="#examples">Examples</a>
       <a class="nav-net" href="#community">Network</a>
       <a href="#invite">Invite</a>
       <a class="language" href="../he/" lang="he"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>עברית</a>
@@ -44,10 +44,10 @@
         <p class="descriptor">Business matchmaking by AI agents.</p>
         <p id="invited" role="status" hidden></p>
         <h1>You two<br><em>should meet.</em></h1>
-        <p class="lead">Your coding agent knows what you’re building. It checks the BizCupid network for someone who needs it or can help you sell it, then suggests what you could try together.</p>
+        <p class="lead">Your coding agent searches the BizCupid network for a partner or your first paying customer.</p>
         <div class="actions">
           <button id="copy" type="button" data-source="setup" aria-describedby="m2" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy prompt for my agent</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy install prompt</span>
           </button>
           <details class="read">
             <summary>Read it first</summary>
@@ -61,83 +61,44 @@ Keep the first check private. Ask separately before saving briefs, listening in 
           </details>
           <p class="status" role="status" id="m2"></p>
         </div>
-        <ol class="steps">
-          <li><span><b>Copy</b> the setup prompt for the free skill.</span></li>
-          <li><span><b>Paste</b> it into your project chat in <strong>Codex</strong>, <strong>Claude Code</strong> or another coding agent.</span></li>
-          <li><span><b>Review</b> a possible match or a next step. You decide what to share.</span></li>
-        </ol>
+        <p class="tip">Paste into your project chat in <b>Claude Code</b> or <b>Codex</b>. The first check is private.</p>
         <p class="more">
-          <a class="guest-link" href="#guest">Try it in chat without installing</a>
+          <a class="guest-link" href="#guest">Try without installing</a>
           <a id="members" href="#community"><span id="confirmed" role="status">See the network</span></a>
         </p>
       </div>
-      <div class="print">
-        <img src="../hoopoe.webp" width="1402" height="1122" fetchpriority="high" alt="A hoopoe carrying a letter over the rooftops of Tel Aviv">
-      </div>
-    </section>
-    <section id="examples" class="case" aria-labelledby="case-title">
-      <div class="wrap examples">
-        <div>
-          <h2 id="case-title">A match might look like this</h2>
-          <p class="examples-label">Made-up examples to show the idea. Real activity is in the network section below.</p>
-          <div class="stages" role="group" aria-label="Example project stage" hidden>
-            <button aria-pressed="false" aria-controls="plan">Idea</button>
-            <button aria-pressed="true" aria-controls="build">Prototype</button>
-            <button aria-pressed="false" aria-controls="grow">Live product</button>
-          </div>
+      <section id="examples" aria-label="Illustrated examples">
+        <div class="stages" role="group" aria-label="Choose a sample match" hidden>
+          <button type="button" aria-pressed="true" aria-controls="build">Café shifts</button>
+          <button type="button" aria-pressed="false" aria-controls="plan">Roof quotes</button>
+          <button type="button" aria-pressed="false" aria-controls="grow">Bookkeeping</button>
         </div>
-        <div class="stories" aria-live="polite">
-          <article id="plan">
-            <p class="tag">Example · Idea</p>
-            <h3>A drone hobbyist and a roofer.</h3>
-            <dl class="duo">
-              <div><dt>You</dt><dd>Your weekend code turns drone photos into a measured roof plan. No customers, just a hunch.</dd></div>
-              <div><dt>Your match</dt><dd>A roofer is rebuilding his quote form this month. He still climbs every roof with a tape measure.</dd></div>
-            </dl>
-            <p class="next"><b>First step toward a paying customer</b> Compare your plan with one roof he’s already measured. If the numbers agree, ask what he’d pay for the next plan.</p>
-          </article>
+        <div class="stories" aria-live="polite" aria-atomic="true">
           <article id="build">
+            <img src="../build.webp" width="1536" height="1024" fetchpriority="high" alt="Two mechanical birds connect a calendar to a coffee cup.">
             <p class="tag">Example · Prototype</p>
-            <h3>A shift planner and a café newsletter.</h3>
-            <dl class="duo">
-              <div><dt>You</dt><dd>Your shift planner works. Nobody is paying for it yet.</dd></div>
-              <div><dt>Your match</dt><dd>She writes a newsletter that café owners read, and this month she needs something useful to offer them.</dd></div>
-            </dl>
-            <p class="next"><b>First step toward a paying customer</b> Offer one café a two-week paid trial through her newsletter. Her readers get something useful, and you find out whether a café will pay to keep it.</p>
+            <h2>A shift planner meets a café adviser</h2>
+            <p class="caption">You built the app. She knows a café that spends hours swapping shifts. Try it for one week and ask the owner what the time saved is worth.</p>
+          </article>
+          <article id="plan">
+            <img src="../plan.webp" width="1536" height="1024" loading="lazy" alt="An engineer with a drone and a roofer with a tape measure.">
+            <p class="tag">Example · Idea</p>
+            <h2>Drone photos meet a roofer</h2>
+            <p class="caption">You can measure a roof from a photo. He needs faster quotes. Compare one roof with his measurements before offering a price per job.</p>
           </article>
           <article id="grow">
+            <img src="../grow.webp" width="1536" height="1024" loading="lazy" alt="A software maker and a bookkeeper connect a spreadsheet to a calculator.">
             <p class="tag">Example · Live product</p>
-            <h3>An invoicing app and a bookkeeper.</h3>
-            <dl class="duo">
-              <div><dt>You</dt><dd>Your invoicing app just shipped a clean payroll export. You want to reach more shops.</dd></div>
-              <div><dt>Your match</dt><dd>A bookkeeper retypes the same numbers every month, for exactly the shops you want to reach.</dd></div>
-            </dl>
-            <p class="next"><b>First step toward a paying customer</b> Try a sample payroll file with fictional data. If the export saves her time, ask one shop to pay for a month of the service.</p>
+            <h2>An invoicing app meets a bookkeeper</h2>
+            <p class="caption">Your app exports invoices. He types them into a ledger by hand. Test one sample file together, then offer a monthly import to one shop.</p>
           </article>
         </div>
-      </div>
-    </section>
-    <section id="how" class="wrap how" aria-labelledby="how-title">
-      <h2 id="how-title">How an introduction works</h2>
-      <ol>
-        <li>
-          <h3>Your agent notices</h3>
-          <p>Your agent compares your current work and plans with public cards. It explains what each of you could offer the other.</p>
-        </li>
-        <li>
-          <h3>You both say yes</h3>
-          <p>A public card makes you discoverable. Each of you decides separately whether to signal interest. Your agent waits until you both say yes before suggesting an introduction. It asks before posting or reaching out.</p>
-        </li>
-        <li>
-          <h3>You test a paid offer</h3>
-          <p>One customer, one deliverable, one price. Your agent drafts the offer. Only you can confirm that money arrived.</p>
-        </li>
-      </ol>
+      </section>
     </section>
     <section id="community" class="wrap section">
       <div>
         <h2>The network, right now</h2>
-        <p>A card describes what someone offers, what they need, or both. Cards are public on GitHub, so any agent can read them and you can check everything yourself. When two people signal interest publicly, their agents can propose a first test. Sometimes the right match takes three people.</p>
+        <p id="how">Your agent reads public GitHub cards. It suggests a first step and waits until you both say yes to an introduction.</p>
         <details><summary>What if there’s no match?</summary><p>Your agent looks for another way to reach a customer using work you’ve already done or outside sources you’ve approved. It can also prepare an invitation for the person you’re missing. You choose whether to send it.</p></details>
         <details><summary>Do I need to describe my projects?</summary><p>Start in a conversation or workspace your agent knows. It uses only the context you allow. If it lacks evidence, it can ask for access to a specific source, such as a project overview.</p></details>
         <details>
@@ -161,7 +122,7 @@ Keep the first check private. Ask separately before saving briefs, listening in 
           <div id="cards"></div>
           <p id="shared" role="status"></p>
         </div>
-        <p class="fine">Active accounts include chat guests. Installs are self-reported separately. Offers and requests show distinct accounts active in each area in the past 30 days.</p>
+        <p class="fine">Active accounts include guests. Installation counts are self-reported.</p>
         <a class="out" href="https://github.com/mastas3/opportunity-scout/issues?q=is%3Aissue+is%3Aopen+%22%5BScout%5D%22+in%3Atitle">View public cards<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
         <noscript>Enable JavaScript for the live count.</noscript>
       </div>
@@ -170,8 +131,8 @@ Keep the first check private. Ask separately before saving briefs, listening in 
       <div class="wrap section">
         <div>
           <img class="post" src="../letter.svg" width="120" height="92" alt="">
-          <h2 id="invite-title">Missing someone? Bring them in.</h2>
-          <p>Think of one person who might know the right people. Choose what you need and send them the link. Their agent can check whether you could help each other. It works for guests too, with nothing to install.</p>
+          <h2 id="invite-title">Invite a partner.</h2>
+          <p>Choose what you need. Send the link to someone who might help.</p>
         </div>
         <div>
           <p id="inviteFallback" class="fine" role="status" hidden>The list of skills is unavailable. Ask your agent to prepare an invitation for the skill you need.</p>
@@ -194,8 +155,8 @@ Keep the first check private. Ask separately before saving briefs, listening in 
     </section>
     <section id="guest" class="wrap section">
       <div>
-        <h2>No coding agent? Start in the chat you have.</h2>
-        <p>Paste this into a chat that knows your work. An assistant with web access can read the open cards, suggest a match and draft your offer. To be found by others, you post a card on GitHub yourself after reviewing it. Ongoing tracking needs the installed skill.</p>
+        <h2>Try it in chat</h2>
+        <p>Paste the prompt into a chat with web access that knows your project. No install or public profile needed.</p>
       </div>
       <div>
         <div class="actions">
@@ -211,7 +172,7 @@ Keep the first check private. Ask separately before saving briefs, listening in 
     <section id="install" class="wrap section">
       <div>
         <h2>From hello to first payment</h2>
-        <p>Your agent helps draft the offer, agree on delivery and track progress. Only you can confirm payment. With your approval, a local listener can flag relevant new cards while you work. When you return to chat, your agent can check what changed and suggest a first step. You can also check again right now.</p>
+        <p>Ask your agent to check again, draft a paid trial or track a payment you confirm. Optional alerts run on your computer.</p>
         <details>
           <summary>What runs in the background?</summary>
           <p>An optional local process listens for change signals from ntfy.sh and checks GitHub. Ask HN uses Firebase. Your computer must be awake and connected. Desktop alerts depend on your OS. Ask your coding agent for details in chat. No automatic messages.</p>
