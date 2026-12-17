@@ -30,6 +30,7 @@ SOURCES = ("github", "ask", "hiring")
 NETWORK = "https://api.github.com/repos/mastas3/opportunity-scout/issues"
 PUBLIC = "https://github.com/mastas3/opportunity-scout/issues/"
 PREFIX = "[Scout] Installed"
+GUEST = "[Scout] Joined"
 HN = "https://hn.algolia.com/api/v1/search_by_date"
 GH = "https://api.github.com/search/issues"
 PAUSE = "Scout is paused. No searches were made."
@@ -272,7 +273,7 @@ def client():
 def fetch(base, params):
     req = urllib.request.Request(
         base + "?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": "Opportunity-Scout/0.7", "Accept": "application/json"},
+        headers={"User-Agent": "Opportunity-Scout/0.7.1", "Accept": "application/json"},
     )
     with client().open(req, timeout=12) as response:
         data = response.read(3_000_001)
@@ -479,8 +480,10 @@ def listener_status(db):
     return state
 
 
-def card(kind, category=None, message="", need=None):
+def card(kind, category=None, message="", need=None, guest=False):
     """Build an exact, local preview. No POST or credential handling."""
+    if type(guest) is not bool or (guest and kind == "installed"):
+        raise ValueError("A guest card requires an offer or request.")
     if kind == "project":
         if not isinstance(need, str) or need not in CATALOG:
             raise ValueError("Specify what the project needs.")
@@ -504,7 +507,7 @@ def card(kind, category=None, message="", need=None):
         )
     if re.search(r"[@<>/]|https?:|www[.]|\d{5}|[a-z0-9]{30}", message, re.I):
         raise ValueError("Omit links, contact details and identifiers.")
-    title = PREFIX + " · " + kind + " · " + category
+    title = (GUEST if guest else PREFIX) + " · " + kind + " · " + category
     if kind == "project":
         title += " · " + need
     return {"title": title, "body": message}
@@ -551,7 +554,7 @@ def network_cards(read, now):
             parts = (item.get("title") or "").split(" · ")
             if (
                 len(parts) not in (3, 4)
-                or parts[0] != PREFIX
+                or parts[0] not in (PREFIX, GUEST)
                 or item.get("locked")
                 or parts[1] not in ("project", "offer", "need")
             ):
@@ -1713,6 +1716,7 @@ def main():
                 "category",
                 "message",
                 "need",
+                "guest",
             }:
                 raise ValueError(
                     "Expected kind, category, message and optional project need."
@@ -1722,6 +1726,7 @@ def main():
                 data.get("category"),
                 data.get("message", ""),
                 data.get("need"),
+                data.get("guest", False),
             )
         elif cmd == "explore":
             result = explore(db)

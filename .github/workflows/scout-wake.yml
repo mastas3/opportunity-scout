@@ -7,7 +7,11 @@ on:
 permissions: {}
 jobs:
   wake:
-    if: startsWith(github.event.issue.title, '[Scout] Installed') || startsWith(github.event.changes.title.from, '[Scout] Installed')
+    if: >-
+      startsWith(github.event.issue.title, '[Scout] Installed') ||
+      startsWith(github.event.changes.title.from, '[Scout] Installed') ||
+      startsWith(github.event.issue.title, '[Scout] Joined') ||
+      startsWith(github.event.changes.title.from, '[Scout] Joined')
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:

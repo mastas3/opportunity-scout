@@ -136,6 +136,26 @@ class Exchange(unittest.TestCase):
         self.rows[1]["user"]["id"] = 2
         self.assertEqual(run(brief()), [])
 
+    def test_guests_are_discoverable_without_claiming_installation(self):
+        guest = s.card(
+            "project",
+            "distribution",
+            "I can reach retail shops.",
+            "automation",
+            guest=True,
+        )
+        self.assertEqual(
+            guest["title"], "[Scout] Joined · project · distribution · automation"
+        )
+        self.rows[1].update(guest)
+        result = s.discover(self.a, [brief()], True, self.feed, now)
+        self.assertEqual(result["candidates"][0]["url"], s.PUBLIC + "2")
+        for g in ("yes", None, 1):
+            with self.assertRaises(ValueError):
+                s.card("offer", "web", "Can test web apps", guest=g)
+        with self.assertRaises(ValueError):
+            s.card("installed", guest=True)
+
     def test_share_never_embeds_free_text(self):
         self.assertTrue(
             s.invite("games", "events")["he"].endswith("/he/#pair-games-events")
