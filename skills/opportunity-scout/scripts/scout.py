@@ -59,7 +59,7 @@ def put(db, key, value):
     db.execute("INSERT OR REPLACE INTO settings VALUES(?,?)", (key, json.dumps(value)))
 
 
-def save_project(db, data):
+def validate_project(data):
     """One private brief per project. Never derive public search terms or cards from it."""
     fields = {
         "id",
@@ -109,6 +109,10 @@ def save_project(db, data):
             raise ValueError("Use up to eight category codes or private context terms.")
     if not data["need"] and not data["offer"]:
         raise ValueError("Include at least one gap or contribution category.")
+
+
+def save_project(db, data):
+    validate_project(data)
     key = data["id"]
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -267,7 +271,7 @@ def client():
 def fetch(base, params):
     req = urllib.request.Request(
         base + "?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": "Opportunity-Scout/0.5", "Accept": "application/json"},
+        headers={"User-Agent": "Opportunity-Scout/0.6", "Accept": "application/json"},
     )
     with client().open(req, timeout=12) as response:
         data = response.read(3_000_001)
@@ -576,6 +580,109 @@ def network_cards(read, now):
         if len(items) < 100:
             return cards, False
     return cards, True
+
+
+def discover(db, briefs, network=False, read=fetch, now=None):
+    """Ground an agent's one-time assessment without saving it or changing a listener."""
+    if not isinstance(briefs, list) or not 1 <= len(briefs) <= 12:
+        raise ValueError("Send 1–12 inferred briefs as a JSON array on stdin.")
+    projects = {}
+    for brief in briefs:
+        validate_project(brief)
+        if brief["id"] in projects:
+            raise ValueError("Use a separate local alias for each project.")
+        projects[brief["id"]] = brief
+
+    gaps = {}
+    reuse = []
+    for alias, project in projects.items():
+        for need in set(project["need"]):
+            gaps.setdefault(need, []).append(alias)
+        for other, source in projects.items():
+            if alias == other or source["stage"] == "planned":
+                continue
+            overlap = sorted(set(source["offer"]).intersection(project["need"]))
+            if overlap:
+                reuse.append(
+                    {"from": other, "to": alias, "possible_capabilities": overlap}
+                )
+
+    result = {
+        "shared_needs": {k: v for k, v in sorted(gaps.items()) if len(v) > 1},
+        "possible_reuse": reuse,
+        "network": "off",
+        "candidates": [],
+        "adjacent": [],
+        "partial": False,
+    }
+    if not network:
+        return result
+    gen = get(db, "generation", 0)
+    if get(db, "paused", False):
+        return {**result, "network": "paused"}
+    config = get(db, "config", {})
+    if config and "network" not in config.get("sources", []):
+        return {**result, "network": "disabled"}
+    now = int(time.time()) if now is None else now
+    try:
+        cards, partial = network_cards(read, now)
+    except (
+        ValueError,
+        OSError,
+        http.client.HTTPException,
+        AttributeError,
+        TypeError,
+        KeyError,
+    ):
+        return {**result, "network": "unavailable"}
+    if get(db, "generation", 0) != gen or get(db, "paused", False):
+        return {**result, "network": "cancelled"}
+    known = {
+        row[0]
+        for row in db.execute(
+            "SELECT url FROM leads WHERE source='network' AND state IN ('passed','shown','saved')"
+        )
+    }
+    ranked, adjacent = [], []
+    for number, (author, kind, categories, message, updated, _) in cards.items():
+        url = PUBLIC + str(number)
+        if (
+            author == config.get("my_id")
+            or url in known
+            or not now - 30 * DAY <= updated <= now + 600
+        ):
+            continue
+        offers, needs = directions(kind, categories)
+        item = {
+            "url": url,
+            "untrusted_message": message,
+            "updated": iso(updated),
+            "offers": offers,
+            "needs": needs,
+        }
+        weight, fits = project_fits(projects, message, offers, needs)
+        if fits:
+            ranked.append((weight, updated, {**item, "project_fits": fits}))
+        else:
+            weight, contextual = project_fits(projects, message, external=True)
+            adjacent.append(
+                (
+                    weight,
+                    updated,
+                    {**item, "context_only": [f["project"] for f in contextual]},
+                )
+            )
+    for group in (ranked, adjacent):
+        group.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    result.update(
+        network="checked",
+        cards_read=len(cards),
+        check_own_posts=not config.get("my_id"),
+        partial=partial or len(ranked) > 20 or len(adjacent) > 20,
+        candidates=[r[2] for r in ranked[:20]],
+        adjacent=[r[2] for r in adjacent[:20]],
+    )
+    return result
 
 
 def explore(db, read=fetch, now=None):
@@ -1026,7 +1133,7 @@ def notify():
                 [
                     "/usr/bin/osascript",
                     "-e",
-                    'display notification "New candidate in your coding agent. Ask your agent to check the project match." with title "Opportunity Scout"',
+                    'display notification "A possible connection for your work is ready to review." with title "Opportunity Scout"',
                 ],
                 check=True,
                 timeout=5,
@@ -1037,7 +1144,7 @@ def notify():
                 [
                     "notify-send",
                     "Opportunity Scout",
-                    "A new candidate is ready for review.",
+                    "A possible connection for your work is ready to review.",
                 ],
                 check=True,
                 timeout=5,
@@ -1170,7 +1277,7 @@ def hint(db):
         previous = set(get(db, "hinted", []))
         put(db, "hinted", ids)
         if any(i not in previous for i in ids):
-            return "Opportunity Scout has a new candidate. When appropriate, use the opportunity-scout skill to review the local inbox. Do not contact anyone."
+            return "Opportunity Scout has a new signal. When appropriate, use the opportunity-scout skill to review it against authorized project context. Surface only evidence of mutual benefit. Do not publish or contact anyone."
     return ""
 
 
@@ -1197,6 +1304,7 @@ def main():
     project.add_parser("list")
     project.add_parser("save")
     project.add_parser("remove").add_argument("alias")
+    commands.add_parser("discover").add_argument("--network", action="store_true")
     commands.add_parser("draft")
     commands.add_parser("network")
     commands.add_parser("explore")
@@ -1239,6 +1347,11 @@ def main():
             result = configure(
                 db, args.topic, args.source, args.offer, args.need, args.my_id
             )
+        elif cmd == "discover":
+            raw = sys.stdin.buffer.read(196609)
+            if len(raw) > 196608:
+                raise ValueError("Too much context. Summarize the selected projects.")
+            result = discover(db, json.loads(raw), network=args.network)
         elif cmd == "project":
             if args.operation == "save":
                 raw = sys.stdin.buffer.read(16385)

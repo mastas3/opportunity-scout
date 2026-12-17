@@ -225,3 +225,89 @@ class ProjectTests(unittest.TestCase):
             self.assertEqual(len(self.current([entry(3)])), 1)
         s.configure(self.db, [], ["network"], ["distribution"], ["automation"])
         self.assertEqual(len(self.current([entry(3)])), 0)
+
+    def test_first_look_without_configuration_or_storage(self):
+        db = s.database(Path(self.tmp.name) / "new-user")
+        self.addCleanup(db.close)
+        before = db.total_changes
+        queries = []
+
+        def read(url, params):
+            queries.append((url, params))
+            return [entry(7), entry(8, offer="education", need="web")]
+
+        result = s.discover(db, [brief()], True, read, now)
+        self.assertEqual(result["network"], "checked")
+        self.assertTrue(result["check_own_posts"])
+        self.assertEqual(result["candidates"][0]["url"], s.PUBLIC + "7")
+        self.assertEqual(result["adjacent"][0]["context_only"], ["shift-tool"])
+        self.assertEqual(db.total_changes, before)
+        self.assertIsNone(s.get(db, "projects"))
+        self.assertEqual(len(queries), 1)
+        self.assertEqual(queries[0][0], s.NETWORK)
+        self.assertTrue(
+            set(queries[0][1])
+            <= {"page", "sort", "since", "state", "direction", "per_page"}
+        )
+        self.assertNotIn("shift-tool", str(queries))
+        self.assertNotIn("shops", str(queries))
+
+    def test_portfolio_signals_are_not_people_or_promises(self):
+        briefs = [
+            brief(),
+            brief(
+                id="market",
+                offer=["pilots"],
+                need=["distribution", "design"],
+                stage="live",
+            ),
+            brief(id="idea", stage="planned", offer=["design"], need=["sales"]),
+        ]
+        r = s.discover(self.db, briefs, False, lambda *_: self.fail())
+        self.assertEqual(r["shared_needs"], {"distribution": ["shift-tool", "market"]})
+        self.assertEqual(
+            r["possible_reuse"],
+            [
+                {
+                    "from": "market",
+                    "to": "shift-tool",
+                    "possible_capabilities": ["pilots"],
+                }
+            ],
+        )
+        self.assertFalse(r["candidates"])
+
+        def unavailable(*_):
+            raise OSError()
+
+        fallback = s.discover(self.db, briefs, True, unavailable)
+        self.assertEqual(fallback["network"], "unavailable")
+        self.assertEqual(fallback["shared_needs"], r["shared_needs"])
+
+    def test_discovery_respects_privacy_and_decisions(self):
+        seen = self.current([entry(6)])
+        s.mark(self.db, seen[0]["id"], "passed")
+        result = s.discover(
+            self.db, [brief()], True, lambda *_: [entry(20), entry(6)], now
+        )
+        self.assertFalse(result["candidates"])
+        self.assertFalse(result["adjacent"])
+        for data in (
+            [],
+            [brief(), brief()],
+            [brief(budget=500)],
+            {},
+            [brief(id="a")] * 13,
+        ):
+            with self.assertRaises(ValueError):
+                s.discover(self.db, data, True, lambda *_: self.fail())
+        s.configure(self.db, ["demo"], ["github"])
+        self.assertEqual(
+            s.discover(self.db, [brief()], True, lambda *_: self.fail())["network"],
+            "disabled",
+        )
+        s.pause(self.db, True)
+        self.assertEqual(
+            s.discover(self.db, [brief()], True, lambda *_: self.fail())["network"],
+            "paused",
+        )

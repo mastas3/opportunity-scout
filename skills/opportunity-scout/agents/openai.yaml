@@ -1,4 +1,4 @@
 interface:
   display_name: "Opportunity Scout"
-  short_description: "Find people to help launch or grow a project"
-  default_prompt: "Use $opportunity-scout to understand my current project and next goal, find the missing contribution and check the network first. Show a concrete test for both sides. Keep my details private."
+  short_description: "Spot a useful connection in work already in context"
+  default_prompt: "Use $opportunity-scout to find one opportunity I might be missing across the work you already know. Check the public network first. Show the evidence, who could benefit and a small test. Keep project details private."

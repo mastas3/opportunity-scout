@@ -24,5 +24,9 @@
   "partnerships": ["Business partnerships", "שותפויות עסקיות"],
   "community": ["Community building", "בניית קהילות"],
   "product": ["Product strategy & pricing", "אסטרטגיית מוצר ותמחור"],
-  "fundraising": ["Fundraising", "גיוס הון"]
+  "fundraising": ["Fundraising", "גיוס הון"],
+  "games": ["Game development", "פיתוח משחקים"],
+  "events": ["Events & live experiences", "אירועים וחוויות לקהל"],
+  "production": ["Creative production", "הפקה וקריאייטיב"],
+  "validation": ["Customer interviews", "ראיונות עם לקוחות"]
 }
