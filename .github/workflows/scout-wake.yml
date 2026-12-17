@@ -1,0 +1,18 @@
+name: Notify Scout listeners
+on:
+  issues:
+    types: [opened, edited, reopened, closed, deleted, transferred]
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  wake:
+    if: startsWith(github.event.issue.title, '[Scout] Installed') || startsWith(github.event.changes.title.from, '[Scout] Installed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Send an empty refresh signal
+        run: |
+          curl --fail --silent --show-error --max-time 10 --retry 2 \
+            -H 'Cache-Control: no-cache' -H 'X-Cache: no' --data-binary refresh \
+            https://ntfy.sh/opportunity-scout-mastas3-v1 >/dev/null
