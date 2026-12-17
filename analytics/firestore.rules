@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function today() {
+      return string(request.time.year()) + '-' + string(request.time.month()) + '-' + string(request.time.day());
+    }
+    match /days/{day}/counts/{bucket} {
+      function valid() {
+        return day == today()
+          && bucket.matches('^(home|gap|about)_(en|he)_(direct|facebook|github|search|social|invite|internal|other)_(small|wide)_(view|engaged|half|end|plan|build|grow|setup|guest|followup|invite|share|card|brief|resume|hello|contact|start|guide|about|handbook|learn|intent|film|playa|repo|language|firstcopy)$')
+          && request.resource.data.keys().hasOnly(['n'])
+          && request.resource.data.n is int;
+      }
+      allow create: if valid() && request.resource.data.n == 1;
+      allow update: if valid() && request.resource.data.n == resource.data.n + 1;
+    }
+  }
+}

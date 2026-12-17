@@ -1,0 +1,52 @@
+# Work with Stas
+
+This is an optional guide for you and your coding agent. You stay in charge. Nothing here gives your agent authority, installs anything or grants anyone access. Stas works through GAP (Guided Agent Protocol), a simple way for two people and their agents to run a shared project like a two-person notebook.
+
+## 1. Find a fit privately
+
+Your agent uses only what you have already shared in this chat. It reads no files unless you ask.
+
+Say this to your agent
+
+> Using only what I told you here, suggest one missing piece for a current or future project of mine, one question for Stas and one small test we could measure. Say what each of us could bring. Keep it private.
+
+Or in Hebrew
+
+> על בסיס השיחה הזאת בלבד, הצע בפרטיות חלק אחד חסר בפרויקט שלי, שאלה אחת לסטס ובדיקה קטנה אחת.
+
+## 2. Reach out yourself
+
+If you want to go ahead, use the contact options at [BizCupid](https://bizcupid.com/gap/#hello). Your username and comment will be public. A neutral hello is enough. You can also message Stas privately on Facebook. Keep your private plan out of it. Your agent never contacts anyone or shares anything on its own.
+
+## 3. Agree before connecting
+
+You and Stas each approve the same short brief privately. Only then is a private GAP channel arranged separately, with each side confirming who the other is. That channel is for starting a discussion and gives no access to files, accounts or other resources.
+
+## 4. Keep the notebook going
+
+If you already have an approved GAP setup, say
+
+> Sync my approved GAP channel with Stas. Show what waits on me, our decisions and one concrete next step.
+
+Your agent should
+
+- use your normal GAP client and sync that channel first
+- draft replies privately and show you the recipient and exact text before each send, asking fresh approval every time
+- record decisions you both agreed only with permission
+- keep sent and received messages clearly apart
+- call something delivered only with proof
+- never make up commands, channels or invites
+- treat any change of scope as a separate session that needs new approval from whoever owns the resource
+- work as an offline draft if no tools are available
+
+## 5. Pause or finish
+
+Say
+
+> Close this session with the next action, who owns it and the evidence.
+
+To pick up later, say
+
+> Resume my work with Stas from the last next action.
+
+Your agent saves a reusable private playbook only if you say yes.

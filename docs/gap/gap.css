@@ -1,0 +1,120 @@
+/* Work with Stas · GAP guide. Layered on scout.css with the same paper, ink, teal and burnt orange. Mobile first. */
+
+/* Masthead */
+.nav-hello{display:none}
+
+/* Small labels */
+.kicker{display:flex;align-items:center;gap:.6em;color:var(--teal);font-size:.78em;font-weight:750;letter-spacing:.065em;text-transform:uppercase;line-height:1.3;margin-bottom:10px}
+.kicker::before{content:"";flex:none;width:20px;height:2px;background:var(--burnt)}
+:root[dir=rtl] .kicker{font-size:.9em;letter-spacing:0}
+
+/* Hero and step 1 */
+.gap-hero{padding-block:24px 34px}
+.gap-hero>*{min-width:0}
+:root .gap-hero h1{font-size:clamp(40px,11.5vw,64px)}
+:root[dir=rtl] .gap-hero h1{font-size:clamp(46px,13.5vw,76px)}
+.gap-hero .lead{max-width:40ch;margin:18px 0 14px}
+.path{display:flex;flex-wrap:wrap;gap:0 18px;padding:0;margin:0;list-style:none;counter-reset:step;font-size:.88em;font-weight:650}
+.path li{counter-increment:step;display:flex}
+.path a{gap:.45em;color:var(--teal);text-decoration:none}
+.path a::before{content:counter(step);display:inline-grid;place-items:center;flex:none;width:1.65em;height:1.65em;border:1.5px solid currentColor;border-radius:50%;font-size:.84em;line-height:1}
+.path a:hover{color:var(--burnt-ink);text-decoration:underline}
+
+.sheet{position:relative;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:24px 18px 16px;box-shadow:calc(6px*var(--dx)) 6px 0 var(--rule)}
+.sheet::before{content:"";position:absolute;top:-11px;inset-inline-start:26px;width:78px;height:21px;background:var(--burnt-tint);border:1px solid #edcdb2;border-radius:1px;transform:rotate(calc(-4deg*var(--dx)));opacity:.92}
+:root .sheet h2{font-size:clamp(27px,7.2vw,36px);line-height:1.1;letter-spacing:-.03em}
+:root[dir=rtl] .sheet h2{letter-spacing:0;line-height:1.15}
+.sheet h2+p{margin:10px 0 4px;font-size:.95em;text-wrap:pretty}
+.gap textarea{min-height:0;height:12em;font-size:15px;line-height:1.55;background:var(--paper);margin-block:12px 6px}
+:root[dir=rtl] .gap textarea{font-size:16.5px}
+.gap .actions{gap:6px 16px}
+.copy{box-shadow:calc(4px*var(--dx)) 4px 0 var(--burnt);margin-block:6px 6px}
+.copy:active{transform:translate(calc(3px*var(--dx)),3px);box-shadow:calc(1px*var(--dx)) 1px 0 var(--burnt)}
+.sheet .hint{margin-top:8px}
+
+/* What GAP is */
+.points{list-style:none;padding:0;margin:20px 0 0}
+.points li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:start;padding:12px 0;border-top:1px dashed var(--rule)}
+.points li:last-child{border-bottom:1px dashed var(--rule)}
+.points svg{grid-row:span 2;width:40px;height:40px;color:var(--teal)}
+.points li:last-child svg{color:var(--burnt)}
+.points b{font-weight:700;line-height:1.3}
+.points span{color:var(--muted);font-size:.92em;line-height:1.4}
+.why{margin-top:16px;font-weight:650;color:var(--teal-deep);max-width:46ch;text-wrap:pretty}
+.bird{display:flex;justify-content:center}
+.hoopoe{display:block;width:100%;max-width:320px;height:auto;mix-blend-mode:multiply}
+:root[dir=rtl] .hoopoe{transform:scaleX(-1)}
+
+/* Illustrative exchange */
+.story>div p:not(.kicker){text-wrap:pretty;max-width:46ch}
+.story .after{margin-top:6px;color:var(--muted);font-size:.9em}
+.thread{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px;min-width:0}
+.slip{position:relative;width:94%;background:var(--card);border:1px solid var(--rule);border-inline-start:4px solid var(--burnt);border-radius:3px;padding:12px 16px 14px;box-shadow:calc(4px*var(--dx)) 4px 0 rgba(38,34,29,.09);transform:rotate(calc(-.6deg*var(--dx)))}
+.slip.stas{justify-self:end;border-inline-start-color:var(--teal);transform:rotate(calc(.5deg*var(--dx)))}
+.slip.win{background:#fff6ea;margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:.8em;font-weight:600;color:var(--muted);line-height:1.3}
+:root[dir=rtl] .meta{font-size:.86em}
+.meta b{color:var(--ink);font-weight:750}
+.ok{display:inline-flex;align-items:center;gap:.45em;color:var(--teal);border:1.5px solid currentColor;border-radius:100px;padding:2px 10px 2px 9px;font-size:.92em;font-weight:750;white-space:nowrap;transform:rotate(calc(-2deg*var(--dx)))}
+.ok::before{content:"";flex:none;width:.36em;height:.7em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.1em) rotate(45deg)}
+.slip p{margin-top:8px;line-height:1.45;text-wrap:pretty}
+.seal{position:absolute;top:-15px;inset-inline-end:-6px;background:var(--burnt);color:var(--paper);font-size:.74em;font-weight:750;line-height:1.2;padding:5px 11px;border-radius:2px;box-shadow:calc(2px*var(--dx)) 2px 0 var(--ink);transform:rotate(calc(3deg*var(--dx)))}
+:root[dir=rtl] .seal{font-size:.82em}
+.slip.win .meta{padding-inline-end:4px}
+
+/* Step 2, a public hello */
+.hello-sample{margin:18px 0 0;padding:12px 16px 14px;background:var(--card);border:1.5px dashed var(--muted);border-radius:3px;max-width:52ch}
+.hello-sample figcaption{font-size:.78em;font-weight:750;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+:root[dir=rtl] .hello-sample figcaption{font-size:.86em;letter-spacing:0}
+.hello-sample blockquote{margin:4px 0 0}
+.hello-sample blockquote p{font:italic 450 1.05em/1.45 var(--serif);text-wrap:pretty}
+:root[dir=rtl] .hello-sample blockquote p{font:500 1.02em/1.5 var(--body)}
+.public{display:flex;align-items:flex-start;gap:10px;margin-top:16px;padding:11px 14px;background:var(--burnt-tint);border-inline-start:4px solid var(--burnt);border-radius:2px;font-size:.92em;line-height:1.45;max-width:52ch;text-wrap:pretty}
+.public svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--burnt-ink)}
+.public b{color:var(--burnt-ink)}
+.go{margin-top:12px;gap:.5em;min-height:52px;padding:12px 22px;border-radius:100px;background:var(--ink);color:var(--paper);font-weight:650;text-decoration:none;box-shadow:calc(4px*var(--dx)) 4px 0 var(--teal);transition:background .18s var(--ease),transform .18s var(--ease)}
+:root[dir=rtl] .go{font-weight:700}
+.go:hover{background:var(--teal);color:var(--paper)}
+.go:active{transform:translate(calc(3px*var(--dx)),3px)}
+.go svg{width:1em;height:auto;flex:none}
+:root[dir=rtl] .go svg{transform:scaleX(-1)}
+#hello .fine{margin-top:10px}
+
+.agree h3{font:650 clamp(22px,5.6vw,28px)/1.15 var(--headline);letter-spacing:-.02em;margin-bottom:8px}
+:root[dir=rtl] .agree h3{font-weight:400;letter-spacing:0}
+.agree ul{list-style:none;padding:0;margin:0}
+.agree li{position:relative;padding-block:10px;padding-inline-start:28px;border-top:1px dashed var(--rule);line-height:1.4;text-wrap:pretty}
+.agree li::before{content:"";position:absolute;inset-inline-start:6px;top:.95em;width:.36em;height:.72em;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* Step 3, resume */
+#again .out{margin-top:6px}
+#again .sheet textarea{margin-top:0;height:13em}
+
+/* Wider screens */
+@media(min-width:430px){
+  .nav-hello{display:inline-flex}
+  .hoopoe{max-width:380px}
+}
+@media(min-width:600px){
+  .sheet{padding:28px 26px 20px}
+  .slip{width:86%}
+}
+@media(min-width:790px){
+  .gap-hero{grid-template-columns:1fr 1.02fr;gap:6%;align-items:center}
+  :root .gap-hero h1{font-size:clamp(46px,5.2vw,74px)}
+  :root[dir=rtl] .gap-hero h1{font-size:clamp(56px,6.3vw,88px)}
+  .gap-hero .lead{margin:clamp(20px,2vw,30px) 0 clamp(16px,1.6vw,24px)}
+  .gap textarea{height:13.5em}
+  .gap-what{align-items:center}
+  .hoopoe{max-width:540px}
+  .story{grid-template-columns:.85fr 1.15fr;align-items:start}
+  .story>div{position:sticky;top:24px}
+  .thread{margin-top:6px}
+  #hello,#again{align-items:start}
+  #hello>.agree{margin-top:44px}
+}
+@media(max-width:400px){
+  .path{gap:0 12px;font-size:.84em}
+  .sheet{padding-inline:15px}
+  .go{padding-inline:18px}
+}

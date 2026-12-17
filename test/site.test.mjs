@@ -31,11 +31,11 @@ test('project examples are distinct from real network activity and privacy is ex
       assert.ok(markup.includes('<article id="'+stage+'">'))
     }
     assert.ok(markup.indexOf('id="examples"') < markup.indexOf('id="community"'))
-    assert.equal(markup.match(/loading="lazy"/g).length,2)
+    assert.equal(markup.split("<footer")[0].match(/loading="lazy"/g).length,2)
     assert.ok(markup.includes('aria-pressed="true" aria-controls="build"'))
     for (const stage of ['build','plan','grow']) {
       const story=markup.split('<article id="'+stage+'">')[1].split('</article>')[0]
-      assert.ok(story.includes(stage+'.webp"') && story.includes('class="caption"'))
+      assert.ok(story.includes(stage+'.webp?v=2"') && story.includes('class="caption"'))
       assert.match(story, /alt="[^"]+"/)
     }
     assert.equal(markup.match(/aria-pressed="true"/g).length,1)

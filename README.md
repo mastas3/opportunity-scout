@@ -94,6 +94,16 @@ Use the installed script with `python3 -I /absolute/path/to/scripts/scout.py` an
 
 The legacy, separate Netlify activity service counts participating installations over seven UTC dates. It is off by default and is excluded from the new public account count. Existing participants can use `count off` to stop reporting and request deletion. Enabling that legacy feature sends a random local identifier to Netlify at enrollment and on successful scans up to once per UTC day. Public cards are independent. The legacy skills endpoint is still in preview.
 
+## Working together
+
+[Meet Stas](https://bizcupid.com/about/) or [start with GAP](https://bizcupid.com/gap/). Draft one question privately in your existing agent. A GitHub greeting is public. If both people agree, they arrange a separate private discussion with a specific scope. Reading the guide grants no permissions.
+
+## Website analytics
+
+The public site sends fixed counter increments to Google Cloud Firestore. [The script](docs/metrics.js) groups them by UTC day, page, language, broad source and viewport group. No raw URLs, prompts, GitHub identities or persistent visitor identifiers are in the counters. The network provider handles request metadata. The footer offers an opt-out, and the script honors Do Not Track and Global Privacy Control. The skill does not send these events.
+
+Each action counts at most once per page load. A prompt copy does not establish installation or payment. Preview traffic, reloads, blocking and synthetic requests can affect totals. [Database rules](analytics/firestore.rules) restrict increments and prohibit anonymous reads. The collector runs only on the production origin.
+
 ## Development
 
 Run `python3 -m unittest discover -s test` and `npm ci && npm test`. The Pages site uses `docs/` without a build. Keep the skill catalog and `docs/categories.json` synchronized. If the installed files change, update the commit pinned in all three HTML paths, `docs/llms.txt` and this README. [License](LICENSE).

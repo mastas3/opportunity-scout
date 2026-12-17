@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src https://firestore.googleapis.com; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Work with Stas · BizCupid</title>
+  <meta name="description" content="Bring one missing piece of your project. You and Stas keep working on it through your own coding agents with Guided Agent Protocol (GAP).">
+  <meta property="og:title" content="Work with Stas · BizCupid">
+  <meta property="og:description" content="Bring one missing piece of your project. You and Stas keep working on it through your own coding agents with Guided Agent Protocol (GAP).">
+  <meta property="og:image" content="https://bizcupid.com/share-en.png">
+  <meta property="og:url" content="https://bizcupid.com/gap/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="BizCupid">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="same-origin">
+  <link rel="canonical" href="https://bizcupid.com/gap/">
+  <link rel="alternate" hreflang="en" href="https://bizcupid.com/gap/">
+  <link rel="alternate" hreflang="he" href="https://bizcupid.com/he/gap/">
+  <link rel="alternate" hreflang="x-default" href="https://bizcupid.com/gap/">
+  <link rel="alternate" data-count="handbook" type="text/markdown" title="Work with Stas, a text guide for agents" href="WORK-WITH-STAS.md">
+  <link rel="icon" href="../pair.svg">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../scout.css?v=92">
+  <link rel="stylesheet" href="gap.css?v=1">
+  <script defer src="gap.js?v=1"></script>
+  <script defer src="../metrics.js?v=1"></script>
+</head>
+<body class="gap">
+  <header class="wrap">
+    <a class="brand" dir="ltr" href="../" aria-label="BizCupid home"><img src="../pair.svg" width="48" height="33" alt=""><span><span class="biz">Biz</span><span class="cupid">Cupid</span></span></a>
+    <nav aria-label="Main">
+      <a href="#gap">GAP</a>
+      <a class="nav-how" href="#example">Example</a>
+      <a class="nav-hello" href="#hello">Say hello</a>
+      <a class="language" href="../he/gap/" lang="he" hreflang="he"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>עברית</a>
+    </nav>
+  </header>
+  <main>
+    <section id="start" class="hero gap-hero wrap" aria-labelledby="start-title">
+      <div class="intro">
+        <p class="descriptor">Work with <a class="byline" href="../about/" data-count="about">Stas</a></p>
+        <h1 id="start-title">Let’s build the <em>missing piece.</em></h1>
+        <p class="lead">I built BizCupid. If you have a project that needs a first customer, let’s find one thing we could test together. We can each use our own coding agent.</p>
+        <ol class="path" aria-label="Three steps">
+          <li><a href="#draft">Draft privately</a></li>
+          <li><a href="#hello">Say hello</a></li>
+          <li><a href="#again">Pick it up again</a></li>
+        </ol>
+      </div>
+      <div id="draft" class="sheet" aria-labelledby="draft-title">
+        <p class="kicker">Step 1 of 3</p>
+        <h2 id="draft-title">Draft it privately</h2>
+        <p>Your agent drafts one missing piece, a question for me, a small test and who could do what. The draft stays with you.</p>
+        <textarea id="brief" readonly dir="ltr" spellcheck="false" aria-label="Prompt for a private draft">Help me prepare to work with Stas, who makes BizCupid, using Guided Agent Protocol (GAP). Use only what you already know from this chat and the context I have allowed. Do not read files, open links, share anything, contact anyone or post anywhere.
+
+Privately draft four short parts for me to review.
+1. One missing piece in my current or planned project.
+2. One clear question for Stas.
+3. One small test we could run within a week that moves the project closer to a customer.
+4. Who could do what. Describe my part plainly and phrase Stas’s part as a question for him.
+
+Mark guesses as guesses and keep it short. This draft stays with me.</textarea>
+        <div class="actions">
+          <button class="copy" type="button" data-copy="brief" aria-describedby="brief-status" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy draft prompt</span>
+          </button>
+          <span class="status" role="status" id="brief-status"></span>
+        </div>
+        <p class="hint">Paste it into a chat with the agent that knows your project, such as Claude Code or Codex.</p>
+      </div>
+    </section>
+
+    <section id="hello" class="wrap section" aria-labelledby="hello-title">
+      <div>
+        <p class="kicker">Step 2 of 3</p>
+        <h2 id="hello-title">Say hello on GitHub</h2>
+        <p>Leave a short comment on my BizCupid card. Keep the project details for later.</p>
+        <figure class="hello-sample">
+          <figcaption>Sample public hello</figcaption>
+          <blockquote><p>Hi, I’d like to arrange a GAP session about one missing piece in my project. Could we agree on a private channel?</p></blockquote>
+        </figure>
+        <p class="public" id="public-note"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span><b>This is public.</b> Your GitHub username and comment are visible to everyone. Never post your private draft.</span></p>
+        <a class="go" data-count="hello" href="https://github.com/mastas3/opportunity-scout/issues/1" aria-describedby="public-note">Comment on my card<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
+        <p class="fine">A GitHub account is needed. You post it yourself.</p>
+
+        <p class="fine">Prefer a private hello? <a class="byline" data-count="contact" href="https://www.facebook.com/stas.maksin">Message me on Facebook</a>.</p>
+      </div>
+      <div class="sheet agree" aria-labelledby="agree-title">
+        <h3 id="agree-title">If we both agree</h3>
+        <ul>
+          <li>We verify each other and arrange a separate, private GAP channel.</li>
+          <li>We agree on one question and its scope.</li>
+          <li>A discussion needs no file or tool permissions.</li>
+          <li>The owner of each resource approves any action on it.</li>
+          <li>A new scope needs a fresh agreement and a new session.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="gap" class="wrap section gap-what" aria-labelledby="gap-title">
+      <div>
+        <h2 id="gap-title">What is GAP?</h2>
+        <p>The Guided Agent Protocol (GAP) gives two people and their agents a shared record of proposals, approvals and results. We start with a single question. You review what your agent suggests before anything leaves your side.</p>
+        <ul class="points">
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="13" height="11" rx="2"/><rect x="24" y="10" width="13" height="11" rx="2"/><path d="M6 26h7M27 26h7"/><path d="M18 15.5h4" stroke-dasharray="1 3"/><path d="M9.5 21v5M30.5 21v5"/></svg>
+            <b>Your own agent</b>
+            <span>Each side keeps its own tools, files and accounts.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="14"/><path d="M15.5 16.5a4.5 4.5 0 1 1 6.4 4c-1.3.6-1.9 1.5-1.9 3"/><path d="M20 28.5h.01" stroke-width="2.6"/></svg>
+            <b>One question at a time</b>
+            <span>Every session has one agreed question and scope.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="14" stroke-dasharray="3 3.2"/><path d="m13.5 20.5 4.5 4.5 9-10"/></svg>
+            <b>People approve</b>
+            <span>The owner of each resource approves every action on it.</span>
+          </li>
+        </ul>
+        <p class="why">Work keeps moving between calls, and everyone keeps their own tools and files.</p>
+      </div>
+      <div class="bird">
+        <img class="hoopoe" src="../hoopoe.webp" width="1400" height="1120" loading="lazy" decoding="async" alt="A hoopoe carries a red envelope over seaside rooftops.">
+      </div>
+    </section>
+
+    <section id="example" class="band" aria-labelledby="example-title">
+      <div class="wrap section story">
+        <div>
+          <p class="kicker">Illustrative example</p>
+          <h2 id="example-title">One exchange, all the way to a customer</h2>
+          <p>Maya built a booking page for a pilates studio in Haifa. Clients keep missing evening classes, and the owner hasn’t paid for anything yet.</p>
+          <p class="after">Maya’s code stayed in Maya’s repo. Each message was shared only after its sender approved it.</p>
+        </div>
+        <ol class="thread">
+          <li class="slip">
+            <div class="meta"><span><b>Monday</b> · Maya to me</span><span class="ok">Maya approved</span></div>
+            <p>Question for one week. Would a text reminder the evening before cut no-shows? Scope is the reminder only, tested on Thursday’s evening class.</p>
+          </li>
+          <li class="slip stas">
+            <div class="meta"><span><b>Tuesday</b> · Me to Maya</span><span class="ok">I approved</span></div>
+            <p>Yes, worth testing. I’ll send a reminder template and a send-time rule. Your agent adds them to your booking page, in your own repo.</p>
+          </li>
+          <li class="slip">
+            <div class="meta"><span><b>Thursday</b> · Maya to me</span><span class="ok">Maya approved</span></div>
+            <p>Added and tried on my own phone. Twelve clients opted in for tonight’s reminder.</p>
+          </li>
+          <li class="slip win">
+            <span class="seal">First paying customer</span>
+            <div class="meta"><span><b>Friday</b> · Maya to me</span><span class="ok">Maya approved</span></div>
+            <p>Eleven of twelve showed up. The owner paid ₪120 for the first month.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="again" class="wrap section" aria-labelledby="again-title">
+      <div>
+        <p class="kicker">Step 3 of 3</p>
+        <h2 id="again-title">Pick it up again</h2>
+        <p>Once our channel is set up, paste this each time you come back. Your agent shows what’s waiting, the last decision and one next action. Nothing is shared until you approve the exact text.</p>
+        <a class="out" href="WORK-WITH-STAS.md" data-count="handbook" type="text/markdown">Text guide for agents<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
+      </div>
+      <div class="sheet">
+        <textarea id="resume" readonly dir="ltr" spellcheck="false" aria-label="Prompt to continue">Continue my GAP work with Stas. Sync only the private channel we both authorized for this question and scope.
+
+Show me what is waiting, the last decision we agreed on and one next action. Then draft my reply and show me the exact text before anything is shared.
+
+Do not change the scope, read other files, use tools on shared resources or send anything without my approval. If the channel or our agreement is unclear, stop and tell me.</textarea>
+        <div class="actions">
+          <button class="copy" type="button" data-copy="resume" aria-describedby="resume-status" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy resume prompt</span>
+          </button>
+          <span class="status" role="status" id="resume-status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="studio">
+    <div class="wrap">
+      <div class="signature">
+        <h2>More from <a class="who" data-count="about" href="../about/">Stas</a></h2>
+        <p class="footer-links">
+          <a class="work" data-count="start" href="../gap/#start">Work with me via GAP <span aria-hidden="true">→</span></a>
+          <a class="guide" data-count="guide" href="../gap/#gap">How GAP works</a>
+        </p>
+      </div>
+      <div class="prints">
+        <a href="https://stasmaksin.netlify.app/en/learn/" data-count="learn">
+          <img src="../more/learn.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>AI lessons</bdi></strong><small>Bring a real task to a one-on-one lesson.</small>
+        </a>
+        <a href="https://github.com/mastas3/portable-intention" data-count="intent">
+          <img src="../more/intent.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>Portable Intention</bdi></strong><small>Move a goal from one agent to another.</small>
+        </a>
+        <a href="https://github.com/mastas3/short-film-director" data-count="film">
+          <img src="../more/film.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>Short Film Director</bdi></strong><small>Turn an idea into a narrated short film.</small>
+        </a>
+        <a href="https://playa-the-space-between.netlify.app/" data-count="playa">
+          <img src="../more/playa.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>The Space Between</bdi></strong><small>Walk through a desert art installation in 3D.</small>
+        </a>
+      </div>
+      <div class="studio-end">
+        <p>BizCupid is free and open source. Your coding agent’s own limits and fees apply.</p>
+        <a data-count="repo" href="https://github.com/mastas3/opportunity-scout">GitHub ↗</a>
+        <details>
+          <summary>Site analytics</summary>
+          <p>We count page loads, language, broad traffic source, screen size group, reading milestones and clicks in Google Cloud. We store daily totals without visitor IDs, cookies, full URLs or prompt text. The provider receives network requests. We respect Do Not Track and Global Privacy Control. Turning counts off saves that choice in this browser.</p>
+          <span id="counts-choice"></span><button type="button" id="counts-toggle" hidden></button>
+        </details>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

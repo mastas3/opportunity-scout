@@ -25,6 +25,7 @@ for (const button of document.querySelectorAll('button[data-source]')) {
       source.setSelectionRange(0, source.value.length)
       try { copied = document.execCommand('copy') } catch {}
     }
+    if (copied) window.bizCount?.(({setup:'setup',guestPrompt:'guest',prompt:'followup'})[source.id])
     clearTimeout(timeout)
     status.textContent = copied ? labels[source.id] : localize('הטקסט מסומן. אפשר להעתיק אותו ידנית ולהדביק בצ׳אט.', 'The text is selected. Copy it manually and paste it into your chat.')
     button.classList.toggle('done',copied)
@@ -114,6 +115,7 @@ function showCards(catalog, cards) {
     action.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(url)
+        window.bizCount?.('card')
         shared.textContent = localize('הקישור לכרטיס הועתק. אפשר להעביר אותו למי שיוכל לעזור.','Invitation copied. Share the link with someone who could help.')
       } catch {
         shared.textContent = url
@@ -185,6 +187,7 @@ if (inviter) {
       inviteText.select()
       try { copied = document.execCommand('copy') } catch {}
     }
+    if (copied) window.bizCount?.('invite')
     inviteStatus.textContent = copied ?
       localize('ההזמנה הועתקה. שולחים אותה לאדם אחד שיכול להתאים.','Invitation copied. Send it to the one person who might fit.') :
       localize('הטקסט מסומן. אפשר להעתיק אותו ידנית.','The text is selected. Copy it manually.')
@@ -200,6 +203,7 @@ if (inviter) {
       }
       try {
         await navigator.share({text})
+        window.bizCount?.('share')
       } catch (error) {
         if (error.name !== 'AbortError') {
           inviteStatus.textContent = localize('השיתוף לא זמין. אפשר להעתיק את ההזמנה.', 'Sharing is unavailable. Copy the invitation instead.')

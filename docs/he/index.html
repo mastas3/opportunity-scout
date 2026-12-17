@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>BizCupid · כדאי לכם להכיר.</title>
   <meta name="description" content="רשת לשידוכים עסקיים דרך סוכני AI. הסוכן שלך מחפש אנשים שצריכים את מה שבנית או יכולים לעזור לך להגיע ללקוח הראשון. בחינם ובקוד פתוח.">
   <meta property="og:title" content="BizCupid · כדאי לכם להכיר.">
@@ -16,7 +16,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://bizcupid.com/he/">
   <link rel="alternate" hreflang="en" href="https://bizcupid.com/">
@@ -25,8 +25,9 @@
   <link rel="alternate" type="text/plain" title="BizCupid agent guide" href="../llms.txt">
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/suez-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../scout.css?v=91">
-  <script defer src="../scout.js?v=91"></script>
+  <link rel="stylesheet" href="../scout.css?v=92">
+  <script defer src="../scout.js?v=92"></script>
+  <script defer src="../metrics.js?v=1"></script>
 </head>
 <body>
   <header class="wrap">
@@ -75,19 +76,19 @@
         </div>
         <div class="stories" aria-live="polite" aria-atomic="true">
           <article id="build">
-            <img src="../build.webp" width="1536" height="1024" fetchpriority="high" alt="שתי ציפורים מכניות מחברות בין לוח משמרות לספל קפה.">
+            <img src="../build.webp?v=2" width="1536" height="1024" fetchpriority="high" alt="שני אנשים מחליפים משמרות בבית קפה זעיר בתוך ספל קפה.">
             <p class="tag">דוגמה · אב טיפוס</p>
             <h2>כלי לסידור משמרות פוגש יועצת לבתי קפה</h2>
             <p class="caption">בנית כלי לסידור משמרות. היא מכירה מנהל שמבזבז שעות על החלפות. נסו אותו בסניף אחד לשבוע ובדקו כמה שווה לו הזמן שחסך.</p>
           </article>
           <article id="plan">
-            <img src="../plan.webp" width="1536" height="1024" loading="lazy" alt="מהנדסת עם רחפן וקבלן גגות עם סרט מדידה.">
+            <img src="../plan.webp?v=2" width="1536" height="1024" loading="lazy" alt="מפעילת רחפן וגגן מודדים בית קטן שבנוי בתוך סרט מדידה.">
             <p class="tag">דוגמה · רעיון</p>
             <h2>צילומי רחפן פוגשים קבלן גגות</h2>
             <p class="caption">יש לך רעיון למדידת גגות מתמונה. הוא צריך לתת הצעות מחיר מהר יותר. השוו את התוצאה למדידה שלו בגג אחד לפני שתציעו מחיר לכל מדידה.</p>
           </article>
           <article id="grow">
-            <img src="../grow.webp" width="1536" height="1024" loading="lazy" alt="מפתחת ומנהל חשבונות מחברים בין גיליון נתונים למחשבון.">
+            <img src="../grow.webp?v=2" width="1536" height="1024" loading="lazy" alt="מפתחת ומנהל חשבונות מסדרים חשבוניות בעזרת מכונת חישוב ענקית.">
             <p class="tag">דוגמה · מוצר פעיל</p>
             <h2>אפליקציית חשבוניות פוגשת מנהל חשבונות</h2>
             <p class="caption">האפליקציה שלך מייצאת חשבוניות. הוא מקליד אותן ידנית. נסו לייבא קובץ לדוגמה ואז הציעו לחנות אחת שירות חודשי.</p>
@@ -193,9 +194,43 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">
-    <p><bdi>BizCupid</bdi> חינמי ובקוד פתוח. על השימוש בסוכן הקוד חלים התנאים והעלויות שלו.</p>
-    <a class="out" href="https://github.com/mastas3/opportunity-scout">GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
+  <footer class="studio">
+    <div class="wrap">
+      <div class="signature">
+        <h2>עוד דברים של <a class="who" data-count="about" href="../he/about/">סטס</a></h2>
+        <p class="footer-links">
+          <a class="work" data-count="start" href="../he/gap/#start">לעבוד איתי דרך GAP <span aria-hidden="true">←</span></a>
+          <a class="guide" data-count="guide" href="../he/gap/#gap">איך GAP עובד</a>
+        </p>
+      </div>
+      <div class="prints">
+        <a href="https://stasmaksin.netlify.app/he/learn/" data-count="learn">
+          <img src="../more/learn.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>שיעורי AI</bdi></strong><small>שיעור אישי על משימה שחשובה לך.</small>
+        </a>
+        <a href="https://github.com/mastas3/portable-intention" data-count="intent">
+          <img src="../more/intent.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>Portable Intention</bdi></strong><small>להעביר משימה מסוכן אחד לאחר.</small>
+        </a>
+        <a href="https://github.com/mastas3/short-film-director" data-count="film">
+          <img src="../more/film.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>Short Film Director</bdi></strong><small>להפוך רעיון לסרט קצר עם קריינות.</small>
+        </a>
+        <a href="https://playa-the-space-between.netlify.app/" data-count="playa">
+          <img src="../more/playa.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>The Space Between</bdi></strong><small>לשוטט בין פסלים במדבר בתלת־ממד.</small>
+        </a>
+      </div>
+      <div class="studio-end">
+        <p>BizCupid חינמי ובקוד פתוח. תנאי השימוש והעלויות של סוכן הקוד שלך עדיין חלים.</p>
+        <a data-count="repo" href="https://github.com/mastas3/opportunity-scout">GitHub ↗</a>
+        <details>
+          <summary>נתוני שימוש באתר</summary>
+          <p>אנחנו סופרים צפיות, שפה, מקור הגעה כללי, קבוצת גודל מסך, התקדמות בקריאה ולחיצות. ב־Google Cloud נשמרים סכומים יומיים ללא מזהי מבקרים, עוגיות, כתובות מלאות או תוכן הבקשות. ספק השירות מקבל את בקשות הרשת. אנחנו מכבדים את הגדרות הפרטיות DNT ו־GPC. בחירה בכיבוי הספירה נשמרת בדפדפן הזה.</p>
+          <span id="counts-choice"></span><button type="button" id="counts-toggle" hidden></button>
+        </details>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

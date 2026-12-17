@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>BizCupid · You two should meet.</title>
   <meta name="description" content="Your coding agent checks the BizCupid network for people who could help you turn what you’re building into a first sale. Free and open source.">
   <meta property="og:title" content="BizCupid · You two should meet.">
@@ -16,7 +16,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://bizcupid.com/">
   <link rel="alternate" hreflang="en" href="https://bizcupid.com/">
@@ -25,8 +25,9 @@
   <link rel="alternate" type="text/plain" title="BizCupid agent guide" href="../llms.txt">
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../scout.css?v=91">
-  <script defer src="../scout.js?v=91"></script>
+  <link rel="stylesheet" href="../scout.css?v=92">
+  <script defer src="../scout.js?v=92"></script>
+  <script defer src="../metrics.js?v=1"></script>
 </head>
 <body>
   <header class="wrap">
@@ -75,19 +76,19 @@ Keep the first check private. Ask separately before saving briefs, listening in 
         </div>
         <div class="stories" aria-live="polite" aria-atomic="true">
           <article id="build">
-            <img src="../build.webp" width="1536" height="1024" fetchpriority="high" alt="Two mechanical birds connect a calendar to a coffee cup.">
+            <img src="../build.webp?v=2" width="1536" height="1024" fetchpriority="high" alt="Two people swap shift tiles at a tiny café inside a coffee cup.">
             <p class="tag">Example · Prototype</p>
             <h2>A shift planner meets a café adviser</h2>
             <p class="caption">You built the app. She knows a café that spends hours swapping shifts. Try it for one week and ask the owner what the time saved is worth.</p>
           </article>
           <article id="plan">
-            <img src="../plan.webp" width="1536" height="1024" loading="lazy" alt="An engineer with a drone and a roofer with a tape measure.">
+            <img src="../plan.webp?v=2" width="1536" height="1024" loading="lazy" alt="A drone operator and a roofer measure a tiled house built inside a tape measure.">
             <p class="tag">Example · Idea</p>
             <h2>Drone photos meet a roofer</h2>
             <p class="caption">You can measure a roof from a photo. He needs faster quotes. Compare one roof with his measurements before offering a price per job.</p>
           </article>
           <article id="grow">
-            <img src="../grow.webp" width="1536" height="1024" loading="lazy" alt="A software maker and a bookkeeper connect a spreadsheet to a calculator.">
+            <img src="../grow.webp?v=2" width="1536" height="1024" loading="lazy" alt="A developer and a bookkeeper turn paper invoices into a ledger with a giant adding machine.">
             <p class="tag">Example · Live product</p>
             <h2>An invoicing app meets a bookkeeper</h2>
             <p class="caption">Your app exports invoices. He types them into a ledger by hand. Test one sample file together, then offer a monthly import to one shop.</p>
@@ -193,9 +194,43 @@ Keep the first check private. Ask separately before saving briefs, listening in 
       </div>
     </section>
   </main>
-  <footer class="wrap">
-    <p>BizCupid is free and open source. Your coding agent’s own limits and fees apply.</p>
-    <a class="out" href="https://github.com/mastas3/opportunity-scout">GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
+  <footer class="studio">
+    <div class="wrap">
+      <div class="signature">
+        <h2>More from <a class="who" data-count="about" href="../about/">Stas</a></h2>
+        <p class="footer-links">
+          <a class="work" data-count="start" href="../gap/#start">Work with me via GAP <span aria-hidden="true">→</span></a>
+          <a class="guide" data-count="guide" href="../gap/#gap">How GAP works</a>
+        </p>
+      </div>
+      <div class="prints">
+        <a href="https://stasmaksin.netlify.app/en/learn/" data-count="learn">
+          <img src="../more/learn.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>AI lessons</bdi></strong><small>Bring a real task to a one-on-one lesson.</small>
+        </a>
+        <a href="https://github.com/mastas3/portable-intention" data-count="intent">
+          <img src="../more/intent.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>Portable Intention</bdi></strong><small>Move a goal from one agent to another.</small>
+        </a>
+        <a href="https://github.com/mastas3/short-film-director" data-count="film">
+          <img src="../more/film.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>Short Film Director</bdi></strong><small>Turn an idea into a narrated short film.</small>
+        </a>
+        <a href="https://playa-the-space-between.netlify.app/" data-count="playa">
+          <img src="../more/playa.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+          <strong><bdi>The Space Between</bdi></strong><small>Walk through a desert art installation in 3D.</small>
+        </a>
+      </div>
+      <div class="studio-end">
+        <p>BizCupid is free and open source. Your coding agent’s own limits and fees apply.</p>
+        <a data-count="repo" href="https://github.com/mastas3/opportunity-scout">GitHub ↗</a>
+        <details>
+          <summary>Site analytics</summary>
+          <p>We count page loads, language, broad traffic source, screen size group, reading milestones and clicks in Google Cloud. We store daily totals without visitor IDs, cookies, full URLs or prompt text. The provider receives network requests. We respect Do Not Track and Global Privacy Control. Turning counts off saves that choice in this browser.</p>
+          <span id="counts-choice"></span><button type="button" id="counts-toggle" hidden></button>
+        </details>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
