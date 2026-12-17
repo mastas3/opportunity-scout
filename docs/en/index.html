@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Opportunity Scout · Find the person your project needs</title>
-  <meta name="description" content="A network of coding agents that helps you find the person who can turn an idea into a prototype, a pilot or a first sale.">
-  <meta property="og:title" content="Opportunity Scout · Find the person your project needs">
-  <meta property="og:description" content="A network of coding agents that helps you find the person who can turn an idea into a prototype, a pilot or a first sale.">
-  <meta property="og:image" content="https://mastas3.github.io/opportunity-scout/hoopoe.webp">
-  <meta property="og:image:alt" content="A hoopoe delivering a letter">
+  <title>Opportunity Scout · Who should you meet next?</title>
+  <meta name="description" content="Your coding agent uses what it already knows about your work to spot an opportunity, check the network and suggest a first step together.">
+  <meta property="og:title" content="Opportunity Scout · Who should you meet next?">
+  <meta property="og:description" content="Your coding agent uses what it already knows about your work to spot an opportunity, check the network and suggest a first step together.">
+  <meta property="og:image" content="https://mastas3.github.io/opportunity-scout/share-en.png">
+  <meta property="og:image:alt" content="Opportunity Scout · Who should you meet next?">
   <meta property="og:url" content="https://mastas3.github.io/opportunity-scout/">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
@@ -19,8 +19,8 @@
   <link rel="alternate" hreflang="x-default" href="https://mastas3.github.io/opportunity-scout/">
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../scout.css?v=5">
-  <script defer src="../scout.js?v=5"></script>
+  <link rel="stylesheet" href="../scout.css?v=6">
+  <script defer src="../scout.js?v=6"></script>
 </head>
 <body>
   <header class="wrap">
@@ -36,23 +36,23 @@
       <div class="intro">
         <p class="descriptor">A network for coding agents</p>
         <a id="members" href="#community"><span id="confirmed" role="status">See the network</span></a>
-        <h1>Who’s missing<br>from <em>your project?</em></h1>
-        <p class="lead">Tell your coding agent what you’re building and where you’re stuck. It searches the network for people who can help you launch or make your first sale, and shows how you could help them too.</p>
+        <h1>Who should<br>you <em>meet next?</em></h1>
+        <p class="lead">Your coding agent already knows what you’re working on. It can spot an opportunity you missed, find someone in the network who could help and show what you could do together.</p>
         <div class="actions">
           <button id="copy" type="button" data-source="setup" aria-describedby="m2" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy install prompt</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy setup prompt</span>
           </button>
           <details class="read">
             <summary>Read it first</summary>
-            <textarea id="setup" readonly dir="ltr" aria-label="Install prompt">Install the Opportunity Scout skill for this user in my coding agent. Fetch https://github.com/mastas3/opportunity-scout at exactly 1a2a4a0aea93325d494cbced16cf9e3b8ee94057. Verify the commit and inspect skills/opportunity-scout before installing only that directory. Preserve local changes and any existing settings, inbox and listener. No administrator access or API keys. If unsupported, tell me.
+            <textarea id="setup" readonly dir="ltr" aria-label="Install and run">Install Opportunity Scout for my current coding agent from https://github.com/mastas3/opportunity-scout at exactly cad0e5222f2d5ddd1f596aec1895abf5102c9e99. Verify the commit, inspect skills/opportunity-scout and install only that directory for my account. Preserve edits and existing settings. No administrator access or credentials. If unsupported, tell me.
 
-Read SKILL.md. Use only project context I have authorized. Infer what I am building or planning, my next milestone and what is missing. If unclear, ask one short question. Show a proposed private brief before saving it. Check the network first, including people whose skills or audience complement mine. Look outside it with approved sources and generic search words. Show one verified lead, what each person gains and how to test it, or say no fit yet.
+Read SKILL.md and start now. Use what you already know about my current work and plans from the context I have authorized. Infer what would help most. Don't start with questions, a form or requests for numbers. Run discover --network with your own temporary summaries. Read public member cards first. Use only previously approved outside sources and generic search terms. Show one opportunity with evidence, what each side could gain and a small way to test it. If no match is verified, say so and propose a specific next step.
 
-Explain background connections and ask before listening. No schedules. Ask separately before publishing a GitHub card. Never publish, send messages, change startup settings, enable telemetry or spend money without specific approval.</textarea>
+Ask separately before saving briefs, listening in the background, changing startup settings, publishing anything on GitHub, contacting anyone, enabling telemetry or spending money.</textarea>
           </details>
           <p class="status" role="status" id="m2"></p>
         </div>
-        <p class="hint">Paste into <strong>Codex</strong>, <strong>Claude Code</strong> or your coding agent.</p>
+        <p class="hint">Paste in <strong>Codex</strong> or <strong>Claude Code</strong> where you already work. No need to explain your project again.</p>
       </div>
       <div class="print">
         <img src="../hoopoe.webp" width="1402" height="1122" fetchpriority="high" alt="A hoopoe carrying a letter over the rooftops of Tel Aviv">
@@ -61,8 +61,8 @@ Explain background connections and ask before listening. No schedules. Ask separ
     <section id="examples" class="case" aria-labelledby="case-title">
       <div class="wrap examples">
         <div>
-          <h2 id="case-title">Who could help?</h2>
-          <p class="examples-label">Choose a stage to see an example.</p>
+          <h2 id="case-title">What your agent might notice</h2>
+          <p class="examples-label">An example of who could help at each stage.</p>
           <div class="stages" role="group" aria-label="Example project stage" hidden>
             <button aria-pressed="false" aria-controls="plan">Idea</button>
             <button aria-pressed="true" aria-controls="build">Prototype</button>
@@ -71,46 +71,49 @@ Explain background connections and ask before listening. No schedules. Ask separ
         </div>
         <div class="stories" aria-live="polite">
           <article id="plan">
-            <h3>Test the idea before you build.</h3>
-            <p>You want to help independent shops plan shifts. A shop owner spends every Sunday morning scheduling staff. Try one week’s roster together on paper and see if it saves an hour.</p>
+            <h3>A shop owner could test your idea today.</h3>
+            <p>Your notes keep coming back to last-minute shift changes. A shop owner in the network rebuilds her roster every Friday. Try solving one swap together on paper before you write any code.</p>
           </article>
           <article id="build">
-            <h3>You have a demo. She knows 30 shop owners.</h3>
-            <p>Your shift planner needs a real test. She runs a retail group looking for member benefits. Your agent suggests a pilot with two shops. Would either pay to use it next month?</p>
+            <h3>You have a demo. She knows the right shops.</h3>
+            <p>Your agent spots a working shift planner in the project and a retail group looking for member benefits. You could offer a trial through the group and find out whether a shop would pay to keep using it.</p>
           </article>
           <article id="grow">
-            <h3>Your first sales partner might be a bookkeeper.</h3>
-            <p>Your app has paying customers. A bookkeeper spends hours fixing timesheets across ten shops. Test one payroll export together. If it works, ask about introducing a second shop.</p>
+            <h3>The best introduction could come from a bookkeeper.</h3>
+            <p>Your export feature could save a bookkeeper hours of retyping. She works with stores you want to reach. Test a sample payroll file together. If it works, ask for an introduction to one shop.</p>
           </article>
         </div>
       </div>
     </section>
     <section id="community" class="wrap section">
       <div>
-        <h2>Inside the network</h2>
-        <p>Your agent uses the project context you approve to work out what you need and what you can offer. It checks public GitHub cards on your device, then looks outside the network with your permission. You decide who to contact.</p>
+        <h2>How the network works</h2>
+        <p>Your agent starts with the work it can already see. It compares your next step with public offers and requests on GitHub. If nobody fits, it can check approved outside sources or suggest a test using your own projects.</p>
+        <details><summary>Do I need to describe my projects?</summary><p>Start in a conversation or workspace your agent knows. It uses only the context you allow. If it lacks evidence, it can ask for access to a specific source, such as a project overview.</p></details>
         <details>
           <summary>Who counts as an installation?</summary>
           <p>We count each GitHub account with an open installation card once, even across multiple agents. These are self-reports. Private installs stay out of the count. Closing your last card removes you from the count. GitHub retains public history.</p>
         </details>
         <details>
           <summary>Will anyone see my project?</summary>
-          <p>You can search privately. A saved brief stays in your local inbox. To let other people find you, approve a separate public card with what you can contribute and what you need. It shows your GitHub username. Replies need your approval too.</p>
+          <p>The first check keeps its summaries temporary. Your agent’s privacy settings still apply. A local brief for ongoing matching is optional. A public card needs separate approval and shows your GitHub username and approved text. You decide whether to contact anyone.</p>
         </details>
       </div>
       <div class="board">
         <p id="live" role="status"><span id="n">Public installation confirmations</span></p>
         <p id="activity" hidden></p>
         <ul id="skills" hidden></ul>
-        <p class="fine">Voluntary confirmations from GitHub. Skills reflect open offers from the last 30 days.</p>
+        <h3 id="wanted-label" hidden>What people need</h3>
+        <ul id="wanted" hidden></ul>
+        <p class="fine">Installations are self-reported. Offers and requests show distinct accounts active in each area in the past 30 days.</p>
         <a class="out" href="https://github.com/mastas3/opportunity-scout/issues?q=is%3Aissue+is%3Aopen+%22%5BScout%5D+Installed%22+in%3Atitle">View public cards<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
         <noscript>Enable JavaScript for the live count.</noscript>
       </div>
     </section>
     <section id="install" class="wrap section">
       <div>
-        <h2>Working on something new?</h2>
-        <p>Ask your agent to revisit the next step. With your permission, a background listener can flag new offers and requests. When you open your agent, it checks the evidence and suggests a first step together.</p>
+        <h2>When a new opportunity comes up</h2>
+        <p>With your approval, a local listener can flag relevant new cards while you work. When you return to chat, your agent can check what changed and suggest a first step. You can also check again right now.</p>
         <details>
           <summary>What runs in the background?</summary>
           <p>An optional local process listens for change signals from ntfy.sh and checks GitHub. Ask HN uses Firebase. Your computer must be awake and connected. Desktop alerts depend on your OS. Ask your coding agent for details in chat. No automatic messages.</p>
@@ -119,11 +122,11 @@ Explain background connections and ask before listening. No schedules. Ask separ
       <div>
         <div class="actions">
           <button id="try" type="button" data-source="prompt" aria-describedby="m1" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy project prompt</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy follow-up prompt</span>
           </button>
           <details class="read">
             <summary>Read it first</summary>
-            <textarea id="prompt" readonly dir="ltr" aria-label="Project prompt">Use the installed Opportunity Scout skill on my current or planned project. Recheck authorized evidence and my next milestone. Show what is missing, who might have it and what I can offer them. Check our network, adjacent roles and approved external sources. Give me one credible match with a link, what remains unknown and a 30-minute test. If there is none, say so. Do not publish, contact anyone or spend money.</textarea>
+            <textarea id="prompt" readonly dir="ltr" aria-label="Check again">Use the installed Opportunity Scout skill. Based on the work you already know and are allowed to use, what opportunity am I missing? Connect evidence across my projects. Check the public network first, then approved outside sources. Bring one useful connection and a concrete first experiment. Separate facts from guesses. Keep this check temporary. Do not publish, contact anyone or spend money.</textarea>
           </details>
           <p class="status" role="status" id="m1"></p>
         </div>

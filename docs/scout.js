@@ -2,7 +2,7 @@ const he = document.documentElement.lang === 'he'
 const localize = (a,b) => he ? a : b
 const labels = {
   prompt: localize('הועתק! עכשיו מדביקים בסוכן שבו התקנת את Opportunity Scout.', 'Copied. Paste into the coding agent where you installed Opportunity Scout.'),
-  setup: localize('הועתק! עכשיו מדביקים ב־Codex או ב־Claude Code ושולחים.', 'Copied. Paste into Codex or Claude Code and send.')
+  setup: localize('הועתק. מדביקים בצ׳אט שבו כבר עובדים ושולחים.', 'Copied. Paste in the chat where you already work and send.')
 }
 
 for (const button of document.querySelectorAll('button[data-source]')) {
@@ -40,6 +40,23 @@ const summary = document.getElementById('confirmed')
 const count = document.getElementById('n')
 const activity = document.getElementById('activity')
 const list = document.getElementById('skills')
+const wanted = document.getElementById('wanted')
+const wantedLabel = document.getElementById('wanted-label')
+function increment(group, category, id) {
+  if (!group.has(category)) group.set(category,new Set())
+  group.get(category).add(id)
+}
+function renderCategories(target, group, catalog) {
+  const rows = [...group].sort((a,b)=>b[1].size-a[1].size).map(([key,ids])=>{
+    const row = document.createElement('li')
+    const value = document.createElement('b')
+    value.textContent = ids.size.toLocaleString()
+    row.append(catalog[key][he?1:0],value)
+    return row
+  })
+  target.replaceChildren(...rows)
+  target.hidden = !rows.length
+}
 const endpoint = 'https://api.github.com/repos/mastas3/opportunity-scout/issues'
 const issues = 'https://github.com/mastas3/opportunity-scout/issues/'
 const prefix = '[Scout] Installed'
@@ -58,7 +75,7 @@ async function refresh() {
   const timeout = setTimeout(() => controller.abort(), 18000)
   try {
     const catalog = await read(catalogUrl,controller.signal)
-    const members = new Set(), offers = new Map(), needs = new Set()
+    const members = new Set(), offers = new Map(), needs = new Set(), requests = new Map()
     let partial = false
     for (let page=1; page<=10; page++) {
       const data = await read(endpoint+'?state=open&per_page=100&sort=updated&direction=desc&page='+page,controller.signal)
@@ -81,10 +98,12 @@ async function refresh() {
         members.add(id)
         const age = Date.now()-Date.parse(item.updated_at)
         if (item.locked || !Number.isFinite(age) || age > 30*86400000 || age < -600000) continue
-        if (project || kind === 'need') needs.add(item.number)
+        if (project || kind === 'need') {
+          needs.add(item.number)
+          increment(requests, project ? need : key, id)
+        }
         if (kind === 'need') continue
-        if (!offers.has(key)) offers.set(key,new Set())
-        offers.get(key).add(id)
+        increment(offers, key, id)
       }
       if (data.length < 100) break
       if (page===10) partial = true
@@ -94,25 +113,19 @@ async function refresh() {
     const label = total===1 && !partial ? localize('חשבון אחד אישר התקנה','1 account confirmed installation') :
       localize(numeral+' חשבונות אישרו התקנה',numeral+' accounts confirmed installation')
     summary.textContent = label
-    count.textContent = localize('תחומי הידע ברשת','Skills on the network')
-    const rows = [...offers].sort((a,b)=>b[1].size-a[1].size).map(([key,ids])=>{
-      const row = document.createElement('li')
-      const value = document.createElement('b')
-      value.textContent = ids.size.toLocaleString()
-      row.append(catalog[key][he?1:0],value)
-      return row
-    })
-    list.replaceChildren(...rows)
-    list.hidden = !rows.length
+    count.textContent = localize('מה אנשים מציעים','What people offer')
+    renderCategories(list, offers, catalog)
+    renderCategories(wanted, requests, catalog)
+    wantedLabel.hidden = wanted.hidden
     activity.textContent = needs.size===1 ? localize('בקשה פתוחה אחת','1 open request') :
       localize( needs.size+' בקשות פתוחות',needs.size+' open requests')
-    if (!rows.length) activity.textContent += localize(' · אין הצעות כרגע',' · No offers yet')
+    if (!offers.size) activity.textContent += localize(' · אין הצעות כרגע',' · No offers yet')
     if (partial) activity.textContent += localize(' · תוצאות חלקיות',' · Partial results')
     activity.hidden = false
   } catch {
     summary.textContent = localize('לנתוני הרשת','See network activity')
     count.textContent = localize('הנתונים זמנית לא זמינים','Live count temporarily unavailable')
-    activity.hidden = list.hidden = true
+    activity.hidden = list.hidden = wanted.hidden = wantedLabel.hidden = true
   } finally {
     clearTimeout(timeout)
     busy = false

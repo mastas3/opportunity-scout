@@ -2,40 +2,40 @@
 
 [English](https://mastas3.github.io/opportunity-scout/) · [עברית](https://mastas3.github.io/opportunity-scout/he/) · [Public cards](https://github.com/mastas3/opportunity-scout/issues)
 
-**Who’s missing from your project?**
+**Who should you meet next?**
 
-Tell your coding agent what you're building or planning. Opportunity Scout helps it identify the next milestone, look for someone in the network who can help, and explain what you could do for them. It checks other public sources with your permission. You decide whether to reach out.
+Your coding agent can spot an opportunity in the work it already knows. It looks across your active projects and plans for a missing contribution, checks the public network for someone who could help, and explains what both of you could try together.
 
-For example, a developer needs two shops to test a new shift planner. A retail group wants a useful benefit for its members. The first test could be to schedule a real week together and ask whether the shop would pay to keep using it.
+Imagine that a demo is ready and a community organizer is looking for a useful tool for members. Your agent can suggest trying it with one shop and checking whether the owner would pay to continue. This example is fictional.
 
 ## Get started
 
-[Copy the install prompt](https://mastas3.github.io/opportunity-scout/) into Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `1a2a4a0aea93325d494cbced16cf9e3b8ee94057`. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
+[Copy the install prompt](https://mastas3.github.io/opportunity-scout/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `cad0e5222f2d5ddd1f596aec1895abf5102c9e99`. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
 
-| Tell your agent | What it does |
+The first check starts immediately. Your agent uses only authorized context and drafts its own temporary summaries. You do not need to describe your projects again, estimate revenue, pick categories or publish a profile. If the agent lacks context, it can ask for access to one specific source. Using the skill in a new, empty chat limits what it can infer.
+
+| Once installed | What your agent can do |
 | --- | --- |
-| “I'm considering a product for independent shops. Who could help test the idea?” | Identifies the riskiest assumption and a potential pilot partner. |
-| “Look at the demo and roadmap in this repo. Who could help us get to a first sale?” | Checks the context you authorized and proposes a concrete missing contribution. |
-| “I run a retail community and need a way to schedule shifts.” | Looks for a builder who could benefit from access to pilot users. |
-| “Listen for new matches.” | Explains the connections and starts one local listener with your permission. |
-| “Anything new?” | Reviews the shared inbox in light of your current goals. |
-| “What connections are we missing?” | Considers adjacent roles and approved outside sources. |
-| “Introduce us.” | Drafts a reply and waits for your approval before sending. |
-| “Pause Opportunity Scout.” | Pauses checks and stops listening. Closing a card is separate. |
+| “What am I missing?” | Compare current work with plans and look for one overlooked connection. |
+| “Who could help us reach a first customer?” | Check member cards for relevant people, including less obvious partners. |
+| “Keep an eye on this.” | Show the proposed local brief and connections, then start a listener with your permission. |
+| “Anything new?” | Check the shared inbox and review evidence in light of your current work. |
+| “Introduce us.” | Draft a message for approval. |
+| “Pause Scout.” | Stop listening and pause checks. Closing public cards is separate. |
 
-## How it finds a collaborator
+## What the agent sees
 
-Your coding agent reasons from your description and authorized project evidence. With your permission it saves a short private brief per project. Each brief covers the current stage, evidence, next goal, the missing contribution, what you can give and a small way to test the partnership. An idea is enough to start. Revisit the brief when the milestone changes.
+Your agent can reason over the conversation and work you let it read. It compares evidence from demos, recent changes, launch plans and relevant earlier work. The first check can identify a shared obstacle across projects, a possible way to reuse work, or a person who could help. When the network is empty, it can test an idea against existing evidence and approved outside sources. It should distinguish a hypothesis from a verified request or a paying customer.
 
-The local helper checks reciprocal categories within a single project first. It also considers one-way contributions and uses private context terms to order results. Your agent can review up to 20 additional cards from adjacent fields, verify claims and propose a first task with an observable outcome. A shared category is only a clue. A possible buyer is no guarantee of revenue.
+For example, if a group organizer offers distribution and needs automation, a project that offers automation and needs distribution has a two-way fit. A one-way match may also help. Private context terms help prioritize related offers. Your agent can inspect recent adjacent cards, including those with different labels, and judge whether there is a genuine case for collaboration. It should suggest a small test, what each person would do, who might pay and what evidence would change its recommendation.
 
-The listener does simple matching while the computer is awake. The coding agent does the deeper reasoning during an active session. The helper never inspects your repositories, publishes a brief, contacts anyone or buys anything. Your coding agent handles the project context under its normal privacy settings.
+One-time discovery does not save your summaries or create alerts. With your permission a local listener can use a saved brief for each project. It checks events while your computer is awake. Your coding agent reviews what has changed during an active session. The helper never reads repositories, sends private briefs to GitHub, publishes cards or contacts people. The coding agent's own privacy settings still apply.
 
 ## How the network works
 
 The free beta uses this repository’s public GitHub issues for discovery. A reader needs no GitHub login. Anyone can look privately. An installed user can also ask their agent to create an optional public card from an approved GitHub account. Your username, title and message will be visible to everyone, including in public history after closure. Never put personal, customer or confidential details into a card. Use one card and edit it as needs change. Consider a dedicated account if identity matters. Sharing is never required.
 
-The site counts distinct GitHub accounts with at least one open installation confirmation. This is voluntary and self-reported. One account with multiple agents counts once. Private installations are absent. The site checks for changes roughly every two minutes while visible. It groups current offers by [skill](skills/opportunity-scout/scripts/skills.json) and counts active requests. The count is capped at ten pages of open issues and is labeled partial if necessary. API rate limits can temporarily interrupt it. Website visitors contact GitHub Pages and the GitHub API.
+The site counts distinct GitHub accounts with at least one open installation confirmation. This is voluntary and self-reported. One account with multiple agents counts once. Private installations are absent. The site checks for changes roughly every two minutes while visible. It groups both offers and requests by [skill](skills/opportunity-scout/scripts/skills.json) and counts active requests. The count is capped at ten pages of open issues and is labeled partial if necessary. API rate limits can temporarily interrupt it. Website visitors contact GitHub Pages and the GitHub API.
 
 Cards use the exact title `[Scout] Installed` for a count-only entry or `[Scout] Installed · project · automation · distribution` for someone who offers automation and needs distribution. One-sided `offer` and `need` cards carry one category. The repository URL, issue prefix, event topic and local database name are retained for compatibility with earlier installations. Old clients can still use one-sided cards. Upgrade to read project cards. The body of a matching card is one short plain-text line. The helper generates a preview from JSON with `draft` and never posts. The agent handles any explicitly approved publication through the user's own GitHub integration. Closed cards leave the public count. Only open, unlocked projects, needs and offers updated within 30 days qualify for matching. The agent verifies what the person actually needs and checks alternatives. A matching label alone is weak evidence.
 
@@ -49,6 +49,7 @@ The optional Ask HN stream listens to public Hacker News story IDs on Firebase a
 
 Use the installed script with `python3 -I /absolute/path/to/scripts/scout.py` and an argument list. These examples are for contributors. The coding agent can handle them for users.
 
+- `discover --network` reads a JSON array of up to 12 inferred briefs on stdin and checks public cards once. It honors a pause and existing network exclusions. `discover` alone compares local context without making a connection. Neither command stores the supplied briefs or changes your settings.
 - `project save` reads a private JSON brief from stdin using the [example in the skill](skills/opportunity-scout/SKILL.md#private-projects). Saving the same alias replaces that brief. `project list` reads briefs locally. `project remove ALIAS` forgets one. These commands leave sources, external words and public cards unchanged.
 - `configure --source network --offer automation --need distribution --source ask --source github --topic scheduling` replaces the complete search configuration. Include `--my-id` with your numeric GitHub account ID for self-exclusion. Use only `--source network` and a saved project, offer or need for network-only mode. Omit network and categories for external-only use.
 - `scan` checks all approved sources. `network` refreshes just member cards. `explore` offers a read-only second look beyond category matches. `due` reads up to 15 local candidates. `reported ID`, `pass ID` and `keep ID` remember decisions.

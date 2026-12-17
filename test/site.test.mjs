@@ -33,3 +33,19 @@ test('project examples are distinct from real network activity and privacy is ex
     assert.equal(markup.match(/aria-pressed="true"/g).length,1)
   }
 })
+test('every entry point starts a temporary network check and shows both sides of the exchange',()=>{
+  for (const file of ['index.html','en/index.html','he/index.html']){
+    const markup = read('docs/'+file)
+    const lang = file.startsWith('he/') ? 'he' : 'en'
+    const prompt = markup.match(/<textarea id="setup"[^>]*>([\s\S]*?)<\/textarea>/)[1]
+    assert.ok(prompt.includes('discover --network'))
+    assert.match(prompt, /temporary|זמניים/)
+    for(const id of ['skills','wanted','wanted-label']){
+      assert.ok(markup.includes('id="'+id+'"'))
+    }
+    const card = 'share-'+lang+'.png'
+    assert.ok(markup.includes('https://mastas3.github.io/opportunity-scout/'+card))
+    const png = readFileSync(new URL('../docs/'+card,import.meta.url))
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
+  }
+})

@@ -74,9 +74,9 @@ h2{font-size:clamp(34px,3.4vw,52px);line-height:1.1;letter-spacing:-.04em}
 #live{display:flex;align-items:center;gap:.55em;font-size:1.16em;font-weight:700;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
 #live::before{content:'';background:var(--accent);width:.48em;height:.48em;border-radius:100%}
 #empty{margin-block:15px}
-#skills{padding:0;margin:0;list-style:none}
-#skills li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-#skills b{color:var(--blue)}
+:is(#skills,#wanted){padding:0;margin:0;list-style:none}
+:is(#skills,#wanted) li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+:is(#skills,#wanted) b{color:var(--blue)}
 .fine{margin-top:14px}
 footer{padding-block:25px;gap:26px}
 footer a{color:var(--ink)}
@@ -199,3 +199,6 @@ footer a{color:var(--ink)}
  .stages{gap:0 .8em}
  .brand{font-size:clamp(14px,4.4vw,17px)}
 }
+
+#wanted-label{margin:22px 0 0;font-size:1.08em;border-bottom:1px solid;padding-bottom:10px}
+#community details p{max-width:56ch}
