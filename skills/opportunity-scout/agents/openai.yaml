@@ -1,0 +1,4 @@
+interface:
+  display_name: "Opportunity Scout"
+  short_description: "Find and follow public needs that fit your past work"
+  default_prompt: "Use $opportunity-scout to find one new opportunity from work I choose to share."
