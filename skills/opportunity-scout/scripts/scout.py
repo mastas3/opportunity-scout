@@ -17,6 +17,7 @@ import urllib.parse
 import urllib.request
 
 DAY = 86400
+ACTIVITY_URL = "https://whoneedsthis.netlify.app/api/activity"
 CATALOG = json.loads(Path(__file__).with_name("skills.json").read_text(encoding="utf-8"))
 SOURCES = ("github", "ask", "hiring")
 HN = "https://hn.algolia.com/api/v1/search_by_date"
@@ -225,13 +226,24 @@ def search(read, source, topic, thread, now):
     return rows, bool(result.get("incomplete_results"))
 
 
+def board_available():
+    # Use a read-only capability check before a first category submission.
+    # Never enqueue a future enrollment if the board is not accepting it yet.
+    try:
+        with client().open(ACTIVITY_URL, timeout=6) as response:
+            data = json.loads(response.read(16384))
+        return isinstance(data, dict) and isinstance(data.get("skills"), list)
+    except (ValueError, OSError):
+        return False
+
+
 def transmit(installation, method, skills=()):
     body = {"id": installation}
     if skills:
         body["skills"] = list(skills)
     payload = json.dumps(body).encode("ascii")
     request = urllib.request.Request(
-        "https://whoneedsthis.netlify.app/api/activity",
+        ACTIVITY_URL,
         data=payload,
         method=method,
         headers={"Content-Type": "application/json"},
@@ -500,6 +512,9 @@ def main():
         elif cmd == "skills":
             if args.operation == "list":
                 result = {"available": CATALOG, "sharing": get(db, "public_skills", [])}
+            elif args.operation == "share" and not board_available():
+                result = {"activity": "Skills board unavailable. No change or future enrollment.",
+                          "public_skills": get(db, "public_skills", [])}
             else:
                 labels = args.labels if args.operation == "share" else []
                 result = {"activity": count_activity(db, "on", skills=labels),

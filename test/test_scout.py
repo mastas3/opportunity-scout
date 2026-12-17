@@ -183,6 +183,17 @@ class Tests(unittest.TestCase):
         self.assertIsNone(s.get(self.db, "activity_id"))
         self.assertFalse(s.status(self.db)["anonymous_count_enabled"])
 
+    def test_board_readiness(self):
+        with patch.object(s, "client") as client:
+            read = client.return_value.open.return_value.__enter__.return_value.read
+            read.return_value = b'{"count":0}'
+            self.assertFalse(s.board_available())
+            read.return_value = b'{"count":0,"skills":[]}'
+            self.assertTrue(s.board_available())
+            client.return_value.open.side_effect = OSError()
+            self.assertFalse(s.board_available())
+        self.assertFalse(s.status(self.db)["anonymous_count_enabled"])
+
     def test_community_categories(self):
         sent = []
         def record(*args):
