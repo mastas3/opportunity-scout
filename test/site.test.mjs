@@ -31,6 +31,48 @@ test('project examples are distinct from real network activity and privacy is ex
       assert.ok(markup.includes('<article id="'+stage+'">'))
     }
     assert.equal(markup.match(/aria-pressed="true"/g).length,1)
+    assert.equal(markup.match(/class="tag">(Example|דוגמה) · /g).length,3)
+    for (const empty of ['<p id="people" hidden></p>','<p id="activity" hidden></p>','<ul id="skills" hidden></ul>','<ul id="wanted" hidden></ul>']){
+      assert.ok(markup.includes(empty))
+    }
+  }
+})
+test('BizCupid explains the network, first customer, mutual consent and the no-match path',()=>{
+  const logo = read('docs/pair.svg')
+  assert.ok(logo.includes('#1c5661') && logo.includes('#c44d16'))
+  assert.doesNotMatch(read('docs/scout.js'),/Opportunity Scout/)
+  for (const file of ['index.html','en/index.html','he/index.html']){
+    const markup = read('docs/'+file)
+    const he = file.startsWith('he/')
+    assert.match(markup,/<title>BizCupid · /)
+    assert.doesNotMatch(markup,/Opportunity Scout/)
+    assert.ok(markup.includes('<span class="biz">Biz</span><span class="cupid">Cupid</span>'))
+    assert.ok(markup.includes(he ? 'כדאי לכם<br><em>להכיר.</em>' : 'You two<br><em>should meet.</em>'))
+    assert.ok(markup.includes(he ? 'שידוכים עסקיים דרך סוכני AI' : 'Business matchmaking by AI agents.'))
+    assert.ok(markup.includes(he ? 'מה קורה אם אין כרגע התאמה?' : 'What if there’s no match?'))
+    assert.match(markup, he ? /לקוח משלם/ : /paying customer/)
+    assert.match(markup, he ? /ששניכם אומרים כן/ : /until you both say yes/)
+    assert.ok(markup.includes("default-src 'none'") && markup.includes("style-src 'self'") && markup.includes("script-src 'self'"))
+    assert.doesNotMatch(markup,/\sstyle=|<style|\son[a-z]+=/)
+    const base = file === 'index.html' ? '' : '../'
+    for (const asset of ['pair.svg','letter.svg','hoopoe.webp','scout.css','scout.js']){
+      assert.ok(markup.includes('"'+base+asset))
+    }
+  }
+})
+test('anyone can invite a missing skill with a link that holds only catalog codes',()=>{
+  const script = read('docs/scout.js')
+  assert.ok(script.includes('/^#need-([a-z]+)$/') && script.includes('/^#pair-([a-z]+)-([a-z]+)$/'))
+  assert.ok(script.includes("'#pair-'+offer+'-'+need") && script.includes("'#need-'+need"))
+  for (const key of Object.keys(JSON.parse(read('docs/categories.json')))) assert.match(key,/^[a-z]+$/)
+  for (const file of ['index.html','en/index.html','he/index.html']){
+    const markup = read('docs/'+file)
+    for(const id of ['invite','inviter','missing','bring','inviteText','copyInvite','shareInvite']){
+      assert.equal(markup.split('id="'+id+'"').length,2)
+    }
+    assert.ok(markup.includes('href="#invite"'))
+    assert.ok(markup.indexOf('id="community"') < markup.indexOf('id="invite"'))
+    assert.ok(markup.indexOf('id="invite"') < markup.indexOf('id="guest"'))
   }
 })
 test('every entry point starts a temporary network check and shows both sides of the exchange',()=>{
