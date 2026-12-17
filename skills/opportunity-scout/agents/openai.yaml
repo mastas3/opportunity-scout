@@ -1,4 +1,4 @@
 interface:
-  display_name: "Opportunity Scout"
-  short_description: "Find complementary people and test a paid pilot"
-  default_prompt: "Use $opportunity-scout to check the network and my current work for an overlooked business opportunity. Help both sides test one paid pilot or continue my current one. Draft a contribution I can share. Ask before saving, publishing, sending or spending."
+  display_name: "BizCupid"
+  short_description: "Meet the missing partner and test one paid pilot"
+  default_prompt: "Use $opportunity-scout to run BizCupid on my current work and plans. Infer what is missing without a questionnaire, check the network first, and show me one joint business experiment. Say what each side brings and gets, who might pay, the smallest test and what would prove it wrong. Separate evidence from guesses. Continue my current pilot if I have one. Ask before saving, publishing, sending or spending."

@@ -1,4 +1,4 @@
-"""Local, dependency-free inbox for a coding assistant. Public feeds and optional community check-ins."""
+"""BizCupid. Local, dependency-free business matchmaking for a coding assistant."""
 
 import argparse
 import hashlib
@@ -33,7 +33,7 @@ PREFIX = "[Scout] Installed"
 GUEST = "[Scout] Joined"
 HN = "https://hn.algolia.com/api/v1/search_by_date"
 GH = "https://api.github.com/search/issues"
-PAUSE = "Scout is paused. No searches were made."
+PAUSE = "BizCupid is paused. No searches were made."
 
 
 def database(folder):
@@ -176,6 +176,366 @@ def project_fits(projects, title, offers=(), needs=(), external=False):
     return (fits[0][0] if fits else 0), [fit for _, fit in fits]
 
 
+# Broad kinds of help. They only word a hypothesis. They never prove an ability.
+REACH = {
+    "distribution",
+    "community",
+    "events",
+    "education",
+    "marketing",
+    "sales",
+    "partnerships",
+    "ecommerce",
+}
+PROOF = {"pilots", "validation", "research"}
+# Words that say nothing about what a person can do or wants.
+VAGUE = set(
+    "able anyone anything available build building collaborate collaboration could from "
+    "good great happy have help idea ideas interested join like looking love make need "
+    "needs offer offers open people project projects share some someone something stuff "
+    "that things this want with work working would your "
+    "אשמח דרוש דרושה יכול יכולה לעזור מחפש מחפשת מישהו משהו עזרה פרויקט צריך צריכה צריכים".split()
+)
+
+
+def label(key):
+    return CATALOG[key][0]
+
+
+def line(*parts):
+    return text(" ".join(parts))[:320].rstrip()
+
+
+def concrete(message):
+    """Does the card say anything beyond a general wish to collaborate?"""
+    words = {w.strip(".,;:!?()\"'") for w in message.casefold().split()}
+    words = {w for w in words if len(w) > 3 and w not in VAGUE}
+    # Languages written without spaces arrive as one long word.
+    return len(words) > 1 or any(not w.isascii() and len(w) > 11 for w in words)
+
+
+def exchange(fits):
+    """Choose one exchange for a card. Crossing two projects is always labeled."""
+    top = fits[0]
+    if top["their_contribution"] and top["our_contribution"]:
+        return "reciprocal", top, top
+    receive = next((f for f in fits if f["their_contribution"]), None)
+    providers = [f for f in fits if f["our_contribution"]]
+    give = next((f for f in providers if f["stage"] != "planned"), None)
+    if receive and give:
+        return "cross_project", receive, give
+    if receive:
+        return "fills_gap", receive, None
+    return "can_help", None, give or providers[0]
+
+
+def signal_bonus(message, updated, now, fits=()):
+    """Prefer fresh, concrete cards. Bounds keep a concrete two-way fit above any one-way fit."""
+    age = max(0, now - updated) // DAY
+    bonus = 6 if age < 3 else 4 if age < 7 else 2 if age < 14 else 0
+    if not concrete(message) and not any(f["context_terms"] for f in fits):
+        # A matching category loses weight when the only evidence is a
+        # generic offer that has gone two weeks without an update.
+        bonus -= 18 if age >= 14 else 10
+    if fits and exchange(fits)[0] == "cross_project":
+        return bonus + 8
+    helped = sum(bool(f["their_contribution"]) for f in fits)
+    return bonus + min(4, 2 * max(0, helped - 1))
+
+
+def possible_routes(projects, offers):
+    """Find a different label that might reach the same people. A question, not a match."""
+    routes = []
+    for project in projects.values():
+        for need in dict.fromkeys(project["need"]):
+            for offer in offers:
+                if offer != need and (
+                    (offer in REACH and need in REACH | PROOF)
+                    or (offer in PROOF and need in PROOF)
+                ):
+                    routes.append(
+                        {
+                            "project": project["id"],
+                            "need": need,
+                            "through": offer,
+                            "check": f"The card offers {label(offer)}, not {label(need)}. "
+                            "Ask for one example before treating it as a route.",
+                        }
+                    )
+    return routes[:3]
+
+
+def trial_shape(receive, give, who):
+    """Word the smallest test by what each side contributes. Every line is a hypothesis."""
+    person = who[0].upper() + who[1:]
+    if receive in REACH:
+        return {
+            "they_do": "Show the sample to one prospect they already reach, with that prospect's permission.",
+            "joint": "I prepare one sample and you show it to one prospect who agrees to look.",
+            "buyer": f"One prospect {who} reaches through {label(receive)}. Nobody is named yet.",
+            "disprove": f"{person} cannot name one prospect they reach directly, or that prospect sees the sample and declines a priced next step.",
+        }
+    if receive in PROOF:
+        return {
+            "they_do": "Bring one real user and watch them try the sample.",
+            "joint": "I prepare one sample and you bring one person to try it.",
+            "buyer": f"The first user {who} brings. Trying is not buying, so ask for a paid repeat afterwards.",
+            "disprove": "The user cannot finish the task, or finishes it and declines a priced repeat.",
+        }
+    if receive and give in REACH:
+        return {
+            "they_do": f"Complete one small {label(receive)} sample for this trial only.",
+            "joint": "You prepare one small sample and I show it to one prospect who agrees to look.",
+            "buyer": f"Someone you already reach through {label(give)}, paying for the combined result.",
+            "disprove": "Nobody you already reach wants to see the sample, or they decline its price.",
+        }
+    if receive and give:
+        return {
+            "they_do": f"Complete one small {label(receive)} task for this trial only.",
+            "joint": "We each finish one small piece for the other and compare the results.",
+            "buyer": f"{person}, who needs {label(give)}. A need is not a budget.",
+            "disprove": "The swap is useful once, but neither side would pay for a second round.",
+        }
+    if give:
+        return {
+            "they_do": f"Describe a typical case for {label(give)} without private data and judge the sample.",
+            "joint": "You describe a typical case without private details and I prepare a sample.",
+            "buyer": f"{person}, who needs {label(give)}. A need is not a budget.",
+            "disprove": f"{person} already solved it, or accepts the sample and declines a priced continuation.",
+        }
+    return {
+        "they_do": f"Complete one small {label(receive)} task on terms agreed first.",
+        "joint": "You do one small piece on terms we agree first.",
+        "buyer": "Not identified. You may be the one paying for this contribution.",
+        "disprove": "Their piece is done and the test still cannot run, so the gap was misread.",
+    }
+
+
+def proposal(projects, fits, item, updated, now):
+    """Turn one fit into a joint experiment. Private, unsent and unconfirmed."""
+    kind, receive, give = exchange(fits)
+    main = projects[(receive or give)["project"]]
+    helper = projects[give["project"]] if give else None
+    gain = receive["their_contribution"][0] if receive else None
+    contribution = give["our_contribution"][0] if give else None
+    offers, needs = item["offers"], item["needs"]
+    number = int(item["url"].rsplit("/", 1)[1])
+    age = max(0, now - updated) // DAY
+    shape = trial_shape(gain, contribution, "the card's author")
+    terms = sorted({t for f in (receive, give) if f for t in f["context_terms"]})
+
+    if contribution:
+        you_bring = f"{label(contribution)}. {helper['give']}"
+        they_get = f"{label(contribution)}, which their card asks for."
+    else:
+        you_bring = f"Not requested on their card. Your brief offers: {main['give']}"
+        they_get = (
+            f"Not matched. Their card asks for {label(needs[0])}, which nothing you have working offers yet."
+            if needs
+            else "Not stated. Their card makes an offer and asks for nothing."
+        )
+    if gain:
+        they_bring = f"{label(gain)}, as claimed on their card."
+        you_get = f"{label(gain)} toward this goal: {main['goal']}"
+    else:
+        routes = possible_routes({main["id"]: main}, offers)
+        they_bring = (
+            f"{label(offers[0])}, which this project did not ask for."
+            if offers
+            else "A request only. Their card offers nothing in return."
+        )
+        you_get = (
+            f"Possible paid work, and perhaps another route to {label(routes[0]['need'])}. Ask before assuming."
+            if routes
+            else "Possible paid work. Nothing else is supported by the card."
+        )
+
+    questions = []
+    if kind == "cross_project":
+        questions.append(
+            f"This trades help for {main['id']} against an offer from {helper['id']}. "
+            "Are both yours to combine, with no employer or client limits?"
+        )
+    if not contribution:
+        questions.append(
+            "What would make this worth their time? Their card asks for nothing you have working."
+        )
+    if (helper or main)["stage"] == "planned":
+        questions.append(
+            "Your contribution is still planned. What can you show before offering it?"
+        )
+    if not (terms or concrete(item["untrusted_message"])):
+        questions.append(
+            "What exactly can they do or use? The card is too general to judge."
+        )
+    if age >= 14:
+        questions.append(f"Is this still open? The card last changed {age} days ago.")
+    questions.append(
+        f"{label(gain)} is the author's own claim. What recent example shows it?"
+        if gain
+        else "Would they pay? The card shows a need, not a budget."
+    )
+
+    # Their view uses only their public card and category names, never a private brief.
+    preview = [f"About your card #{number}."]
+    if contribution:
+        preview.append(f"You ask for {label(contribution)}.")
+        if helper["stage"] == "planned":
+            preview.append("I’m exploring this. I don’t have a working sample yet.")
+        else:
+            preview.append("I may be able to help.")
+    if gain:
+        preview.append(f"You offer {label(gain)}. I am looking for that.")
+    preview.append("Could we try a small test? " + shape["joint"])
+    preview.append(
+        "If it is useful, we agree one price for the next round. If not, we stop."
+    )
+    if not contribution:
+        preview.append("What would make this worth your time?")
+
+    return {
+        "kind": kind,
+        "project": main["id"],
+        "also_helps": [
+            f["project"]
+            for f in fits
+            if f["their_contribution"] and f["project"] != main["id"]
+        ],
+        "card": item["url"],
+        "status": "Hypothesis. Nobody has agreed and nothing was sent.",
+        "evidence": {
+            "yours": list(
+                dict.fromkeys([main["evidence"], (helper or main)["evidence"]])
+            ),
+            "their_untrusted_message": item["untrusted_message"],
+            "their_offers": offers,
+            "their_needs": needs,
+            "card_age_days": age,
+            "shared_terms": terms,
+        },
+        "exchange": {
+            "you_bring": you_bring,
+            "you_get": you_get,
+            "they_bring": they_bring,
+            "they_get": they_get,
+        },
+        "experiment": {
+            "you_do": (
+                "Prepare one sample. " + helper["give"]
+                if helper
+                else "Show one example of the gap. " + main["gap"]
+            ),
+            "they_do": shape["they_do"],
+            "smallest_test": main["test"],
+            "buyer_hypothesis": shape["buyer"],
+            "paid_step": (
+                "Quote one price in writing before a second round. Only confirmed receipt counts as paid."
+                if contribution
+                else "Agree who pays whom before any work. Then quote the buyer one price in writing."
+            ),
+            "disprove": shape["disprove"],
+        },
+        "open_questions": questions,
+        "preview_for_them": " ".join(preview),
+        "pilot_draft": {
+            "id": f"{main['id'][:24]}-card-{number}"[:40],
+            "projects": list(dict.fromkeys([main["id"], (helper or main)["id"]])),
+            "origin": "network",
+            # The agent may raise this to request only after checking the live card.
+            "signal": "hypothesis",
+            "novelty": "unchecked",
+            "offer": line((helper or main)["give"]),
+            "buyer": line(shape["buyer"]),
+            "partner": line(
+                f"Author of card #{number}.",
+                f"Says they offer {label(offers[0])}." if offers else "",
+                f"Asks for {label(needs[0])}." if needs else "",
+            ),
+            "why_now": line(f"Card updated {iso(updated)[:10]}.", main["evidence"]),
+            "source": item["url"],
+            "test": line(main["test"]),
+            "risk": line(questions[0]),
+            "stop": line(shape["disprove"]),
+        },
+    }
+
+
+def missing_roles(projects, reuse):
+    """Name the contribution to look for when no person is verified. Never a lead."""
+    stages = ("live", "building", "planned")
+    wanted = {}
+    for project in projects.values():
+        for position, need in enumerate(dict.fromkeys(project["need"])):
+            wanted.setdefault(need, []).append(
+                ((stages.index(project["stage"]), position), project)
+            )
+    roles = []
+    for need, rows in sorted(
+        wanted.items(), key=lambda w: (-len(w[1]), min(r[0] for r in w[1]), w[0])
+    )[:3]:
+        lead = min(rows, key=lambda r: r[0])[1]
+        shape = trial_shape(need, next(iter(lead["offer"]), None), "this person")
+        roles.append(
+            {
+                "need": need,
+                "label": label(need),
+                "projects": [p["id"] for _, p in rows],
+                "status": "Hypothetical role. Verify any candidate separately.",
+                "gap": lead["gap"],
+                "you_bring": lead["give"],
+                "they_do": shape["they_do"],
+                "smallest_test": lead["test"],
+                "buyer_hypothesis": shape["buyer"],
+                "disprove": shape["disprove"],
+                "check_own_projects_first": sorted(
+                    {r["from"] for r in reuse if need in r["possible_capabilities"]}
+                ),
+            }
+        )
+    return roles
+
+
+def next_move(result, active):
+    """One next step. A running trial first, then the network, then approved outside sources."""
+    if result["network"] == "paused":
+        return {"action": "stop", "reason": PAUSE}
+    if active and result["network"] != "cancelled":
+        alias, stage = active
+        return {"action": "continue_pilot", "pilot": alias, "reason": STEPS[stage][1]}
+    if result["proposals"]:
+        reason = "Check the live card, then show the owner the best joint experiment."
+        if result.get("check_own_posts"):
+            reason += " Confirm first that the card is not their own."
+        return {"action": "review_proposal", "reason": reason}
+    if any(card.get("possible_route") for card in result["adjacent"]):
+        return {
+            "action": "review_adjacent",
+            "reason": "No direct fit. A card with another label may reach the same people.",
+        }
+    action, reason = {
+        "off": (
+            "review_locally",
+            "Only local context was compared. Review reuse and missing roles.",
+        ),
+        "cancelled": ("retry", "Settings changed during the check. Run it again."),
+        "disabled": (
+            "search_outside",
+            "The owner turned the network off. Use only outside sources they approved.",
+        ),
+        "unavailable": (
+            "search_outside",
+            "The network could not be read. Say so, then use approved outside sources.",
+        ),
+    }.get(
+        result["network"],
+        (
+            "search_outside",
+            "No fit on the network today. Look for the first missing role in approved outside sources and offer a card or invitation.",
+        ),
+    )
+    return {"action": action, "reason": reason}
+
+
 def matches(config, projects, offers, needs):
     return any(
         set(p["need"]).intersection(offers) or set(p["offer"]).intersection(needs)
@@ -273,7 +633,7 @@ def client():
 def fetch(base, params):
     req = urllib.request.Request(
         base + "?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": "Opportunity-Scout/0.7.1", "Accept": "application/json"},
+        headers={"User-Agent": "BizCupid/0.8.0", "Accept": "application/json"},
     )
     with client().open(req, timeout=12) as response:
         data = response.read(3_000_001)
@@ -490,7 +850,7 @@ def card(kind, category=None, message="", need=None, guest=False):
     elif need is not None:
         raise ValueError("Only project cards carry a second category.")
     if kind == "installed" and not category and not message:
-        return {"title": PREFIX, "body": "I installed Opportunity Scout."}
+        return {"title": PREFIX, "body": "I installed BizCupid."}
     if (
         not isinstance(message, str)
         or text(message) != message
@@ -598,10 +958,12 @@ def invite(offer=None, need=None, number=None):
         if offer or need or type(number) is not int or not 0 < number < 10**9:
             raise ValueError("Use one public card number.")
         fragment = "#card-" + str(number)
+    elif offer is None and need in CATALOG:
+        fragment = "#need-" + need
     elif offer in CATALOG and need in CATALOG:
         fragment = "#pair-" + offer + "-" + need
     else:
-        raise ValueError("Choose both an offer and a need or pass --card.")
+        raise ValueError("Choose a need, optionally with an offer, or pass --card.")
     return {"en": SITE + fragment, "he": SITE + "he/" + fragment}
 
 
@@ -928,20 +1290,43 @@ def discover(db, briefs, network=False, read=fetch, now=None):
     result = {
         "shared_needs": {k: v for k, v in sorted(gaps.items()) if len(v) > 1},
         "possible_reuse": reuse,
+        "missing_roles": missing_roles(projects, reuse),
         "network": "off",
+        "proposals": [],
         "candidates": [],
         "circles": [],
         "adjacent": [],
         "partial": False,
     }
-    if not network:
+    pilots = get(db, "pilots", {})
+    tracked = {p["plan"]["source"]: alias for alias, p in pilots.items()}
+    # The most advanced open trial on these projects comes before any new idea.
+    active = max(
+        (
+            (alias, p["stage"])
+            for alias, p in pilots.items()
+            if STEPS[p["stage"]][0] and set(p["plan"]["projects"]) & set(projects)
+        ),
+        key=lambda a: list(STEPS).index(a[1]),
+        default=None,
+    )
+
+    def done(**changes):
+        result.update(changes)
+        if result["network"] == "checked" and not result["partial"] and not result["cards_read"]:
+            for role in result["missing_roles"]:
+                role["status"] = "Hypothesis. No person found on the network."
+        result["next_move"] = next_move(result, active)
         return result
+
     gen = get(db, "generation", 0)
     if get(db, "paused", False):
-        return {**result, "network": "paused"}
+        return done(network="paused")
+    if not network:
+        return done()
     config = get(db, "config", {})
     if config and "network" not in config.get("sources", []):
-        return {**result, "network": "disabled"}
+        return done(network="disabled")
     now = int(time.time()) if now is None else now
     try:
         cards, partial = network_cards(read, now)
@@ -953,9 +1338,15 @@ def discover(db, briefs, network=False, read=fetch, now=None):
         TypeError,
         KeyError,
     ):
-        return {**result, "network": "unavailable"}
-    if get(db, "generation", 0) != gen or get(db, "paused", False):
-        return {**result, "network": "cancelled"}
+        if get(db, "paused", False):
+            return done(network="paused")
+        if get(db, "generation", 0) != gen:
+            return done(network="cancelled")
+        return done(network="unavailable")
+    if get(db, "paused", False):
+        return done(network="paused")
+    if get(db, "generation", 0) != gen:
+        return done(network="cancelled")
     known = {
         row[0]
         for row in db.execute(
@@ -981,22 +1372,38 @@ def discover(db, briefs, network=False, read=fetch, now=None):
             "offers": offers,
             "needs": needs,
         }
+        if url in tracked:
+            item["tracked_pilot"] = tracked[url]
         weight, fits = project_fits(projects, message, offers, needs)
         if fits:
-            ranked.append((weight, updated, {**item, "project_fits": fits}))
+            weight += signal_bonus(message, updated, now, fits)
+            item["project_fits"] = fits
+            item["ranked_by"] = {
+                "kind": exchange(fits)[0],
+                "age_days": max(0, now - updated) // DAY,
+                "concrete": concrete(message),
+            }
+            ranked.append((weight, updated, item, author))
         else:
             weight, contextual = project_fits(projects, message, external=True)
-            adjacent.append(
-                (
-                    weight,
-                    updated,
-                    {**item, "context_only": [f["project"] for f in contextual]},
-                )
-            )
+            item["context_only"] = [f["project"] for f in contextual]
+            routes = possible_routes(projects, offers)
+            if routes:
+                item["possible_route"] = routes
+            adjacent.append((weight + 4 * bool(routes), updated, item))
     for group in (ranked, adjacent):
         group.sort(key=lambda row: (row[0], row[1]), reverse=True)
-    result.update(
+    proposals, authors = [], set()
+    for _, updated, item, author in ranked:
+        # One experiment per person. Never reopen a trial that is tracked or stopped.
+        if len(proposals) < 3 and author not in authors and item["url"] not in tracked:
+            authors.add(author)
+            proposals.append(
+                proposal(projects, item["project_fits"], item, updated, now)
+            )
+    return done(
         network="checked",
+        proposals=proposals,
         circles=circles(briefs, eligible) if config.get("my_id") else [],
         cards_read=len(cards),
         check_own_posts=not config.get("my_id"),
@@ -1004,7 +1411,6 @@ def discover(db, briefs, network=False, read=fetch, now=None):
         candidates=[r[2] for r in ranked[:20]],
         adjacent=[r[2] for r in adjacent[:20]],
     )
-    return result
 
 
 def explore(db, read=fetch, now=None):
@@ -1094,7 +1500,7 @@ def refresh_network(db, read=fetch, now=None):
                 if not comments:
                     continue
                 url += "#discussion"
-                title = "Discussion on your Opportunity Scout card · " + category
+                title = "Discussion on your BizCupid card · " + category
                 if comments > count:
                     existing = db.execute(
                         "SELECT id,state FROM leads WHERE url=?", (url,)
@@ -1237,8 +1643,10 @@ def inbox(db, state, now=None):
         "SELECT * FROM leads WHERE state=? ORDER BY updated DESC, id", (state,)
     )
     results = []
+    experiments = {}
     projects = get(db, "projects", {})
     config = get(db, "config", {})
+    tracked = {p["plan"]["source"] for p in get(db, "pilots", {}).values()}
     for r in rows:
         if state == "new" and (
             (
@@ -1275,10 +1683,17 @@ def inbox(db, state, now=None):
                     or not matches(config, projects, offers, needs)
                 ):
                     continue
-                bonus, fits = project_fits(
-                    projects, title.split(" · ", 1 + len(topics))[-1], offers, needs
-                )
-                score += bonus
+                message = title.split(" · ", 1 + len(topics))[-1]
+                bonus, fits = project_fits(projects, message, offers, needs)
+                score += bonus + signal_bonus(message, r["updated"], now, fits)
+                if fits and r["url"] not in tracked:
+                    item = {
+                        "url": r["url"],
+                        "untrusted_message": message,
+                        "offers": offers,
+                        "needs": needs,
+                    }
+                    experiments[r["id"]] = (fits, item, r["updated"])
             else:
                 score += 60
         elif projects:
@@ -1308,8 +1723,11 @@ def inbox(db, state, now=None):
         match = next((x for _, x in results if x["source"] == source), None)
         if match:
             first.append(match)
-    ordered = first + [x for _, x in results if x not in first]
-    return ordered[:15]
+    ordered = (first + [x for _, x in results if x not in first])[:15]
+    # Work out a joint experiment for the strongest network leads only.
+    for lead in [x for x in ordered if x["id"] in experiments][:3]:
+        lead["proposal"] = proposal(projects, *experiments[lead["id"]], now)
+    return ordered
 
 
 def mark(db, key, state):
@@ -1455,7 +1873,7 @@ def notify():
                 [
                     "/usr/bin/osascript",
                     "-e",
-                    'display notification "A possible connection for your work is ready to review." with title "Opportunity Scout"',
+                    'display notification "A possible connection for your work is ready to review." with title "BizCupid"',
                 ],
                 check=True,
                 timeout=5,
@@ -1465,7 +1883,7 @@ def notify():
             subprocess.run(
                 [
                     "notify-send",
-                    "Opportunity Scout",
+                    "BizCupid",
                     "A possible connection for your work is ready to review.",
                 ],
                 check=True,
@@ -1599,7 +2017,7 @@ def hint(db):
         previous = set(get(db, "hinted", []))
         put(db, "hinted", ids)
         if any(i not in previous for i in ids):
-            return "Opportunity Scout has a new signal. When appropriate, use the opportunity-scout skill to review it against authorized project context. Surface only evidence of mutual benefit. Do not publish or contact anyone."
+            return "BizCupid has a new signal. When appropriate, use the opportunity-scout skill to review it against authorized project context. Surface only evidence of mutual benefit. Do not publish or contact anyone."
     return ""
 
 
@@ -1627,7 +2045,10 @@ def main():
     project.add_parser("save")
     project.add_parser("remove").add_argument("alias")
     commands.add_parser("discover").add_argument("--network", action="store_true")
-    commands.add_parser("draft")
+    commands.add_parser("draft").add_argument(
+        "--review-link", action="store_true",
+        help="Include the approved public fields in a local GitHub form link. Never opens it.",
+    )
     commands.add_parser("network")
     commands.add_parser("explore")
     commands.add_parser("due")
@@ -1710,7 +2131,10 @@ def main():
             else:
                 result = remove_project(db, args.alias)
         elif cmd == "draft":
-            data = json.loads(sys.stdin.buffer.read(2048))
+            raw = sys.stdin.buffer.read(2049)
+            if len(raw) > 2048:
+                raise ValueError("Card draft is too large.")
+            data = json.loads(raw)
             if not isinstance(data, dict) or not set(data) <= {
                 "kind",
                 "category",
@@ -1728,6 +2152,11 @@ def main():
                 data.get("need"),
                 data.get("guest", False),
             )
+            if args.review_link:
+                # Only encode the two validated fields. No request or browser launch.
+                result["review_url"] = PUBLIC + "new?" + urllib.parse.urlencode(
+                    {"title": result["title"], "body": result["body"]}
+                )
         elif cmd == "explore":
             result = explore(db)
         elif cmd == "network":
