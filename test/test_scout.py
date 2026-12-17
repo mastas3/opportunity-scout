@@ -161,6 +161,38 @@ class Tests(unittest.TestCase):
         self.assertEqual(s.inbox(self.db, "new", now), [])
         self.assertEqual(len(s.inbox(self.db, "saved", now)), 1)
 
+    def test_optional_counter(self):
+        sent = []
+
+        def record(i, m):
+            sent.append((i, m))
+
+        s.count_activity(self.db, now=now, send=record)
+        self.assertEqual(sent, [])
+        s.count_activity(self.db, "on", now, record)
+        s.count_activity(self.db, now=now, send=record)
+        self.assertEqual(len(sent), 1)
+        self.assertRegex(sent[0][0], r"^[a-f0-9]{64}$")
+        s.count_activity(self.db, now=now + s.DAY, send=record)
+        self.assertEqual(sent[0], sent[1])
+        s.pause(self.db, True)
+        s.count_activity(self.db, now=now + 2 * s.DAY, send=record)
+        self.assertEqual(len(sent), 2)
+        s.count_activity(self.db, "off", now, record)
+        self.assertEqual(sent[2], (sent[0][0], "DELETE"))
+        self.assertIsNone(s.get(self.db, "activity_id"))
+        self.assertFalse(s.status(self.db)["anonymous_count_enabled"])
+
+    def test_offline_removal(self):
+        def fails(*args):
+            raise OSError()
+
+        s.count_activity(self.db, "on", now, fails)
+        s.count_activity(self.db, "off", now, fails)
+        self.assertTrue(s.status(self.db)["removal_pending"])
+        s.count_activity(self.db, now=now + s.DAY, send=lambda *_: self.fail())
+        self.assertFalse(s.status(self.db)["anonymous_count_enabled"])
+
 
 if __name__ == "__main__":
     unittest.main()

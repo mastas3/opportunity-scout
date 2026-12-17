@@ -80,6 +80,9 @@ def status(db):
         "search": get(db, "config"),
         "paused": get(db, "paused", False),
         "last_scan": get(db, "last"),
+        "anonymous_count_enabled": get(db, "share_activity", False),
+        "removal_pending": bool(get(db, "activity_id"))
+        and not get(db, "share_activity", False),
         "local_watch_seen_recently": get(db, "lease", 0) > time.time(),
         "counts": dict(db.execute("SELECT state, count(*) FROM leads GROUP BY state")),
         "note": "Agent schedules are managed separately by the host.",
@@ -91,19 +94,22 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def fetch(base, params):
+def client():
     context = ssl.create_default_context()
     # Some standalone macOS Python builds ship without a default CA bundle.
     if sys.platform == "darwin" and not context.cert_store_stats()["x509_ca"]:
         context.load_verify_locations(cafile="/etc/ssl/cert.pem")
-    client = urllib.request.build_opener(
+    return urllib.request.build_opener(
         NoRedirect, urllib.request.HTTPSHandler(context=context)
     )
+
+
+def fetch(base, params):
     req = urllib.request.Request(
         base + "?" + urllib.parse.urlencode(params),
         headers={"User-Agent": "Opportunity-Scout/0.1", "Accept": "application/json"},
     )
-    with client.open(req, timeout=12) as response:
+    with client().open(req, timeout=12) as response:
         data = response.read(3_000_001)
     if len(data) > 3_000_000:
         raise ValueError("Oversized response")
@@ -216,6 +222,54 @@ def search(read, source, topic, thread, now):
     return rows, bool(result.get("incomplete_results"))
 
 
+def transmit(installation, method):
+    payload = json.dumps({"id": installation}).encode("ascii")
+    request = urllib.request.Request(
+        "https://whoneedsthis.netlify.app/api/activity",
+        data=payload,
+        method=method,
+        headers={"Content-Type": "application/json"},
+    )
+    with client().open(request, timeout=6) as response:
+        result = json.loads(response.read(1024))
+    expected = "recorded" if method == "POST" else "removed"
+    if not isinstance(result, dict) or result.get(expected) is not True:
+        raise ValueError("Counter unavailable")
+
+
+def count_activity(db, choice=None, now=None, send=transmit):
+    # Never run on an ordinary install. One optional check-in per UTC day.
+    day = iso(int(time.time()) if now is None else now)[:10]
+    if choice is not None:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            put(db, "share_activity", choice == "on")
+            if choice == "on" and not get(db, "activity_id"):
+                put(db, "activity_id", os.urandom(32).hex())
+    enabled = get(db, "share_activity", False)
+    if choice is None and (
+        not enabled or get(db, "paused", False) or get(db, "sent_day") == day
+    ):
+        return "unchanged"
+    identifier = get(db, "activity_id")
+    if not identifier:
+        return "off"
+    try:
+        send(identifier, "POST" if enabled else "DELETE")
+    except (ValueError, OSError):
+        return (
+            "check-in unavailable"
+            if enabled
+            else "off, removal pending. Retry count off"
+        )
+    with db:
+        if enabled:
+            put(db, "sent_day", day)
+        else:
+            db.execute("DELETE FROM settings WHERE key IN ('activity_id','sent_day')")
+    return "on" if enabled else "off"
+
+
 def scan(db, read=fetch, now=None):
     now = int(time.time()) if now is None else now
     generation = get(db, "generation", 0)
@@ -282,6 +336,8 @@ def scan(db, read=fetch, now=None):
             "warnings": warnings,
         }
         put(db, "last", report)
+    if complete and get(db, "share_activity", False):
+        report["activity"] = count_activity(db, now=now)
     return report
 
 
@@ -390,6 +446,7 @@ def watch(db, hours):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("count").add_argument("choice", choices=["on", "off"])
     setup = commands.add_parser("configure")
     setup.add_argument("--topic", action="append", required=True)
     setup.add_argument("--source", choices=SOURCES, action="append", required=True)
@@ -408,7 +465,9 @@ def main():
     db = database(Path.home() / ".opportunity-scout")
     try:
         cmd = args.command
-        if cmd == "configure":
+        if cmd == "count":
+            result = {"activity": count_activity(db, args.choice)}
+        elif cmd == "configure":
             result = configure(db, args.topic, args.source)
         elif cmd == "scan":
             result = scan(db)

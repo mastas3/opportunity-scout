@@ -43,3 +43,7 @@ For a peer outside the feeds, offer a forwardable question without identifying d
 ## Pause and removal
 
 On “pause Scout”, run `pause`, disable the matching host schedule and check both. A local watch exits after its current request or sleep. On “resume”, use `resume` and restore only the agreed schedule or process. For removal, stop first. Ask whether to preserve the local inbox before deleting anything. Only remove the installation and state the user chose. Do not remove other skills or agent settings.
+
+## Optional community count
+
+Off by default and independent of watching. After setup, tell the person once that they can choose to be counted by saying “count this installation”. Do not interrupt a one-time search. Explain that the public seven-day total counts installations, not people. Netlify receives a random per-installation ID, plus ordinary connection metadata, on enrollment and at most once per UTC day on subsequent successful scans. No search topics or matches go to the counter. With explicit agreement only, use `count on`. Never make participation a condition of use or assume consent from the act of installing or enabling a schedule. `count off` stops reporting and requests removal. If removal is pending, explain the retry. For an enrolled uninstall, offer removal before erasing the database. A paused watch stops automatic check-ins. Check the result and state any failure.
