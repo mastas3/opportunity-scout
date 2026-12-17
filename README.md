@@ -1,6 +1,8 @@
 # Opportunity Scout
 
-**[Try Opportunity Scout →](https://mastas3.github.io/opportunity-scout/)**
+[לניסיון בעברית](https://whoneedsthis.netlify.app/) · [English](https://whoneedsthis.netlify.app/en/)
+
+**[Try Opportunity Scout →](https://whoneedsthis.netlify.app/en/)**
 
 Tell your coding agent about one problem you solved. It looks for people who need something similar and brings one promising lead back to the conversation. You decide whether to explore it or draft a reply.
 
@@ -8,9 +10,9 @@ Free, MIT-licensed beta. No Scout account, hosted dashboard or shared directory 
 
 ## Start in your usual agent
 
-[Copy the setup request](https://mastas3.github.io/opportunity-scout/) or paste the following into a coding agent with Git and local skill support.
+[Copy the setup request](https://whoneedsthis.netlify.app/en/) or paste the following into a coding agent with Git and local skill support.
 
-> Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit c8dc1d5ebce30e5e5560adb0e7b4c3b84bf3febe. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
+> Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 8f24ae304ef3b3a51ea2b3e67baba899e2879e78. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
 >
 > Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money.
 
@@ -37,12 +39,18 @@ The helper looks for 1–3 approved phrases in the last 30 days. It samples up t
 
 ## Data and control
 
-The helper sends only generic search terms and query filters via unauthenticated requests. Feeds see connection metadata. Keep confidential information out of topics and chats. The helper stores topics, lead numbers, public titles, links, timestamps and decisions in a local SQLite file at `~/.opportunity-scout/inbox.sqlite3`. Assistants with access to the same OS account can share that file. Choose one agent to review leads to avoid duplicate alerts. The database is unencrypted. Host chats, tools and schedules have their own retention policies.
+By default, the helper sends only generic search terms and query filters to the selected public feeds via unauthenticated requests. Feeds see connection metadata. Keep confidential information out of topics and chats. The helper stores topics, lead numbers, public titles, links, timestamps and decisions in a local SQLite file at `~/.opportunity-scout/inbox.sqlite3`. Assistants with access to the same OS account can share that file. Choose one agent to review leads to avoid duplicate alerts. The database is unencrypted. Host chats, tools and schedules have their own retention policies.
 
 To stop, ask your agent to pause Scout and check that scheduled tasks are disabled. To uninstall, stop the watch, remove only the skill folder and choose whether to retain the inbox. Removing the inbox erases prior decisions.
+
+## Optional live count
+
+The Netlify page refreshes every minute while visible. It counts distinct **participating installations** seen today or in the preceding six UTC days. A single person may have several installs. Using the prompt, visiting the page, downloading a ZIP or installing the skill does not enroll anyone. The figure is self-reported, does not identify unique humans and excludes older versions without the feature.
+
+To opt in, tell your agent “Count this installation.” The helper sends a random local identifier to the activity endpoint when enabled, then at most once per UTC day after successful scans. Netlify receives standard connection metadata. The function stores a one-way digest of the identifier and the UTC day in Netlify Blobs. The request contains no project names, queries, findings or account information. A daily task clears expired entries. Ask your agent to stop counting to disable reports and request deletion. If offline, retry removal when connected. Monitoring works independently of the counter.
 
 ## For contributors
 
 [Read the skill](skills/opportunity-scout/SKILL.md) and [inspect the helper](skills/opportunity-scout/scripts/scout.py). You can also copy the `skills/opportunity-scout` directory to your agent's personal skills folder manually. Never overwrite an existing skill without reviewing local changes. There are no runtime packages to install.
 
-Run `python3 -m unittest discover -s test` for offline tests with fictional data. The static site in `docs` needs no build. [License](LICENSE).
+Run `python3 -m unittest discover -s test` for offline tests with fictional data. The landing pages in `docs` need no build. The live activity API and expiry job run on Netlify. For their tests run `npm ci` and `npm test`. Local code under `skills` does not depend on npm. [License](LICENSE).
