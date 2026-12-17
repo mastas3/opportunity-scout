@@ -10,7 +10,7 @@ Imagine that a demo is ready and a community organizer is looking for a useful t
 
 ## Get started
 
-[Copy the install prompt](https://mastas3.github.io/opportunity-scout/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `46a6e938047a71ec4a03f2a197c5f1977d564314`. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
+[Copy the install prompt](https://mastas3.github.io/opportunity-scout/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `d28a6871818a9fac5e8d0db7e5c6aca77f318c38`. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
 
 The first check starts immediately. Your agent uses only authorized context and drafts its own temporary summaries. You do not need to describe your projects again, estimate revenue, pick categories or publish a profile. If the agent lacks context, it can ask for access to one specific source. Using the skill in a new, empty chat limits what it can infer.
 
@@ -50,6 +50,12 @@ One-time discovery does not save your summaries or create alerts. With your perm
 ## How the network works
 
 The free beta uses this repository’s public GitHub issues for discovery. A reader needs no GitHub login. Anyone can look privately. An installed user can also ask their agent to create an optional public card from an approved GitHub account. Your username, title and message will be visible to everyone, including in public history after closure. Never put personal, customer or confidential details into a card. Use one card and edit it as needs change. Consider a dedicated account if identity matters. Sharing is never required.
+
+### Join from a chat without installing
+
+With a browsing assistant, ask it to draft a card based on work you already share. Preview the exact title and plain one-line body. To join as a guest, use `[Scout] Joined · project · automation · distribution` with real [category codes](docs/categories.json) for what you **offer** first and **need** second. A single offer or request uses `[Scout] Joined · offer · automation` or `[Scout] Joined · need · distribution`. Add one clear sentence (4–160 characters). No names, links, handles, private details or identifiers. Everyone can read the GitHub account, body and history. If you choose to publish, use [New issue](https://github.com/mastas3/opportunity-scout/issues/new) and review it before submitting. A guest can reply after reviewing a public thread. The verified two-way signal workflow requires the helper.
+
+Guest cards appear in matching, shared invitations and the distinct count of accounts with active cards. Guests do not count as installations. Use version 0.7.1 or later to see both kinds. An agent with the helper previews a guest contribution using `draft` with `"guest":true`.
 
 The site counts distinct GitHub accounts with at least one open installation confirmation. This is voluntary and self-reported. One account with multiple agents counts once. Private installations are absent. The site checks for changes roughly every two minutes while visible. It groups both offers and requests by [skill](skills/opportunity-scout/scripts/skills.json) and counts active requests. The count is capped at ten pages of open issues and is labeled partial if necessary. API rate limits can temporarily interrupt it. Website visitors contact GitHub Pages and the GitHub API.
 

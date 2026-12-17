@@ -126,6 +126,8 @@ addEventListener('hashchange',()=>{
 })
 
 const prefix = '[Scout] Installed'
+const guestPrefix = '[Scout] Joined'
+const people = document.getElementById('people')
 let timer, busy = false, last = 0
 async function read(url, signal) {
   const response = await fetch(url, {credentials:'omit', referrerPolicy:'no-referrer', signal})
@@ -144,7 +146,7 @@ async function refresh() {
     catalogCache = catalog
     showInvitation(catalog, feedCache)
     const cards = new Map()
-    const members = new Set(), offers = new Map(), needs = new Set(), requests = new Map()
+    const contributors = new Set(), members = new Set(), offers = new Map(), needs = new Set(), requests = new Map()
     let partial = false
     for (let page=1; page<=10; page++) {
       const data = await read(endpoint+'?state=open&per_page=100&sort=updated&direction=desc&page='+page,controller.signal)
@@ -158,15 +160,16 @@ async function refresh() {
         const parts = item.title.split(' · ')
         const [, kind, key, need] = parts
         const project = kind === 'project'
-        if (parts[0] !== prefix || !Object.hasOwn(catalog,key) ||
+        if (![prefix,guestPrefix].includes(parts[0]) || !Object.hasOwn(catalog,key) ||
             (project ? parts.length !== 4 || !Object.hasOwn(catalog,need)
                      : parts.length !== 3 || !['offer','need'].includes(kind))) continue
         const message = typeof item.body === 'string' ? item.body.trim() : ''
         if ([...message].length < 4 || [...message].length > 160 ||
             /[@<>/]|https?:|www[.]|\d{5}|[a-z0-9]{30}|[\p{C}]|\s\s/iu.test(message)) continue
-        members.add(id)
+        if (parts[0]===prefix) members.add(id)
         const age = Date.now()-Date.parse(item.updated_at)
         if (item.locked || !Number.isFinite(age) || age > 30*86400000 || age < -600000) continue
+        contributors.add(id)
         if (item.number < 1e9) cards.set(item.number, {
           offer: kind==='need' ? null : key, need: project ? need : kind==='need' ? key : null
         })
@@ -188,6 +191,11 @@ async function refresh() {
     const label = total===1 && !partial ? localize('חשבון אחד אישר התקנה','1 account confirmed installation') :
       localize(numeral+' חשבונות אישרו התקנה',numeral+' accounts confirmed installation')
     summary.textContent = label
+    const size=contributors.size+(partial?'+':'')
+    people.textContent=contributors.size===1 && !partial ?
+      localize('חשבון אחד עם כרטיס פעיל','1 account with an active card') :
+      localize(size+' חשבונות עם כרטיס פעיל',size+' accounts with active cards')
+    people.hidden=false
     count.textContent = localize('מה אנשים מציעים','What people offer')
     renderCategories(list, offers, catalog)
     renderCategories(wanted, requests, catalog)
@@ -199,7 +207,7 @@ async function refresh() {
     activity.hidden = false
   } catch {
     feedCache = null
-    exchange.hidden = true
+    exchange.hidden = people.hidden = true
     showInvitation(catalogCache, null)
     summary.textContent = localize('לנתוני הרשת','See network activity')
     count.textContent = localize('הנתונים זמנית לא זמינים','Live count temporarily unavailable')
