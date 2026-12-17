@@ -1,6 +1,10 @@
 """Local, dependency-free inbox for a coding assistant. Public feeds and optional community check-ins."""
 
 import argparse
+import queue
+import threading
+import subprocess
+import http.client
 import datetime as dt
 import html
 import json
@@ -18,8 +22,13 @@ import urllib.request
 
 DAY = 86400
 ACTIVITY_URL = "https://whoneedsthis.netlify.app/api/activity"
-CATALOG = json.loads(Path(__file__).with_name("skills.json").read_text(encoding="utf-8"))
+CATALOG = json.loads(
+    Path(__file__).with_name("skills.json").read_text(encoding="utf-8")
+)
 SOURCES = ("github", "ask", "hiring")
+NETWORK = "https://api.github.com/repos/mastas3/opportunity-scout/issues"
+PUBLIC = "https://github.com/mastas3/opportunity-scout/issues/"
+PREFIX = "[Scout] Installed"
 HN = "https://hn.algolia.com/api/v1/search_by_date"
 GH = "https://api.github.com/search/issues"
 PAUSE = "Scout is paused. No searches were made."
@@ -50,9 +59,18 @@ def put(db, key, value):
     db.execute("INSERT OR REPLACE INTO settings VALUES(?,?)", (key, json.dumps(value)))
 
 
-def configure(db, topics, sources):
+def configure(db, topics, sources, offer=(), need=(), my_id=None):
     topics = list(dict.fromkeys(" ".join(t.lower().split()) for t in topics))
-    if not 1 <= len(topics) <= 3 or not sources or not set(sources) <= set(SOURCES):
+    network = "network" in sources
+    if not sources or not set(sources) <= {*SOURCES, "network"}:
+        raise ValueError("Choose network or an external feed.")
+    if network and not (offer or need):
+        raise ValueError(
+            "Choose a category you can offer or need for private matching."
+        )
+    if not set(offer).union(need) <= set(CATALOG) or (my_id is not None and my_id <= 0):
+        raise ValueError("Unknown category or account number.")
+    if len(topics) > 3 or (not topics and set(sources) & set(SOURCES)):
         raise ValueError("Use 1–3 topics and select at least one source.")
     for topic in topics:
         if (
@@ -65,15 +83,26 @@ def configure(db, topics, sources):
             )
     with db:
         db.execute("BEGIN IMMEDIATE")
-        put(db, "config", {"topics": topics, "sources": sorted(set(sources))})
+        config = {
+            "topics": topics,
+            "sources": sorted(set(sources), key=lambda x: (x != "network", x)),
+        }
+        if network:
+            config.update(offer=sorted(set(offer)), need=sorted(set(need)), my_id=my_id)
+        put(db, "config", config)
         put(db, "generation", get(db, "generation", 0) + 1)
         # Dismiss stale unreviewed leads after a change of scope.
         for row in db.execute("SELECT * FROM leads WHERE state='new'").fetchall():
+            if row["source"] == "network":
+                if not network:
+                    db.execute("DELETE FROM leads WHERE id=?", (row["id"],))
+                continue
             if row["source"] not in sources or not set(json.loads(row["topics"])) & set(
                 topics
             ):
                 db.execute("DELETE FROM leads WHERE id=?", (row["id"],))
         put(db, "last", None)
+        put(db, "network_last", None)
     return status(db)
 
 
@@ -82,6 +111,8 @@ def status(db):
         "search": get(db, "config"),
         "paused": get(db, "paused", False),
         "last_scan": get(db, "last"),
+        "network": get(db, "network_last"),
+        "listener": listener_status(db),
         "public_skills": get(db, "public_skills", []),
         "update_pending": get(db, "update_pending", False),
         "anonymous_count_enabled": get(db, "share_activity", False),
@@ -89,7 +120,7 @@ def status(db):
         and not get(db, "share_activity", False),
         "local_watch_seen_recently": get(db, "lease", 0) > time.time(),
         "counts": dict(db.execute("SELECT state, count(*) FROM leads GROUP BY state")),
-        "note": "Agent schedules are managed separately by the host.",
+        "note": "A listener requires a live process. Matching does not publish anything.",
     }
 
 
@@ -111,7 +142,7 @@ def client():
 def fetch(base, params):
     req = urllib.request.Request(
         base + "?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": "Opportunity-Scout/0.1", "Accept": "application/json"},
+        headers={"User-Agent": "Opportunity-Scout/0.4", "Accept": "application/json"},
     )
     with client().open(req, timeout=12) as response:
         data = response.read(3_000_001)
@@ -186,6 +217,7 @@ def search(read, source, topic, thread, now):
             url = item.get("html_url", "")
             if (
                 item.get("state") != "open"
+                or url.startswith(PUBLIC)
                 or item.get("pull_request")
                 or item.get("locked")
                 or not re.fullmatch(
@@ -258,7 +290,9 @@ def transmit(installation, method, skills=()):
 def count_activity(db, choice=None, now=None, send=transmit, skills=None):
     """Sync a user-approved change immediately, otherwise once per UTC day."""
     if skills is not None and (
-        choice != "on" or not isinstance(skills, list) or len(skills) > 3
+        choice != "on"
+        or not isinstance(skills, list)
+        or len(skills) > 3
         or not all(isinstance(k, str) and k in CATALOG for k in skills)
         or len(skills) != len(set(skills))
     ):
@@ -279,9 +313,9 @@ def count_activity(db, choice=None, now=None, send=transmit, skills=None):
                 put(db, "activity_id", os.urandom(32).hex())
         enabled = get(db, "share_activity", False)
         if choice is None and (
-            not enabled or get(db, "paused", False) or (
-                get(db, "sent_day") == day and not get(db, "update_pending", False)
-            )
+            not enabled
+            or get(db, "paused", False)
+            or (get(db, "sent_day") == day and not get(db, "update_pending", False))
         ):
             return "unchanged"
         identifier = get(db, "activity_id")
@@ -308,6 +342,172 @@ def count_activity(db, choice=None, now=None, send=transmit, skills=None):
     return "on" if enabled else "off"
 
 
+def listener_status(db):
+    state = get(db, "listener")
+    if not state or get(db, "lease", 0) <= time.time() or get(db, "paused", False):
+        return {"state": "stopped"}
+    return state
+
+
+def card(kind, category=None, message=""):
+    """Build an exact, local preview. No POST or credential handling."""
+    if kind == "installed" and not category and not message:
+        return {"title": PREFIX, "body": "I installed Opportunity Scout."}
+    if (
+        not isinstance(message, str)
+        or text(message) != message
+        or not 4 <= len(message) <= 160
+    ):
+        raise ValueError("Use a short, single-line description.")
+    if kind not in ("offer", "need") or category not in CATALOG:
+        raise ValueError("Choose offer or need and a category from skills list.")
+    if re.search(r"[@<>/]|https?:|www[.]|\d{5}|[a-z0-9]{30}", message, re.I):
+        raise ValueError("Omit links, contact details and identifiers.")
+    return {"title": PREFIX + " · " + kind + " · " + category, "body": message}
+
+
+def network_cards(read, now):
+    cards = {}
+    for page in range(1, 11):
+        items = read(
+            NETWORK,
+            {
+                "state": "open",
+                "per_page": 100,
+                "sort": "updated",
+                "direction": "desc",
+                "page": page,
+                "since": iso(now - 31 * DAY).replace("+00:00", "Z"),
+            },
+        )
+        if not isinstance(items, list):
+            raise ValueError("Unexpected public network response.")
+        for item in items:
+            if (
+                not isinstance(item, dict)
+                or item.get("state") != "open"
+                or "pull_request" in item
+            ):
+                continue
+            number, user = item.get("number"), item.get("user") or {}
+            if (
+                type(number) is not int
+                or number <= 0
+                or item.get("html_url") != PUBLIC + str(number)
+            ):
+                continue
+            if (
+                user.get("type") != "User"
+                or type(user.get("id")) is not int
+                or user["id"] <= 0
+            ):
+                continue
+            parts = (item.get("title") or "").split(" · ")
+            if len(parts) != 3 or parts[0] != PREFIX or item.get("locked"):
+                continue
+            kind, category = parts[1:]
+            try:
+                record = card(kind, category, (item.get("body") or "").strip())
+                updated = timestamp(item["updated_at"])
+            except (ValueError, AttributeError, TypeError, KeyError, OverflowError):
+                continue
+            comments = item.get("comments", 0)
+            if type(comments) is not int or comments < 0:
+                continue
+            cards[number] = (
+                user["id"],
+                kind,
+                category,
+                record["body"],
+                updated,
+                comments,
+            )
+        if len(items) < 100:
+            return cards, False
+    return cards, True
+
+
+def refresh_network(db, read=fetch, now=None):
+    now = int(time.time()) if now is None else now
+    gen, config = get(db, "generation", 0), get(db, "config", {})
+    if get(db, "paused", False) or "network" not in config.get("sources", []):
+        return {"enabled": False}
+    cards, partial = network_cards(read, now)
+    matched, added = set(), []
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if get(db, "generation", 0) != gen or get(db, "paused", False):
+            return {"cancelled": True}
+        activity = get(db, "my_comments", {})
+        fresh_activity = {}
+        for number, (
+            author,
+            kind,
+            category,
+            message,
+            updated,
+            comments,
+        ) in cards.items():
+            if not now - 30 * DAY <= updated <= now + 600:
+                continue
+            url = PUBLIC + str(number)
+            if author == config.get("my_id"):
+                # Notify of discussion activity, never match the user to their own offer.
+                count = activity.get(str(number), 0)
+                fresh_activity[str(number)] = comments
+                if not comments:
+                    continue
+                url += "#discussion"
+                title = "Discussion on your Scout card · " + category
+                if comments > count:
+                    existing = db.execute(
+                        "SELECT id,state FROM leads WHERE url=?", (url,)
+                    ).fetchone()
+                    if existing and existing["state"] not in ("saved", "passed"):
+                        db.execute(
+                            "UPDATE leads SET state='new' WHERE id=?", (existing["id"],)
+                        )
+                        added.append(existing["id"])
+                        put(
+                            db,
+                            "hinted",
+                            [i for i in get(db, "hinted", []) if i != existing["id"]],
+                        )
+            else:
+                if category not in config["offer" if kind == "need" else "need"]:
+                    continue
+                title = kind + " · " + category + " · " + message
+            matched.add(url)
+            old = db.execute("SELECT * FROM leads WHERE url=?", (url,)).fetchone()
+            if old:
+                db.execute(
+                    "UPDATE leads SET title=?, updated=?, topics=?, seen=?, source='network' WHERE url=?",
+                    (title, updated, json.dumps([category]), now, url),
+                )
+            else:
+                row = db.execute(
+                    "INSERT INTO leads(url,source,title,topics,updated,seen,state) VALUES(?,'network',?,?,?,?,'new')",
+                    (url, title, json.dumps([category]), updated, now),
+                )
+                added.append(row.lastrowid)
+        for row in db.execute(
+            "SELECT id,url FROM leads WHERE source='network' AND state='new'"
+        ).fetchall():
+            if row["url"] not in matched:
+                db.execute("UPDATE leads SET seen=0 WHERE id=?", (row["id"],))
+        result = {
+            "at": iso(now),
+            "cards": len(cards),
+            "matched": len(matched),
+            "new": len(added),
+            "new_ids": added,
+            "partial": partial,
+        }
+        put(db, "my_comments", fresh_activity)
+        put(db, "network_last", result)
+        return result
+
+
 def scan(db, read=fetch, now=None):
     now = int(time.time()) if now is None else now
     generation = get(db, "generation", 0)
@@ -317,7 +517,20 @@ def scan(db, read=fetch, now=None):
     if not config:
         raise ValueError("Choose public topics and sources with your assistant first.")
     found, warnings, complete = {}, [], 0
+    network = None
+    if "network" in config["sources"]:
+        try:
+            network = refresh_network(db, read, now)
+            if network.get("cancelled"):
+                return network
+            if network.get("partial"):
+                warnings.append("Network incomplete")
+            complete += 1
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            warnings.append("Network unavailable. External results only.")
     for source in config["sources"]:
+        if source == "network":
+            continue
         if get(db, "generation", 0) != generation:
             return {"cancelled": True}
         thread = None
@@ -369,8 +582,9 @@ def scan(db, read=fetch, now=None):
         report = {
             "at": iso(now),
             "completed": complete,
-            "found": len(found),
-            "new": added,
+            "found": len(found) + (network or {}).get("matched", 0),
+            "new": added + (network or {}).get("new", 0),
+            "network": network,
             "warnings": warnings,
         }
         put(db, "last", report)
@@ -382,15 +596,26 @@ def scan(db, read=fetch, now=None):
 def inbox(db, state, now=None):
     now = int(time.time()) if now is None else now
     last = get(db, "last")
+    streamed = set(get(db, "streamed", []))
     rows = db.execute(
         "SELECT * FROM leads WHERE state=? ORDER BY updated DESC, id", (state,)
     )
     results = []
     for r in rows:
         if state == "new" and (
-            not last
-            or iso(r["seen"]) != last["at"]
-            or now - r["seen"] > 2 * DAY
+            (
+                r["source"] != "network"
+                and r["id"] not in streamed
+                and (
+                    not last
+                    or iso(r["seen"]) != last["at"]
+                    or now - r["seen"] > 2 * DAY
+                )
+            )
+            or (
+                r["source"] == "network"
+                and (not r["seen"] or not get(db, "network_last"))
+            )
             or now - r["updated"] > 30 * DAY
         ):
             continue
@@ -402,6 +627,8 @@ def inbox(db, state, now=None):
                 re.search(r"help wanted|looking for|bounty|seeking|how do", title, re.I)
             )
         )
+        if r["source"] == "network":
+            score += 100
         results.append(
             (
                 score,
@@ -419,8 +646,8 @@ def inbox(db, state, now=None):
     if state != "new":
         return [x for _, x in results]
     results.sort(key=lambda pair: -pair[0])
-    # Mix sources so a flood of issues cannot bury the only hiring post.
-    first = []
+    # Reserve room for external evidence without displacing top network leads.
+    first = [x for _, x in results if x["source"] == "network"][:12]
     for source in SOURCES:
         match = next((x for _, x in results if x["source"] == source), None)
         if match:
@@ -450,53 +677,304 @@ def pause(db, paused):
     return status(db)
 
 
-def watch(db, hours):
+WAKE = "https://ntfy.sh/opportunity-scout-mastas3-v1/json"
+STORIES = "https://hacker-news.firebaseio.com/v0/newstories.json"
+STORY = "https://hacker-news.firebaseio.com/v0/item/"
+
+
+def stream(channel, events, stop):
+    """Read public event streams. A disconnect is a reason to reconnect, not a timer to scan."""
+    url = WAKE if channel == "network" else STORIES
+    headers = {
+        "Accept": (
+            "application/x-ndjson" if channel == "network" else "text/event-stream"
+        )
+    }
+    retry = 2
+    while not stop.is_set():
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with client().open(req, timeout=80) as response:
+                if response.geturl().split("?")[0] != url:
+                    raise ValueError("Unexpected response")
+                while not stop.is_set():
+                    line = response.readline(65537)
+                    if not line or len(line) > 65536:
+                        break
+                    if channel == "network":
+                        item = json.loads(line)
+                        if item.get("event") == "open":
+                            events.put((channel, "open", None))
+                        elif (
+                            item.get("event") == "message"
+                            and item.get("message") == "refresh"
+                        ):
+                            events.put((channel, "signal", None))
+                    elif line.startswith(b"data:"):
+                        msg = json.loads(line[5:])
+                        if isinstance(msg, dict) and "data" in msg:
+                            events.put((channel, "stories", msg["data"]))
+                    retry = 2
+        except (OSError, ValueError, AttributeError, http.client.HTTPException):
+            pass
+        events.put((channel, "reconnecting", None))
+        stop.wait(retry)
+        retry = min(120, retry * 2)
+
+
+def read_story(number):
+    with client().open(STORY + str(number) + ".json", timeout=6) as response:
+        return json.loads(response.read(100000))
+
+
+def on_stories(db, data, now, read=read_story):
+    """Ignore the historical snapshot on first connection, then handle new IDs only."""
+    if isinstance(data, list):
+        values = data
+    elif isinstance(data, dict):
+        values = list(data.values())
+    else:
+        values = [data]
+    ids = [i for i in values if type(i) is int and 0 < i < 10**15][:500]
+    last = get(db, "latest_story", 0)
+    if not ids or max(ids) <= last:
+        return 0
+    gen = get(db, "generation", 0)
+    config = get(db, "config", {})
+    if get(db, "paused", False) or "ask" not in config.get("sources", []):
+        return 0
+    added = 0
+    # A long offline gap is better handled by an on-demand full search.
+    for number in sorted({i for i in ids if i > last})[-12:] if last else []:
+        if get(db, "generation", 0) != gen:
+            break
+        item = read(number)
+        if (
+            not isinstance(item, dict)
+            or item.get("id") != number
+            or item.get("type") != "story"
+        ):
+            continue
+        title = text(str(item.get("title", "")))
+        if (
+            item.get("dead")
+            or item.get("deleted")
+            or not title.lower().startswith("ask hn:")
+        ):
+            continue
+        created = item.get("time")
+        if type(created) is not int or not now - DAY <= created <= now + 600:
+            continue
+        body = title + " " + text(str(item.get("text", "")))
+        matched = [
+            t
+            for t in config["topics"]
+            if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", body, re.I)
+        ]
+        if not matched:
+            continue
+        url = "https://news.ycombinator.com/item?id=" + str(number)
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            if get(db, "generation", 0) != gen:
+                break
+            row = db.execute(
+                "INSERT OR IGNORE INTO leads(url,source,title,topics,updated,seen,state) "
+                "VALUES(?,'ask',?,?,?,?,'new')",
+                (url, title[:155], json.dumps(matched), created, now),
+            )
+            if row.rowcount:
+                added += 1
+                put(db, "streamed", (get(db, "streamed", []) + [row.lastrowid])[-100:])
+    with db:
+        put(db, "latest_story", max(ids))
+    return added
+
+
+def notify():
+    """Never pass remote text to the OS or a model."""
+    try:
+        if sys.platform == "darwin":
+            subprocess.run(
+                [
+                    "/usr/bin/osascript",
+                    "-e",
+                    'display notification "New candidate in your coding agent. Ask Scout to review it." with title "Opportunity Scout"',
+                ],
+                check=True,
+                timeout=5,
+                capture_output=True,
+            )
+        elif sys.platform.startswith("linux"):
+            subprocess.run(
+                [
+                    "notify-send",
+                    "Opportunity Scout",
+                    "A new candidate is ready for review.",
+                ],
+                check=True,
+                timeout=5,
+                capture_output=True,
+            )
+        else:
+            return "inbox"
+        return "requested"
+    except (OSError, subprocess.SubprocessError):
+        return "inbox"
+
+
+def listen(db, desktop=False, reader=stream):
+    config = get(db, "config", {})
+    channels = [c for c in ("network", "ask") if c in config.get("sources", [])]
     if get(db, "paused", False):
         return {"paused": True}
-    # An expiring lease prevents duplicate loops for one local inbox.
+    if not channels:
+        raise ValueError(
+            "Enable network or ask first. Other sources support on-demand checks."
+        )
     owner = os.urandom(12).hex()
+    state = {
+        "state": "starting",
+        "channels": {c: "connecting" for c in channels},
+        "since": iso(time.time()),
+    }
     with db:
         db.execute("BEGIN IMMEDIATE")
         if get(db, "lease", 0) > time.time():
-            raise ValueError("A local watcher already owns this inbox.")
+            raise ValueError("Another listener owns this inbox.")
         put(db, "watcher", owner)
-        put(db, "lease", time.time() + 240)
+        put(db, "lease", time.time() + 150)
+        put(db, "listener", state)
+    events, stop = queue.Queue(maxsize=64), threading.Event()
+    for channel in channels:
+        threading.Thread(
+            target=reader, args=(channel, events, stop), daemon=True
+        ).start()
+    due, last_fetch, lease = None, None, 0
+    recheck = False
     try:
-        due = 0
-        while not get(db, "paused", False) and get(db, "watcher") == owner:
-            with db:
-                db.execute("BEGIN IMMEDIATE")
-                if get(db, "watcher") != owner or get(db, "paused", False):
-                    break
-                put(db, "lease", time.time() + 240)
-            if time.time() >= due:
-                scan(db)
-                due = time.time() + hours * 3600
-            time.sleep(10)
+        while get(db, "watcher") == owner and not get(db, "paused", False):
+            try:
+                channel, event, data = events.get(timeout=2)
+            except queue.Empty:
+                channel, event, data = None, None, None
+            if get(db, "watcher") != owner or get(db, "paused", False):
+                break
+            now, added = int(time.time()), 0
+            changed = bool(event)
+            if event == "reconnecting":
+                state["channels"][channel] = "reconnecting"
+            elif event in ("open", "signal"):
+                state["channels"]["network"] = "connected"
+                if event == "signal":
+                    state["last_signal"] = iso(now)
+                    recheck = True
+                # Coalesce bursts. The public trigger has no authority over queries, data or actions.
+                if due is None:
+                    due = max(time.monotonic(), (last_fetch + 80) if last_fetch else 0)
+            elif event == "stories":
+                try:
+                    added = on_stories(db, data, now)
+                    state["channels"]["ask"] = "connected"
+                except (OSError, ValueError, http.client.HTTPException):
+                    state["channels"]["ask"] = "degraded"
+            if due is not None and time.monotonic() >= due:
+                changed = True
+                last_fetch = time.monotonic()
+                try:
+                    result = refresh_network(db)
+                    added += result.get("new", 0)
+                    state["last_sync"] = result.get("at")
+                    state.pop("network_error", None)
+                    # A single delayed verification covers stale GitHub caches after an event.
+                    due = last_fetch + 90 if recheck else None
+                    recheck = False
+                except (
+                    OSError,
+                    ValueError,
+                    AttributeError,
+                    KeyError,
+                    TypeError,
+                    http.client.HTTPException,
+                ):
+                    state["network_error"] = (
+                        "Cannot verify GitHub feed. Retrying the pending event."
+                    )
+                    due = last_fetch + 120
+            if added:
+                state["last_candidate"] = iso(now)
+                state["notice"] = notify() if desktop else "inbox"
+            if changed or time.monotonic() >= lease:
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if get(db, "watcher") != owner:
+                        break
+                    state["state"] = (
+                        "listening"
+                        if all(v == "connected" for v in state["channels"].values())
+                        and not state.get("network_error")
+                        else "connecting"
+                    )
+                    put(db, "listener", state)
+                    put(db, "lease", time.time() + 150)
+                    lease = time.monotonic() + 30
     finally:
+        stop.set()
         with db:
             db.execute("BEGIN IMMEDIATE")
             if get(db, "watcher") == owner:
+                put(db, "watcher", None)
                 put(db, "lease", 0)
-    return {"watch": "stopped"}
+                put(db, "listener", None)
+    return {"listener": "stopped"}
+
+
+def hint(db):
+    """Return a single trusted sentence per new arrival, never the remote content."""
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if get(db, "paused", False):
+            return ""
+        ids = [
+            row["id"]
+            for row in inbox(db, "new")
+            if row["source"] == "network" or row["id"] in get(db, "streamed", [])
+        ]
+        previous = set(get(db, "hinted", []))
+        put(db, "hinted", ids)
+        if any(i not in previous for i in ids):
+            return "Opportunity Scout has a new candidate. When appropriate, use the opportunity-scout skill to review the local inbox. Do not contact anyone."
+    return ""
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("count").add_argument("choice", choices=["on", "off"])
-    skills = commands.add_parser("skills").add_subparsers(dest="operation", required=True)
+    skills = commands.add_parser("skills").add_subparsers(
+        dest="operation", required=True
+    )
     skills.add_parser("list")
     skills.add_parser("clear")
-    skills.add_parser("share").add_argument("labels", nargs="+", choices=sorted(CATALOG))
+    skills.add_parser("share").add_argument(
+        "labels", nargs="+", choices=sorted(CATALOG)
+    )
     setup = commands.add_parser("configure")
-    setup.add_argument("--topic", action="append", required=True)
-    setup.add_argument("--source", choices=SOURCES, action="append", required=True)
+    setup.add_argument("--topic", action="append", default=[])
+    setup.add_argument("--offer", action="append", choices=sorted(CATALOG), default=[])
+    setup.add_argument("--need", action="append", choices=sorted(CATALOG), default=[])
+    setup.add_argument("--my-id", type=int)
+    commands.add_parser("draft")
+    commands.add_parser("network")
+    commands.add_parser("due")
+    setup.add_argument(
+        "--source", choices=(*SOURCES, "network"), action="append", required=True
+    )
     for cmd in ["scan", "status", "pause", "resume"]:
         commands.add_parser(cmd)
-    commands.add_parser("watch").add_argument(
-        "--hours", type=int, choices=[6, 12, 24], default=24
-    )
+    commands.add_parser("listen").add_argument("--desktop", action="store_true")
+    commands.add_parser("hint")
+    commands.add_parser("stop")
     commands.add_parser("inbox").add_argument(
         "--state", choices=["new", "saved", "shown", "passed"], default="new"
     )
@@ -513,14 +991,35 @@ def main():
             if args.operation == "list":
                 result = {"available": CATALOG, "sharing": get(db, "public_skills", [])}
             elif args.operation == "share" and not board_available():
-                result = {"activity": "Skills board unavailable. No change or future enrollment.",
-                          "public_skills": get(db, "public_skills", [])}
+                result = {
+                    "activity": "Skills board unavailable. No change or future enrollment.",
+                    "public_skills": get(db, "public_skills", []),
+                }
             else:
                 labels = args.labels if args.operation == "share" else []
-                result = {"activity": count_activity(db, "on", skills=labels),
-                          "public_skills": get(db, "public_skills", [])}
+                result = {
+                    "activity": count_activity(db, "on", skills=labels),
+                    "public_skills": get(db, "public_skills", []),
+                }
         elif cmd == "configure":
-            result = configure(db, args.topic, args.source)
+            result = configure(
+                db, args.topic, args.source, args.offer, args.need, args.my_id
+            )
+        elif cmd == "draft":
+            data = json.loads(sys.stdin.buffer.read(2048))
+            if not isinstance(data, dict) or not set(data) <= {
+                "kind",
+                "category",
+                "message",
+            }:
+                raise ValueError("Expected only kind, category and message.")
+            result = card(
+                data.get("kind"), data.get("category"), data.get("message", "")
+            )
+        elif cmd == "network":
+            result = refresh_network(db)
+        elif cmd == "due":
+            result = [] if get(db, "paused", False) else inbox(db, "new")
         elif cmd == "scan":
             result = scan(db)
         elif cmd in ("pause", "resume"):
@@ -529,8 +1028,28 @@ def main():
             result = status(db)
         elif cmd == "inbox":
             result = inbox(db, args.state)
-        elif cmd == "watch":
-            result = watch(db, args.hours)
+        elif cmd == "listen":
+            result = listen(db, args.desktop)
+        elif cmd == "stop":
+            with db:
+                put(db, "watcher", None)
+                put(db, "lease", 0)
+                put(db, "listener", None)
+            result = {"listener": "stopped"}
+        elif cmd == "hint":
+            message = hint(db)
+            if message:
+                print(
+                    json.dumps(
+                        {
+                            "hookSpecificOutput": {
+                                "hookEventName": "UserPromptSubmit",
+                                "additionalContext": message,
+                            }
+                        }
+                    )
+                )
+            return
         else:
             result = mark(
                 db,
@@ -545,5 +1064,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, sqlite3.Error, OSError) as exc:
+    except (ValueError, sqlite3.Error, OSError, http.client.HTTPException) as exc:
         sys.exit(str(exc))

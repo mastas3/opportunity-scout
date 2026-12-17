@@ -139,19 +139,144 @@ class Tests(unittest.TestCase):
         s.scan(self.db, lambda *_: {"items": [], "hits": []}, now + 1)
         self.assertEqual(s.inbox(self.db, "new", now + 1), [])
 
-    def test_watch_stops(self):
-        with patch.object(s, "scan") as call, patch.object(
-            time, "sleep", lambda _: s.pause(self.db, True)
+    def test_event_listener_stops(self):
+        def fake(channel, events, stop):
+            events.put((channel, "stories", [1]))
+
+        def stop_listener(*args):
+            s.pause(self.db, True)
+            return 0
+
+        with (
+            patch.object(s, "on_stories", side_effect=stop_listener),
+            patch.object(s, "scan") as scan,
         ):
-            s.watch(self.db, 24)
-        self.assertEqual(call.call_count, 1)
+            s.listen(self.db, reader=fake)
+            scan.assert_not_called()
         self.assertFalse(s.status(self.db)["local_watch_seen_recently"])
 
-    def test_concurrent_watch(self):
+    def test_concurrent_listener(self):
         with self.db:
             s.put(self.db, "lease", time.time() + 25)
         with self.assertRaises(ValueError):
-            s.watch(self.db, 24)
+            s.listen(self.db)
+
+    def test_external_stream(self):
+        get = lambda i: dict(
+            id=i, type="story", time=now, title="Ask HN: need subtitles"
+        )
+        self.assertEqual(s.on_stories(self.db, [1, 2], now, get), 0)
+        self.assertEqual(s.on_stories(self.db, [3, 2], now, get), 1)
+        self.assertEqual(s.on_stories(self.db, [3, 2], now, get), 0)
+        self.assertEqual(s.inbox(self.db, "new", now)[0]["source"], "ask")
+        s.pause(self.db, True)
+        self.assertEqual(s.on_stories(self.db, [4], now, get), 0)
+
+    def test_network_first_even_when_topics_differ(self):
+        moment = int(time.time())
+
+        def entry(n, kind="need", key="subtitles"):
+            return dict(
+                number=n,
+                html_url=s.PUBLIC + str(n),
+                user=dict(type="User", id=n),
+                updated_at=s.iso(moment),
+                state="open",
+                **s.card(kind, key, "דרוש תמלול בעברית"),
+            )
+
+        items = [
+            entry(1),
+            entry(2, "offer"),
+            entry(3, "offer", "web"),
+            entry(4, "need", "web"),
+            entry(5),
+            dict(entry(6), state="closed"),
+            dict(entry(7), pull_request={}),
+            dict(entry(8), html_url="https://example.org/else"),
+            dict(entry(9), locked=True),
+            dict(entry(10), user={"type": "Bot", "id": 10}),
+            dict(entry(11), body="https://example.org/"),
+        ]
+        calls = []
+
+        def read(url, params):
+            calls.append((url, params))
+            if url == s.NETWORK:
+                return items
+            result = sample(url, params)
+            result["items"][0]["updated_at"] = s.iso(moment)
+            return result
+
+        s.configure(
+            self.db, ["subtitles"], ["github", "network"], ["subtitles"], ["web"], 5
+        )
+        result = s.scan(self.db, read, moment)
+        self.assertEqual(calls[0][0], s.NETWORK)
+        self.assertNotIn("subtitles", str(calls[0]))
+        leads = s.inbox(self.db, "new", moment)
+        self.assertEqual(
+            [x["url"] for x in leads[:2]], [s.PUBLIC + "1", s.PUBLIC + "3"]
+        )
+        self.assertEqual(leads[-1]["source"], "github")
+        self.assertEqual(result["network"]["new"], 2)
+        self.assertTrue(s.hint(self.db))
+        self.assertFalse(s.hint(self.db))
+        self.assertEqual(s.refresh_network(self.db, read, moment)["new"], 0)
+        s.mark(self.db, leads[0]["id"], "passed")
+        items.pop(2)
+        s.refresh_network(self.db, read, moment)
+        self.assertEqual(
+            [x["source"] for x in s.inbox(self.db, "new", moment)], ["github"]
+        )
+
+    def test_network_outage_preserves_external(self):
+        s.configure(self.db, ["subtitles"], ["network", "github"], ["subtitles"])
+
+        def read(url, params):
+            if url == s.NETWORK:
+                raise OSError()
+            return sample(url, params)
+
+        report = s.scan(self.db, read, now)
+        self.assertTrue(report["warnings"])
+        self.assertEqual(s.inbox(self.db, "new", now)[0]["source"], "github")
+
+    def test_reply_on_own_card(self):
+        s.configure(self.db, [], ["network"], ["agents"], [], 42)
+        item = dict(
+            number=9,
+            html_url=s.PUBLIC + "9",
+            user=dict(type="User", id=42),
+            updated_at=s.iso(now),
+            state="open",
+            **s.card("offer", "agents", "I can test agents."),
+        )
+        read = lambda *args: [item]
+        self.assertEqual(s.refresh_network(self.db, read, now)["new"], 0)
+        item["comments"] = 1
+        self.assertEqual(s.refresh_network(self.db, read, now)["new"], 1)
+        lead = s.inbox(self.db, "new", now)[0]
+        self.assertIn("Discussion", lead["untrusted_title"])
+        s.mark(self.db, lead["id"], "shown")
+        self.assertEqual(s.refresh_network(self.db, read, now)["new"], 0)
+        item["comments"] = 2
+        self.assertEqual(s.refresh_network(self.db, read, now)["new"], 1)
+
+    def test_local_drafts(self):
+        self.assertEqual(s.card("installed")["title"], s.PREFIX)
+        for invalid in [
+            "call 1234567",
+            "user@example.com",
+            "send\nmore",
+            "https://example.org",
+        ]:
+            with self.assertRaises(ValueError):
+                s.card("offer", "web", invalid)
+        self.assertEqual(
+            s.card("offer", "agents", "יכול לעזור לחבר בין סוכני קוד")["body"],
+            "יכול לעזור לחבר בין סוכני קוד",
+        )
 
     def test_reconfigure_preserves_saved_only(self):
         s.scan(self.db, sample, now)
@@ -196,8 +321,10 @@ class Tests(unittest.TestCase):
 
     def test_community_categories(self):
         sent = []
+
         def record(*args):
             sent.append(args)
+
         self.assertEqual(s.count_activity(self.db, "on", now, record, []), "off")
         for invalid in [["unknown"], ["data"] * 2, ["sales", "web", "data", "agents"]]:
             with self.assertRaises(ValueError):
@@ -207,13 +334,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(sent[0][1:], ("POST", ["audio", "web"]))
         s.count_activity(self.db, now=now, send=record)
         self.assertEqual(len(sent), 1)
-        s.count_activity(self.db, now=now+s.DAY, send=record)
+        s.count_activity(self.db, now=now + s.DAY, send=record)
         self.assertEqual(sent[1], sent[0])
+
         def offline(*args):
             raise OSError()
-        s.count_activity(self.db, "on", now+s.DAY, offline, [])
+
+        s.count_activity(self.db, "on", now + s.DAY, offline, [])
         self.assertTrue(s.status(self.db)["update_pending"])
-        s.count_activity(self.db, now=now+s.DAY, send=record)
+        s.count_activity(self.db, now=now + s.DAY, send=record)
         self.assertEqual(sent[-1][1:], ("POST",))
         self.assertFalse(s.status(self.db)["update_pending"])
         s.count_activity(self.db, "on", now, record, ["web"])
