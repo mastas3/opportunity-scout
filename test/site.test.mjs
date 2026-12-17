@@ -49,3 +49,16 @@ test('every entry point starts a temporary network check and shows both sides of
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
   }
 })
+test('network invitations, guest access and the pilot are reachable in each language',()=>{
+  for (const file of ['index.html','en/index.html','he/index.html']){
+    const markup = read('docs/'+file)
+    for(const id of ['invited','guestPrompt','copyGuest','cards','shared','exchange']){
+      assert.equal(markup.split('id="'+id+'"').length,2)
+    }
+    assert.ok(markup.includes('pilot compare'))
+    const guest=markup.match(/<textarea id="guestPrompt"[^>]*>([\s\S]*?)<\/textarea>/)[1]
+    assert.ok(guest.includes('https://github.com/mastas3/opportunity-scout/issues'))
+    assert.ok(!guest.includes('discover --network'))
+    assert.match(guest,/Do not publish|אל תפרסם/)
+  }
+})

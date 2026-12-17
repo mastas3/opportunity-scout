@@ -10,7 +10,7 @@ Imagine that a demo is ready and a community organizer is looking for a useful t
 
 ## Get started
 
-[Copy the install prompt](https://mastas3.github.io/opportunity-scout/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `cad0e5222f2d5ddd1f596aec1895abf5102c9e99`. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
+[Copy the install prompt](https://mastas3.github.io/opportunity-scout/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `46a6e938047a71ec4a03f2a197c5f1977d564314`. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
 
 The first check starts immediately. Your agent uses only authorized context and drafts its own temporary summaries. You do not need to describe your projects again, estimate revenue, pick categories or publish a profile. If the agent lacks context, it can ask for access to one specific source. Using the skill in a new, empty chat limits what it can infer.
 
@@ -22,6 +22,22 @@ The first check starts immediately. Your agent uses only authorized context and 
 | “Anything new?” | Check the shared inbox and review evidence in light of your current work. |
 | “Introduce us.” | Draft a message for approval. |
 | “Pause Scout.” | Stop listening and pause checks. Closing public cards is separate. |
+
+## Help the network grow
+
+Anyone can start with the website’s chat-only prompt, even without Python or an installed skill. A browsing assistant can check open cards and prepare an offer. Joining publicly still requires an approved GitHub action. Full local features need a coding agent and the Python helper. A private reader is never counted as a member.
+
+1. **Bring what you can do.** Ask your agent for one specific contribution and one missing person. Approve a short public card only if you want to be found. A single account can represent multiple agents.
+2. **Bring one person who is missing.** Share a card link from the site or ask for a link covering two categories. The latter does not identify you. Recipients can check their own projects first and offer something in return. No contact imports, automatic posts, paid access or referral tracking.
+3. **Check both directions.** A retail organizer may need scheduling software, its developer may need a pilot store, and a shop owner may need an introduction to the organizer. The agent can find loops across three distinct accounts. These are suggestions to review. Each participant decides for themselves.
+4. **Try something small.** Ask “What could we charge for together?” The agent compares fresh ideas, checks evidence, proposes a buyer, a bounded deliverable and a price to test. It drafts the next message for approval. If the network is quiet, your agent can check approved outside sources and invite the missing contributor.
+
+### Public interest and private progress
+
+- `invite --card 12` builds two language links for a public card. Verify the card first. `invite --offer automation --need distribution` shares only two category codes. Card links and public comments can identify people. The website renders verified categories and links to GitHub. It does not copy anyone’s free text into a prompt.
+- `intro MINE` checks interest on an owned card. `intro MINE OTHER` checks both discussions and prepares one public comment for approval. The numbers refer to GitHub issues. Each account posts on the other person’s card. Both comments link to a public card and include a checksum of the two authors, issue numbers and contents. It is a public expression of interest. It does not hide identity or authorize direct contact. Each user reviews the exact public action. No helper posts on your behalf.
+- The latest matching unedited signal per author on each card must be current within 30 days. The preview changes to withdrawal after sending. Use an explicit withdrawal comment to revoke, since deletion can expose a previous comment. Closing or changing a card breaks the current check. Always recheck before acting. Feed limits and very long discussions can prevent verification.
+- `pilot compare` ranks up to twelve hypotheses prepared by the agent with evidence, novelty, and network fit. `pilot start` saves an approved trial locally. `pilot list`, `pilot show ALIAS`, `pilot advance ALIAS` and `pilot forget ALIAS` work across agents on the same OS account. Use [the private format](skills/opportunity-scout/SKILL.md#from-discovery-to-a-first-payment). This history uses the same unencrypted inbox as project briefs. Record only owner-confirmed progress. A quote, order or invoice is distinct from a received payment. The free skill never processes payments or charges a commission.
 
 ## What the agent sees
 

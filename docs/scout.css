@@ -202,3 +202,12 @@ footer a{color:var(--ink)}
 
 #wanted-label{margin:22px 0 0;font-size:1.08em;border-bottom:1px solid;padding-bottom:10px}
 #community details p{max-width:56ch}
+.guest-link{font-size:.86em;font-weight:650;color:var(--blue);margin-top:4px}
+#invited{font-weight:650;color:var(--blue);padding:.65em 1em;margin:0 0 .9em;background:var(--sky);border-inline-start:3px solid var(--accent);text-wrap:pretty}
+#exchange h3{font-size:1.08em;margin:1.2em 0 .2em;border-bottom:1px solid;padding-bottom:.55em}
+#cards>div{display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--rule);padding:8px 0}
+#cards a{font-size:.87em;flex:1 1 180px;text-wrap:pretty}
+#cards button{font-size:.85em;background:none;color:var(--blue);min-height:44px;padding:5px 0;border-radius:0;text-decoration:underline;text-underline-offset:4px}
+#cards button:hover{color:var(--accent)}
+#shared{font-weight:600;font-size:.86em;color:var(--blue);overflow-wrap:anywhere}
+#guest .actions{margin-top:0}
