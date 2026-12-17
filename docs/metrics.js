@@ -1,6 +1,11 @@
 // One increment per action per page load. No user ID, session key, raw URL or free text.
 ;(() => {
   const pages = {'/':'home','/en/':'home','/he/':'home','/gap/':'gap','/he/gap/':'gap','/about/':'about','/he/about/':'about'}
+  const notes = {'':'blog','one-label/':'ranking','falafel-remote/':'remote',
+    'sound-of-a-cut/':'sound','two-agents/':'handoff','time-saved/':'pricing'}
+  for (const [path,code] of Object.entries(notes)) {
+    pages['/blog/'+path] = pages['/he/blog/'+path] = code
+  }
   const page = pages[location.pathname]
   const lang = document.documentElement.lang
   if (!page || location.origin !== 'https://bizcupid.com' || !['en','he'].includes(lang)) return
@@ -48,7 +53,7 @@
     return 'other'
   }
   const prefix = [page,lang,source(),innerWidth < 790 ? 'small' : 'wide'].join('_')
-  const events = new Set('view engaged half end plan build grow setup guest followup invite share card brief resume hello contact start guide about handbook learn intent film playa repo language firstcopy'.split(' '))
+  const events = new Set('view engaged half end plan build grow setup guest followup invite share card brief resume hello contact start guide about handbook learn intent film playa repo language firstcopy blog explore watch watched falafel sfx village character'.split(' '))
   const seen = new Set()
   const base = 'projects/bizcupid-metrics-74a6/databases/(default)/documents'
   function count(action) {
@@ -98,7 +103,5 @@
   document.addEventListener('click', e => {
     const link = e.target.closest('a')
     if (link) count(link.dataset.count || (link.matches('.language') ? 'language' : ''))
-    const stage = e.target.closest('.stages button')
-    if (stage) count(stage.getAttribute('aria-controls'))
   })
 })()

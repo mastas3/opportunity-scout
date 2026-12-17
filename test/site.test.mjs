@@ -26,20 +26,22 @@ test('project examples are distinct from real network activity and privacy is ex
     assert.match(markup,/id="confirmed"/)
     assert.match(markup,/id="community"/)
     assert.match(markup,/approval|אישור/)
-    for (const stage of ['plan','build','grow']){
-      assert.ok(markup.includes('aria-controls="'+stage+'"'))
-      assert.ok(markup.includes('<article id="'+stage+'">'))
-    }
     assert.ok(markup.indexOf('id="examples"') < markup.indexOf('id="community"'))
-    assert.equal(markup.split("<footer")[0].match(/loading="lazy"/g).length,2)
-    assert.ok(markup.includes('aria-pressed="true" aria-controls="build"'))
-    for (const stage of ['build','plan','grow']) {
-      const story=markup.split('<article id="'+stage+'">')[1].split('</article>')[0]
-      assert.ok(story.includes(stage+'.webp?v=2"') && story.includes('class="caption"'))
-      assert.match(story, /alt="[^"]+"/)
+    const lang = file.startsWith('he/') ? 'he' : 'en'
+    assert.equal(markup.match(/<video /g).length,1)
+    assert.ok(markup.includes('story/'+lang+'.mp4"'))
+    assert.ok(markup.includes('story/'+lang+'.webp"'))
+    assert.match(markup,/controls playsinline muted preload="none"/)
+    assert.match(markup,/Fictional example|סיפור להמחשה/)
+    assert.match(markup,/aria-describedby="story-text"/)
+    assert.ok(markup.includes("media-src 'self'"))
+    assert.equal(markup.includes('autoplay'),false)
+    assert.ok(markup.includes('id="sky"'))
+    assert.ok(markup.includes('<details id="options">'))
+    for(const ext of ['mp4','webp']){
+      const media = readFileSync(new URL('../docs/story/'+lang+'.'+ext,import.meta.url))
+      assert.ok(media.length>1000 && media.length<600000)
     }
-    assert.equal(markup.match(/aria-pressed="true"/g).length,1)
-    assert.equal(markup.match(/class="tag">(Example|דוגמה) · /g).length,3)
     for (const empty of ['<p id="people" hidden></p>','<p id="activity" hidden></p>','<ul id="skills" hidden></ul>','<ul id="wanted" hidden></ul>']){
       assert.ok(markup.includes(empty))
     }
@@ -63,7 +65,7 @@ test('BizCupid explains the network, first customer, mutual consent and the no-m
     assert.ok(markup.includes("default-src 'none'") && markup.includes("style-src 'self'") && markup.includes("script-src 'self'"))
     assert.doesNotMatch(markup,/\sstyle=|<style|\son[a-z]+=/)
     const base = file === 'index.html' ? '' : '../'
-    for (const asset of ['pair.svg','letter.svg','build.webp','plan.webp','grow.webp','scout.css','scout.js']){
+    for (const asset of ['pair.svg','letter.svg','orbit.js','scout.css','scout.js']){
       assert.ok(markup.includes('"'+base+asset))
     }
   }

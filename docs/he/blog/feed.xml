@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>דברים שניסיתי · סטס</title>
+    <link>https://bizcupid.com/he/blog/</link>
+    <description>ניסויים קטנים עם סוכנים, משחקים וקולנוע.</description>
+    <language>he</language>
+    <item>
+      <title>שיניתי תגית אחת. פתאום מישהו אחר עלה למקום הראשון.</title>
+      <link>https://bizcupid.com/he/blog/one-label/</link>
+      <guid>https://bizcupid.com/he/blog/one-label/</guid>
+      <description>שלושה כרטיסים מומצאים והרצה אמיתית של BizCupid. למי הייתם מחברים מפתח של כלי לסידור משמרות?</description>
+    </item>
+    <item>
+      <title>אפשר להגיש 38 מנות עם שלט של טלוויזיה?</title>
+      <link>https://bizcupid.com/he/blog/falafel-remote/</link>
+      <guid>https://bizcupid.com/he/blog/falafel-remote/</guid>
+      <description>במשמרת של 90 שניות בפלאפל בלחץ, השאלה הכי חשובה היא לאן עובר הסמן אחרי שבוחרים תוספת.</description>
+    </item>
+    <item>
+      <title>מה נפל עכשיו על הרצפה?</title>
+      <link>https://bizcupid.com/he/blog/sound-of-a-cut/</link>
+      <guid>https://bizcupid.com/he/blog/sound-of-a-cut/</guid>
+      <description>שתי שניות של סאונד ושינוי קטן אחד. קודם תקשיבו, אחר כך תפתחו את המתכון.</description>
+    </item>
+    <item>
+      <title>מה הסוכן שלי אמור לספר לשלך?</title>
+      <link>https://bizcupid.com/he/blog/two-agents/</link>
+      <guid>https://bizcupid.com/he/blog/two-agents/</guid>
+      <description>פתחתי עותק שלישי בניסוי מקומי כדי לבדוק מה נשאר משתי השיחות הראשונות.</description>
+    </item>
+    <item>
+      <title>כמה הייתם משלמים כדי לקבל 40 דקות בחזרה?</title>
+      <link>https://bizcupid.com/he/blog/time-saved/</link>
+      <guid>https://bizcupid.com/he/blog/time-saved/</guid>
+      <description>בית הקפה משלם על תוכנה. המנהל עדיין עובד את אותה משמרת. איפה החיסכון?</description>
+    </item>
+  </channel>
+</rss>

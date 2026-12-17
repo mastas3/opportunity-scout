@@ -51,12 +51,15 @@ function increment(group, category, id) {
 function renderCategories(target, group, catalog) {
   const rows = [...group].sort((a,b)=>b[1].size-a[1].size).map(([key,ids])=>{
     const row = document.createElement('li')
+    row.id = (target === list ? 'offer-' : 'want-') + key
+    row.tabIndex = -1
     const value = document.createElement('b')
     value.textContent = ids.size.toLocaleString()
     row.append(catalog[key][he?1:0],value)
     return row
   })
-  target.replaceChildren(...rows)
+  if (rows.length !== target.children.length ||
+      rows.some((row, i) => !row.isEqualNode(target.children[i]))) target.replaceChildren(...rows)
   target.hidden = !rows.length
 }
 const endpoint = 'https://api.github.com/repos/mastas3/opportunity-scout/issues'
@@ -98,6 +101,9 @@ function showInvitation(catalog, cards) {
 }
 function showCards(catalog, cards) {
   const box = document.getElementById('cards')
+  const stamp = JSON.stringify(Array.from(cards).slice(0,6))
+  if (box.dataset.cards === stamp && !exchange.hidden) return
+  box.dataset.cards = stamp
   box.replaceChildren()
   exchange.hidden = !cards.size
   for (const [id,card] of [...cards].slice(0,6)) {
@@ -216,7 +222,7 @@ if (inviter) {
 const prefix = '[Scout] Installed'
 const guestPrefix = '[Scout] Joined'
 const people = document.getElementById('people')
-let timer, busy = false, last = 0
+let timer, busy = false, last = 0, cooldown = 60000
 async function read(url, signal) {
   const response = await fetch(url, {credentials:'omit', referrerPolicy:'no-referrer', signal})
   if (!response.ok) throw Error('Unavailable')
@@ -224,13 +230,13 @@ async function read(url, signal) {
 }
 
 async function refresh() {
-  if (busy || document.hidden || Date.now() - last < 60000) return
+  if (busy || document.hidden || Date.now() - last < cooldown) return
   busy = true
   last = Date.now()
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 18000)
   try {
-    const catalog = await read(catalogUrl,controller.signal)
+    const catalog = catalogCache || await read(catalogUrl,controller.signal)
     catalogCache = catalog
     fillInviter(catalog)
     showInvitation(catalog, feedCache)
@@ -253,7 +259,7 @@ async function refresh() {
             (project ? parts.length !== 4 || !Object.hasOwn(catalog,need)
                      : parts.length !== 3 || !['offer','need'].includes(kind))) continue
         const message = typeof item.body === 'string' ? item.body.trim() : ''
-        if ([...message].length < 4 || [...message].length > 160 ||
+        if (message.length > 320 || [...message].length < 4 || [...message].length > 160 ||
             /[@<>/]|https?:|www[.]|\d{5}|[a-z0-9]{30}|[\p{C}]|\s\s/iu.test(message)) continue
         if (parts[0]===prefix) members.add(id)
         const age = Date.now()-Date.parse(item.updated_at)
@@ -269,6 +275,7 @@ async function refresh() {
         if (kind === 'need') continue
         increment(offers, key, id)
       }
+      cooldown = Math.max(60000, page * 90000)
       if (data.length < 100) break
       if (page===10) partial = true
     }
@@ -289,12 +296,15 @@ async function refresh() {
     renderCategories(list, offers, catalog)
     renderCategories(wanted, requests, catalog)
     wantedLabel.hidden = wanted.hidden
+    window.drawOrbit?.(catalog, offers, requests, contributors.size, partial)
     activity.textContent = needs.size===1 ? localize('בקשה פתוחה אחת','1 open request') :
       localize( needs.size+' בקשות פתוחות',needs.size+' open requests')
     if (!offers.size) activity.textContent += localize(' · אין הצעות כרגע',' · No offers yet')
     if (partial) activity.textContent += localize(' · תוצאות חלקיות',' · Partial results')
     activity.hidden = false
   } catch {
+    cooldown = Math.min(1800000, Math.max(120000, cooldown * 2))
+    window.drawOrbit?.({}, new Map(), new Map(), null, false)
     feedCache = null
     exchange.hidden = people.hidden = true
     if (!catalogCache) document.getElementById('inviteFallback').hidden = false
@@ -317,17 +327,33 @@ function visibility() {
 document.addEventListener('visibilitychange',visibility)
 visibility()
 
-// Leave all three examples readable without JavaScript.
-const stages = document.querySelector('.stages')
-if (stages) {
-  const choices = [...stages.querySelectorAll('button')]
-  function selectStage(selected) {
-    for (const choice of choices) {
-      choice.setAttribute('aria-pressed', String(choice === selected))
-      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== selected
-    }
+// Direct links from shared invitations or documentation still reach the tools.
+function revealTool() {
+  if (!['#guest','#invite','#install'].includes(location.hash)) return
+  document.getElementById('options').open = true
+  document.querySelector(location.hash).scrollIntoView()
+}
+addEventListener('hashchange',revealTool)
+revealTool()
+
+const video = document.getElementById('journey')
+const watch = document.getElementById('watch')
+if (video && watch) {
+  video.controls = false
+  watch.hidden = false
+  function ready() {
+    video.controls = true
+    watch.hidden = true
   }
-  for (const choice of choices) choice.addEventListener('click', () => selectStage(choice))
-  selectStage(stages.querySelector('[aria-pressed="true"]'))
-  stages.hidden = false
+  watch.addEventListener('click',async () => {
+    ready()
+    video.focus()
+    try { await video.play() } catch { video.closest('section').querySelector('details').open = true }
+  })
+  video.addEventListener('play',() => { ready(); window.bizCount?.('watch') })
+  video.addEventListener('ended',() => window.bizCount?.('watched'))
+  video.addEventListener('error',() => {
+    ready()
+    video.closest('section').querySelector('details').open = true
+  })
 }

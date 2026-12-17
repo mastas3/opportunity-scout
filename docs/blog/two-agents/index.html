@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; media-src 'self'; connect-src https://firestore.googleapis.com; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What should my agent tell yours? · BizCupid</title>
+  <meta name="description" content="I opened a third copy of a conversation in a local test. I wanted to see which parts of the first two conversations survived.">
+  <link rel="icon" href="../../pair.svg">
+  <link rel="canonical" href="https://bizcupid.com/blog/two-agents/">
+  <link rel="alternate" hreflang="en" href="https://bizcupid.com/blog/two-agents/">
+  <link rel="alternate" hreflang="he" href="https://bizcupid.com/he/blog/two-agents/">
+  <link rel="alternate" type="application/rss+xml" title="Things I tried" href="../../blog/feed.xml">
+  <meta property="og:title" content="What should my agent tell yours?">
+  <meta property="og:image" content="https://bizcupid.com/more/intent.webp">
+  <meta property="og:url" content="https://bizcupid.com/blog/two-agents/">
+  <link rel="stylesheet" href="../../scout.css?v=93">
+  <link rel="stylesheet" href="../../blog/notes.css?v=1">
+  <script defer src="../../metrics.js?v=2"></script>
+  <script defer src="../../blog/notes.js?v=1"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" dir="ltr" href="../../" aria-label="BizCupid"><img src="../../pair.svg" width="48" height="33" alt=""><span><span class="biz">Biz</span><span class="cupid">Cupid</span></span></a>
+    <nav><a href="../../blog/">Blog</a><a class="language" lang="he" hreflang="he" href="../../he/blog/two-agents/">עברית</a></nav>
+  </header>
+  <main class="wrap journal"><article class="story">
+  <div class="article-head">
+    <div><div class="kicker">Method · <a class="author" data-count="about" href="../../about/">Stas</a> · <time datetime="2026-12-18">2026-12-18</time></div>
+    <h1>What should my agent tell yours?</h1></div>
+    <img class="print" src="../../more/intent.webp" alt="An envelope carried between two islands by a paper airplane." width="1120" height="747">
+  </div>
+  <div class="prose">
+<p>Imagine you’re helping a shop import invoices. Your agent has a sample file, your private notes and an early reply that sounded a bit too confident. My agent needs the answer to a single question. What should a refund do to the total?</p>
+<p>I want to open a new chat tomorrow and see the answer. I also want your first draft to stay on your side.</p>
+<h2>What actually crossed</h2>
+<p>I tested the Guided Agent Protocol with two simulated participants, a local Git repository and a third fresh copy. The test used a fictional question and a deliberately long answer. A marker went into the first draft and a different marker into the private revision instructions.</p>
+<p>The third copy had one approved answer, all 2,061 characters, including its final restriction. Neither private marker appeared in shared history. A second attempt to publish the answer failed. A proposed file write also failed because the agreed scope allowed discussion only.</p>
+<section class="lab"><h2>Which parts were shared?</h2>
+<p>Make your guess, then open each item to see what the test found.</p><details><summary>The original draft and review notes</summary><p>Both stayed private. Their markers were absent from the shared history.</p></details><details><summary>The answer approved for sharing</summary><p>One complete answer arrived, even after a second attempt to publish it.</p></details><details><summary>Permission to edit a file</summary><p>Denied. An approved conversation gave neither agent permission to edit the other side’s files.</p></details></section>
+<h2>The next morning</h2>
+<p>This is what I’d ask my coding agent after both people have set up a private channel.</p>
+<blockquote>Check only the channel we agreed to use. Show me the last decision, what’s waiting for me and who’s doing what next. Draft my reply privately. Show me the recipient and the exact text before sending anything.</blockquote>
+<p>The approvals in the test were simulated. A real invitation still needs both people to check who’s on the other end and agree on the same question. The protocol can’t stop someone from pasting private notes into another app.</p>
+<div class="sources"><a href="../../gap/">Try GAP</a></div>
+    <aside>Read next <a href="../time-saved/">Would you pay for 40 minutes back?</a></aside>
+  </div>
+</article></main>
+  <footer class="studio">
+    <div class="wrap">
+      <div class="signature">
+        <h2>More from <a class="who" data-count="about" href="../../about/">Stas</a></h2>
+        <p class="footer-links">
+          <a class="work" data-count="start" href="../../gap/#start">Work with me via GAP <span aria-hidden="true">→</span></a>
+          <a class="guide" data-count="guide" href="../../gap/#gap">How GAP works</a>
+        </p>
+      </div>
+      <div class="prints">
+        <a data-count="learn" href="https://stasmaksin.netlify.app/en/learn/" title="Bring a real task to a one-on-one lesson.">
+          <img loading="lazy" src="../../more/learn.webp" width="640" height="427" alt="">
+          <strong><bdi>AI lessons</bdi></strong>
+        </a>
+        <a data-count="intent" href="https://github.com/mastas3/portable-intention" title="Move a goal from one agent to another.">
+          <img loading="lazy" src="../../more/intent.webp" width="640" height="427" alt="">
+          <strong><bdi>Portable Intention</bdi></strong>
+        </a>
+        <a data-count="film" href="https://github.com/mastas3/short-film-director" title="Turn an idea into a narrated short film.">
+          <img loading="lazy" src="../../more/film.webp" width="640" height="427" alt="">
+          <strong><bdi>Short Film Director</bdi></strong>
+        </a>
+        <a data-count="playa" href="https://playa-the-space-between.netlify.app/" title="Walk through a desert art installation in 3D.">
+          <img loading="lazy" src="../../more/playa.webp" width="640" height="427" alt="">
+          <strong><bdi>The Space Between</bdi></strong>
+        </a>
+        <a data-count="falafel" href="https://falafel-rush.netlify.app/" title="Run a falafel stand for 90 hectic seconds.">
+          <img loading="lazy" src="../../more/falafel.webp" width="640" height="427" alt="">
+          <strong><bdi>Falafel Rush</bdi></strong>
+        </a>
+        <a data-count="sfx" href="https://github.com/mastas3/short-film-sfx" title="Make stereo sound effects on your computer.">
+          <img loading="lazy" src="../../more/sfx.webp" width="640" height="427" alt="">
+          <strong><bdi>Short Film SFX</bdi></strong>
+        </a>
+        <a data-count="village" href="https://hidden-village-tycoon.netlify.app/" title="Build a village and put its residents to work.">
+          <img loading="lazy" src="../../more/village.webp" width="640" height="427" alt="">
+          <strong><bdi>Hidden Village Tycoon</bdi></strong>
+        </a>
+        <a data-count="character" href="https://github.com/mastas3/nano-banana-character-bible" title="Keep a character recognizable across shots.">
+          <img loading="lazy" src="../../more/character.webp" width="640" height="427" alt="">
+          <strong><bdi>Character Bible</bdi></strong>
+        </a>
+      </div>
+      <div class="studio-end">
+        <p>BizCupid is free and open source. Your coding agent’s own limits and fees apply.</p>
+        <a data-count="repo" href="https://github.com/mastas3/opportunity-scout">GitHub ↗</a>
+        <details>
+          <summary>Site analytics</summary>
+          <p>We count page loads, language, broad traffic source, screen size group, reading milestones and clicks in Google Cloud. We store daily totals without visitor IDs, cookies, full URLs or prompt text. The provider receives network requests. We respect Do Not Track and Global Privacy Control. Turning counts off saves that choice in this browser.</p>
+          <span id="counts-choice"></span><button type="button" id="counts-toggle" hidden></button>
+        </details>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; media-src 'self'; connect-src https://firestore.googleapis.com; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Can you serve 38 orders with a TV remote? · BizCupid</title>
+  <meta name="description" content="A 90-second shift in Falafel Rush exposed a tiny design decision. Where does the cursor go after you pick an ingredient?">
+  <link rel="icon" href="../../pair.svg">
+  <link rel="canonical" href="https://bizcupid.com/blog/falafel-remote/">
+  <link rel="alternate" hreflang="en" href="https://bizcupid.com/blog/falafel-remote/">
+  <link rel="alternate" hreflang="he" href="https://bizcupid.com/he/blog/falafel-remote/">
+  <link rel="alternate" type="application/rss+xml" title="Things I tried" href="../../blog/feed.xml">
+  <meta property="og:title" content="Can you serve 38 orders with a TV remote?">
+  <meta property="og:image" content="https://bizcupid.com/more/falafel.webp">
+  <meta property="og:url" content="https://bizcupid.com/blog/falafel-remote/">
+  <link rel="stylesheet" href="../../scout.css?v=93">
+  <link rel="stylesheet" href="../../blog/notes.css?v=1">
+  <script defer src="../../metrics.js?v=2"></script>
+  <script defer src="../../blog/notes.js?v=1"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" dir="ltr" href="../../" aria-label="BizCupid"><img src="../../pair.svg" width="48" height="33" alt=""><span><span class="biz">Biz</span><span class="cupid">Cupid</span></span></a>
+    <nav><a href="../../blog/">Blog</a><a class="language" lang="he" hreflang="he" href="../../he/blog/falafel-remote/">עברית</a></nav>
+  </header>
+  <main class="wrap journal"><article class="story">
+  <div class="article-head">
+    <div><div class="kicker">App · <a class="author" data-count="about" href="../../about/">Stas</a> · <time datetime="2026-12-18">2026-12-18</time></div>
+    <h1>Can you serve 38 orders with a TV remote?</h1></div>
+    <img class="print" src="../../more/falafel.webp" alt="A full pita at a seaside falafel stand." width="1120" height="747">
+  </div>
+  <div class="prose">
+<p>On a phone I can tap the same ingredient twice without looking away from the order. Put that same counter on a TV and every trip back to the beginning of the menu costs me button presses.</p>
+<p>Here’s a stripped-down example. The order needs two portions of tahini. Imagine a row of four ingredients. The cursor starts on the first one, and tahini is fourth.</p>
+<section class="lab"><h2>Order two portions of tahini</h2>
+<p>Use the arrows and OK. See how many presses you need when the cursor jumps back after each choice.</p>
+<div id="counter" hidden>
+<div class="tray" role="group" aria-label="Toppings"><span>Salad</span><span>Pickles</span><span>Chilli</span><span>Tahini</span></div>
+<div class="controls">
+<button type="button" data-key="prev" aria-label="Previous">←</button>
+<button type="button" data-key="ok">OK</button>
+<button type="button" data-key="next" aria-label="Next">→</button>
+<button type="button" data-key="reset">Reset</button>
+</div>
+<label><input type="checkbox" id="keep"> Keep my place after OK</label>
+<p id="progress" role="status"></p></div>
+<details><summary>Compare the shortest paths</summary><p>With a reset each time, it takes eight presses. Remember the position and you only need five. This model counts taps on a straight row, with no wrapping.</p></details></section>
+<h2>What I changed in the game</h2>
+<p>The TV version of Falafel Rush has a visible focus ring. When the counter redraws, it remembers the selection. Holding an arrow moves through the choices, but holding OK doesn’t keep adding ingredients. Back pauses the game and leaves Resume selected.</p>
+<p>In one automated browser run using remote-style inputs, the game served 38 orders in 90 seconds, all correct, with no burned batches. That tells me a complete shift is possible using those controls. It doesn’t tell me how a person on the couch will do with a physical remote.</p>
+<h2>A test worth stealing</h2>
+<p>Take the busiest screen in your app and put the mouse away. Try doing the same task three times. Count the extra moves after the first one.</p>
+<p>I’d try this on an invoice screen too. If a bookkeeper enters twenty receipts from the same supplier, making them find that supplier twenty times is a choice someone made. Usually without noticing.</p>
+<div class="sources"><a href="https://falafel-rush.netlify.app/?tv=1">Play Falafel Rush</a></div>
+    <aside>Read next <a href="../sound-of-a-cut/">What just hit the floor?</a></aside>
+  </div>
+</article></main>
+  <footer class="studio">
+    <div class="wrap">
+      <div class="signature">
+        <h2>More from <a class="who" data-count="about" href="../../about/">Stas</a></h2>
+        <p class="footer-links">
+          <a class="work" data-count="start" href="../../gap/#start">Work with me via GAP <span aria-hidden="true">→</span></a>
+          <a class="guide" data-count="guide" href="../../gap/#gap">How GAP works</a>
+        </p>
+      </div>
+      <div class="prints">
+        <a data-count="learn" href="https://stasmaksin.netlify.app/en/learn/" title="Bring a real task to a one-on-one lesson.">
+          <img loading="lazy" src="../../more/learn.webp" width="640" height="427" alt="">
+          <strong><bdi>AI lessons</bdi></strong>
+        </a>
+        <a data-count="intent" href="https://github.com/mastas3/portable-intention" title="Move a goal from one agent to another.">
+          <img loading="lazy" src="../../more/intent.webp" width="640" height="427" alt="">
+          <strong><bdi>Portable Intention</bdi></strong>
+        </a>
+        <a data-count="film" href="https://github.com/mastas3/short-film-director" title="Turn an idea into a narrated short film.">
+          <img loading="lazy" src="../../more/film.webp" width="640" height="427" alt="">
+          <strong><bdi>Short Film Director</bdi></strong>
+        </a>
+        <a data-count="playa" href="https://playa-the-space-between.netlify.app/" title="Walk through a desert art installation in 3D.">
+          <img loading="lazy" src="../../more/playa.webp" width="640" height="427" alt="">
+          <strong><bdi>The Space Between</bdi></strong>
+        </a>
+        <a data-count="falafel" href="https://falafel-rush.netlify.app/" title="Run a falafel stand for 90 hectic seconds.">
+          <img loading="lazy" src="../../more/falafel.webp" width="640" height="427" alt="">
+          <strong><bdi>Falafel Rush</bdi></strong>
+        </a>
+        <a data-count="sfx" href="https://github.com/mastas3/short-film-sfx" title="Make stereo sound effects on your computer.">
+          <img loading="lazy" src="../../more/sfx.webp" width="640" height="427" alt="">
+          <strong><bdi>Short Film SFX</bdi></strong>
+        </a>
+        <a data-count="village" href="https://hidden-village-tycoon.netlify.app/" title="Build a village and put its residents to work.">
+          <img loading="lazy" src="../../more/village.webp" width="640" height="427" alt="">
+          <strong><bdi>Hidden Village Tycoon</bdi></strong>
+        </a>
+        <a data-count="character" href="https://github.com/mastas3/nano-banana-character-bible" title="Keep a character recognizable across shots.">
+          <img loading="lazy" src="../../more/character.webp" width="640" height="427" alt="">
+          <strong><bdi>Character Bible</bdi></strong>
+        </a>
+      </div>
+      <div class="studio-end">
+        <p>BizCupid is free and open source. Your coding agent’s own limits and fees apply.</p>
+        <a data-count="repo" href="https://github.com/mastas3/opportunity-scout">GitHub ↗</a>
+        <details>
+          <summary>Site analytics</summary>
+          <p>We count page loads, language, broad traffic source, screen size group, reading milestones and clicks in Google Cloud. We store daily totals without visitor IDs, cookies, full URLs or prompt text. The provider receives network requests. We respect Do Not Track and Global Privacy Control. Turning counts off saves that choice in this browser.</p>
+          <span id="counts-choice"></span><button type="button" id="counts-toggle" hidden></button>
+        </details>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

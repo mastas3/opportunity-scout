@@ -47,9 +47,24 @@ test('every entry has the same localized gallery and privacy control',()=>{
     const about=html.match(/class="who" data-count="about" href="([^"]+)"/)[1]
     assert.equal(new URL(about,'https://bizcupid.com/'+page).pathname,page.startsWith('he/')?'/he/about/':'/about/')
     assert.equal(html.match(/id="counts-toggle"/g).length,1)
-    for(const item of ['learn','film','intent','playa']){
+    for(const item of ['learn','film','intent','playa','falafel','sfx','village','character']){
       assert.ok(html.includes('more/'+item+'.webp'))
       assert.ok(readFileSync(new URL('../docs/more/'+item+'.webp',import.meta.url)).length>0)
     }
   }
+})
+
+test('article views use fixed codes and do not expose lab input or search terms',()=>{
+  const {calls,count} = visit({location:new URL('https://bizcupid.com/he/blog/time-saved/?fee=72482')})
+  count('explore')
+  count('explore')
+  count('72482')
+  assert.equal(calls.length,2)
+  assert.doesNotMatch(JSON.stringify(calls),/72482|time-saved/)
+  for(const {init} of calls){
+    const path = JSON.parse(init.body).writes[0].transform.document
+    assert.match(path,/\/counts\/pricing_he_other_small_(view|explore)$/)
+  }
+  const unknown = visit({location:new URL('https://bizcupid.com/he/blog/private/')})
+  assert.equal(unknown.calls.length,0)
 })

@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Things I tried · Stas</title>
+    <link>https://bizcupid.com/blog/</link>
+    <description>Small experiments with agents, games and film.</description>
+    <language>en</language>
+    <item>
+      <title>I changed one label. A different person came first.</title>
+      <link>https://bizcupid.com/blog/one-label/</link>
+      <guid>https://bizcupid.com/blog/one-label/</guid>
+      <description>Three fictional profiles, one real run of BizCupid. Try guessing who a developer should meet before you see the results.</description>
+    </item>
+    <item>
+      <title>Can you serve 38 orders with a TV remote?</title>
+      <link>https://bizcupid.com/blog/falafel-remote/</link>
+      <guid>https://bizcupid.com/blog/falafel-remote/</guid>
+      <description>A 90-second shift in Falafel Rush exposed a tiny design decision. Where does the cursor go after you pick an ingredient?</description>
+    </item>
+    <item>
+      <title>What just hit the floor?</title>
+      <link>https://bizcupid.com/blog/sound-of-a-cut/</link>
+      <guid>https://bizcupid.com/blog/sound-of-a-cut/</guid>
+      <description>Two seconds of sound. One tiny edit. Listen before looking at the recipe.</description>
+    </item>
+    <item>
+      <title>What should my agent tell yours?</title>
+      <link>https://bizcupid.com/blog/two-agents/</link>
+      <guid>https://bizcupid.com/blog/two-agents/</guid>
+      <description>I opened a third copy of a conversation in a local test. I wanted to see which parts of the first two conversations survived.</description>
+    </item>
+    <item>
+      <title>Would you pay for 40 minutes back?</title>
+      <link>https://bizcupid.com/blog/time-saved/</link>
+      <guid>https://bizcupid.com/blog/time-saved/</guid>
+      <description>A café pays for software. The manager still works the same shift. Where did the money go?</description>
+    </item>
+  </channel>
+</rss>
