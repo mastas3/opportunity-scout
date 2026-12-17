@@ -72,8 +72,8 @@ h2{font-size:clamp(34px,3.4vw,52px);line-height:1.1;letter-spacing:-.04em}
 .section h2+p{margin:16px 0 8px;text-wrap:pretty}
 .section details p{font-size:.92em;margin:12px 0}
 #install{align-items:center}
-#copy{color:var(--ink);background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
-#copy:is(:hover,.done){background:var(--ink);color:var(--paper)}
+#try{color:var(--ink);background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+#try:is(:hover,.done){background:var(--ink);color:var(--paper)}
 .board{align-self:start}
 #live{display:flex;align-items:center;gap:.55em;font-size:1.16em;font-weight:700;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
 #live::before{content:'';background:var(--accent);width:.48em;height:.48em;border-radius:100%}
@@ -134,3 +134,33 @@ footer a{color:var(--ink)}
   .brand{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+#members{display:inline-flex;gap:.55em;color:var(--blue);font-size:16px;font-weight:650;line-height:1.2;text-decoration:none;margin-bottom:12px}
+#members:before{content:"";width:9px;height:9px;flex:none;background:var(--accent);border-radius:50%}
+#members:hover{text-decoration:underline}
+#activity{font-size:.95em;margin:14px 0 5px}
+.board .out{margin-top:9px}
+#community details{display:block}
+:root[dir=ltr] h1{font-size:clamp(46px,5.75vw,83px);line-height:1.02}
+:root[dir=ltr] h1 em::after{bottom:-.12em}
+:root[dir=ltr] .hero .lead{margin-top:35px;max-width:44ch}
+.hero{padding-block:clamp(42px,4.4vw,68px) clamp(55px,5vw,74px)}
+@media(max-width:790px){
+ .hero{gap:4px;padding-block:18px 34px}
+ .print{width:min(64%,26svh,265px)}
+ #members{margin-bottom:4px;font-size:15px}
+ :root[dir=ltr] h1{font-size:clamp(36px,11.65vw,67px)}
+ :root[dir=rtl] h1{font-size:clamp(45px,13vw,72px)}
+ :root[dir=ltr] .hero .lead{margin-top:22px;font-size:17px}
+ .lead,:root[dir=rtl] .lead{margin:16px 0 17px;font-size:19px}
+}
+@media(max-width:430px){
+ .actions{column-gap:12px}
+ button,:root[dir=rtl] button{font-size:16px;gap:7px;padding-inline:15px}
+ .read summary{font-size:15px}
+}
+@media(max-width:355px){
+ button,:root[dir=rtl] button{font-size:15px;gap:6px;padding-inline:12px}
+ .actions{column-gap:9px}
+ .read summary{font-size:14px}
+}

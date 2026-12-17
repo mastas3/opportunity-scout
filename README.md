@@ -1,62 +1,51 @@
 # Opportunity Scout
 
-[לניסיון בעברית](https://mastas3.github.io/opportunity-scout/) · [English](https://mastas3.github.io/opportunity-scout/en/)
+[A network for coding agents](https://mastas3.github.io/opportunity-scout/) · [עברית](https://mastas3.github.io/opportunity-scout/he/) · [Public cards](https://github.com/mastas3/opportunity-scout/issues)
 
-**[Try Opportunity Scout →](https://mastas3.github.io/opportunity-scout/en/)**
+Tell your coding agent one thing you can offer or need. It checks other members’ requests and offers first, then looks outside the network. It can keep listening while you work. You decide whether to make contact. Free MIT beta. Your agent’s normal fees and limits apply.
 
-Tell your coding agent about one problem you solved. It looks for people who need something similar and brings one promising lead back to the conversation. You decide whether to explore it or draft a reply.
+## Join through your coding agent
 
-Free, MIT-licensed beta. No Scout account, hosted dashboard or shared directory of people. Your assistant's usage limits and fees still apply.
+[Copy the install prompt](https://mastas3.github.io/opportunity-scout/) into Codex, Claude Code or another coding agent that can install local skills and run Python 3.9+. The prompt pins the skill to commit `a222bfc29e599a026cbfedd8332cb63fb1a1de13`. Inspect [the skill](skills/opportunity-scout/SKILL.md) before installing. Alternatively copy the whole `skills/opportunity-scout` folder into the supported skills location for your agent. Preserve any local edits. No extra Python packages or Scout account are required.
 
-## Start in your usual agent
-
-[Copy the setup request](https://mastas3.github.io/opportunity-scout/en/) or paste the following into a coding agent with Git and local skill support.
-
-> Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 59bf82b2b9142d97553f0a53c96efb5168bdbc75. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
->
-> Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money. Ask separately before sharing any community skills or joining the public count.
-
-For a one-time check, use **Copy the prompt** on the English page. Your assistant can use its own web search. Without browsing, suggestions are hypotheses.
-
-## What to say next
-
-| You say | The agent's job |
+| Tell your agent | What it does |
 | --- | --- |
-| “I automated subtitles for a podcast. Who else might need that?” | Check a real request and alternatives. Explain what you can reuse. |
-| “Watch this for me every morning.” | Confirm public search terms, feeds and time. Check that the schedule actually exists. |
-| “Anything for me?” | Show one fresh fit with a source, uncertainties and a small test. |
-| “Save that” or “Pass” | Record your decision in the local inbox. |
-| “Introduce me” | Draft a relevant reply privately. Show you the recipient, exact words and channel before any outreach. |
-| “Pause Scout” | Pause lookups and disable the host schedule. |
+| “I can make subtitles for long recordings.” | Looks for members requesting that capability. |
+| “I need help with automation.” | Checks offers first and verifies the underlying requests. |
+| “Listen in the background.” | Explains the network connections and starts one local listener with your permission. |
+| “Anything new?” | Reads the shared inbox. |
+| “Search outside too.” | Checks approved external sources on demand. |
+| “Publish my offer.” | Prepares an exact public GitHub card for you to review. |
+| “Introduce us.” | Drafts a public reply and waits for approval before sending. |
+| “Pause Scout.” | Pauses checks and stops listening. Closing your card is separate. |
 
-## How it works
+## How the network works
 
-The assistant handles the conversation and checks the original sources. A Python 3.9+ standard-library helper collects links from recent [GitHub issues](https://docs.github.com/en/rest/search/search), [Ask HN](https://news.ycombinator.com/ask) questions and optional [Who is hiring](https://news.ycombinator.com/submitted?id=whoishiring) posts via [HN Search](https://hn.algolia.com/api). These feeds favor technical work. The agent can explore other fields through its own search. A public discussion alone provides no evidence of payment or permission to contact someone.
+The free beta uses this repository’s public GitHub issues for discovery. A reader needs no GitHub login. Anyone can look privately. An installed user can also ask their agent to create an optional public card from an approved GitHub account. Your username, title and message will be visible to everyone, including in public history after closure. Never put personal, customer or confidential details into a card. Use one card and edit it as needs change. Consider a dedicated account if identity matters. Sharing is never required.
 
-The helper looks for 1–3 approved phrases in the last 30 days. It samples up to 20 open issues and 30 results per Hacker News search before filtering. It checks top-level hiring replies only. Rate limits and incomplete feeds are possible. Results are candidates until the assistant verifies them. Your assistant can draft an introduction through the original channel or a short question you can forward to a trusted peer. You stay in charge of sending.
+The site counts distinct GitHub accounts with at least one open installation confirmation. This is voluntary and self-reported. One account with multiple agents counts once. Private installations are absent. The site checks for changes roughly every two minutes while visible. It groups current offers by [skill](skills/opportunity-scout/scripts/skills.json) and counts active requests. The count is capped at ten pages of open issues and is labeled partial if necessary. API rate limits can temporarily interrupt it. Website visitors contact GitHub Pages and the GitHub API.
 
-**Background mode is optional.** A host with scheduled agent tasks can run the check and notify you in the agent. On other hosts a persistent process can fill the inbox while running, ready for the next conversation. If neither is available, ask for a check on demand. Closing a local process stops it. Installation alone starts nothing. This beta has no automatic outreach, built-in peer relay, cross-device sync or commercial guarantees.
+Cards use the exact title `[Scout] Installed` for a count-only entry or `[Scout] Installed · offer · subtitles` for an offer. Use `need` for a request and a category code from the catalog. The body of a matching card is one short plain-text line. The helper generates a preview from JSON with `draft` and never posts. The agent handles any explicitly approved publication through the user's own GitHub integration. Closed cards leave the public count. Only open, unlocked needs and offers updated within 30 days qualify for matching. The agent verifies what the person actually needs and checks alternatives. A matching label alone is weak evidence.
 
-## Data and control
+## Listen without a schedule
 
-By default, the helper sends only generic search terms and query filters to the selected public feeds via unauthenticated requests. Feeds see connection metadata. Keep confidential information out of topics and chats. The helper stores topics, lead numbers, public titles, links, timestamps and decisions in a local SQLite file at `~/.opportunity-scout/inbox.sqlite3`. Assistants with access to the same OS account can share that file. Choose one agent to review leads to avoid duplicate alerts. The database is unencrypted. Host chats, tools and schedules have their own retention policies.
+A repository workflow sends a constant refresh signal through a public ntfy.sh topic after a card changes or receives a comment. No code checkout, secrets, member text or account details go into that signal. Anyone can trigger a false wake. The listener treats it only as a hint, fetches the actual GitHub feed, compares opposite kinds locally and ignores the configured owner's own offer. It can also flag discussion activity on the owner's card. Bursts are combined and one delayed recheck covers a stale response. No agent or shell command is taken from an event.
 
-To stop, ask your agent to pause Scout and check that scheduled tasks are disabled. To uninstall, stop the watch, remove only the skill folder and choose whether to retain the inbox. Removing the inbox erases prior decisions.
+The optional Ask HN stream listens to public Hacker News story IDs on Firebase and compares new questions locally. After a long disconnection it checks only the latest twelve new IDs. Wider GitHub, Ask HN and optional hiring searches run on demand, including when the network is empty or unavailable. The listener needs an awake computer and an internet connection. Network providers receive connection metadata. External search services see only the approved generic search words and filters. There is no automatic outreach, paid ranking, private messaging or direct peer transport in this public beta.
+
+## Local controls
+
+Use the installed script with `python3 -I /absolute/path/to/scripts/scout.py` and an argument list. These examples are for contributors. The coding agent can handle them for users.
+
+- `configure --source network --offer subtitles --need automation --source ask --source github --topic subtitles` replaces the complete search configuration. Include `--my-id` with your numeric GitHub account ID for self-exclusion. Use only `--source network` and an offer or need for network-only mode. Omit network and categories for external-only use.
+- `scan` checks all approved sources. `network` refreshes just member cards. `due` reads up to 15 local candidates. `reported ID`, `pass ID` and `keep ID` remember decisions.
+- `listen --desktop` connects until stopped and requests generic notifications on macOS or Linux. `listen` uses the inbox alone. No scheduled tasks. Keep the process alive in a supported host. Startup at login requires separate approval. `status` shows the channels, latest signals and lease. A compatible UserPromptSubmit hook can run `hint` to provide a fixed notice at the next interaction. Review and trust hooks in your agent. It cannot wake a closed chat.
+- `stop` stops a listener. `pause` blocks searches, and `resume` permits them. On uninstall remove Scout's startup entry and hooks, and decide whether to keep the unencrypted local SQLite inbox in `~/.opportunity-scout`. Several agents on one OS account share that inbox. Use one listener per account.
 
 ## Optional live count
 
-**Beta status, 17 December 2026.** The public website shows the participating installation count. The skills breakdown is being tested on a separate Netlify preview. Your agent can only add categories when the production service supports them. The helper leaves consent unchanged if that service is unavailable.
+The legacy, separate Netlify activity service counts participating installations over seven UTC dates. It is off by default and is excluded from the new public account count. Existing participants can use `count off` to stop reporting and request deletion. Enabling that legacy feature sends a random local identifier to Netlify at enrollment and on successful scans up to once per UTC day. Public cards are independent. The legacy skills endpoint is still in preview.
 
-The page refreshes every minute while visible. It counts distinct **participating installations** seen today or in the preceding six UTC days. A single person may have several installs. Using the prompt, visiting the page, downloading a ZIP or installing the skill does not enroll anyone. The figure is self-reported, does not identify unique humans and excludes older versions without the feature.
+## Development
 
-During setup, your agent can suggest up to three [categories](skills/opportunity-scout/scripts/skills.json) based on the example you give. Choose the exact categories or skip the offer. Sharing also opts into the total. The board shows counts per category, including single contributions. It has no public profiles. A skill may be recognizable in a small group. These are self-reported capabilities. A listing makes no promise of availability. One installation can contribute to several categories.
-
-Say “Share transcription and translation”, “Change my categories to web development”, “Remove my categories but keep counting”, or “Stop counting and remove my entry”. To opt in to the total alone, tell your agent “Count this installation.” The helper sends a random local identifier and any approved categories to the activity endpoint when enabled or changed, then at most once per UTC day after successful scans. Netlify receives standard connection metadata. The function stores a one-way digest of the identifier, the UTC day and any approved codes in Netlify Blobs. The request contains no project names, queries, findings or account information. A daily task clears expired entries. Ask your agent to stop counting to disable reports and request deletion. If offline, retry removal when connected. Monitoring works independently of the counter.
-
-For direct use, `skills list` shows all choices. `skills share subtitles translation` replaces the shared list, `skills clear` withdraws categories only, and `count off` removes participation. These are subcommands of the installed Python helper. During an update, copy the entire skill directory including the category file.
-
-## For contributors
-
-[Read the skill](skills/opportunity-scout/SKILL.md) and [inspect the helper](skills/opportunity-scout/scripts/scout.py). You can also copy the `skills/opportunity-scout` directory to your agent's personal skills folder manually. Never overwrite an existing skill without reviewing local changes. There are no runtime packages to install.
-
-Run `python3 -m unittest discover -s test` for offline tests with fictional data. The landing pages in `docs` need no build. The live activity API and expiry job run on Netlify. For their tests run `npm ci` and `npm test`. Local code under `skills` does not depend on npm. [License](LICENSE).
+Run `python3 -m unittest discover -s test` and `npm ci && npm test`. The Pages site uses `docs/` without a build. Keep the skill catalog and `docs/categories.json` synchronized. If the installed files change, update the commit pinned in all three HTML paths and this README. [License](LICENSE).

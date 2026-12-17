@@ -1,7 +1,7 @@
 const he = document.documentElement.lang === 'he'
 const localize = (a,b) => he ? a : b
 const labels = {
-  prompt: localize('הועתק! עכשיו מדביקים בצ׳אט חדש עם ChatGPT, Claude או Gemini ושולחים.', 'Copied. Paste into a new ChatGPT, Claude or Gemini chat and send.'),
+  prompt: localize('הועתק! עכשיו מדביקים בסוכן שבו התקנת את Scout.', 'Copied. Paste into the coding agent where you installed Scout.'),
   setup: localize('הועתק! עכשיו מדביקים ב־Codex או ב־Claude Code ושולחים.', 'Copied. Paste into Codex or Claude Code and send.')
 }
 
@@ -35,70 +35,89 @@ for (const button of document.querySelectorAll('button[data-source]')) {
   })
 }
 
-const title = document.querySelector('#live span')
-title.parentElement.hidden = false
+const catalogUrl = new URL('categories.json', document.currentScript.src)
+const summary = document.getElementById('confirmed')
+const count = document.getElementById('n')
+const activity = document.getElementById('activity')
 const list = document.getElementById('skills')
-const empty = document.getElementById('empty')
-const about = document.getElementById('about-skills')
-const standard = about.textContent
-const setup = document.getElementById('setup')
-const setupText = setup.value
-function showAvailability(ready) {
-  const info = ready ? standard : localize(
-    'שיתוף תחומי ידע עדיין בתצוגה מקדימה. בינתיים אפשר לבקש מהסוכן ״תספור את ההתקנה שלי״ בלי לשתף תחומים.',
-    'Skill sharing is still in preview. For now, you can tell your agent “Count this installation” without sharing skills.')
-  if (about.textContent !== info) about.textContent = info
-  about.nextElementSibling.hidden = !ready
-  const text = ready ? setupText : setupText + localize(
-    '\n\nשיתוף התחומים עדיין בתצוגה מקדימה. דלג עליו. אל תצרף אותי לספירה בלי הסכמה נפרדת.',
-    '\n\nCategory sharing is still in preview. Skip it. Do not join the count without separate approval.')
-  if (setup.value !== text) setup.value = text
+const endpoint = 'https://api.github.com/repos/mastas3/opportunity-scout/issues'
+const issues = 'https://github.com/mastas3/opportunity-scout/issues/'
+const prefix = '[Scout] Installed'
+let timer, busy = false, last = 0
+async function read(url, signal) {
+  const response = await fetch(url, {credentials:'omit', referrerPolicy:'no-referrer', signal})
+  if (!response.ok) throw Error('Unavailable')
+  return response.json()
 }
-showAvailability(false)
-const url = location.hostname === 'mastas3.github.io' ? 'https://whoneedsthis.netlify.app/api/activity' : '/api/activity'
-const validCount = n => Number.isSafeInteger(n) && n >= 0
-let request, timer
-async function update() {
-  if (request) return
-  request = new AbortController()
-  const cancel = setTimeout(() => request.abort(), 10000)
+
+async function refresh() {
+  if (busy || document.hidden || Date.now() - last < 60000) return
+  busy = true
+  last = Date.now()
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 18000)
   try {
-    const res = await fetch(url, {cache:'no-store', signal:request.signal})
-    if (!res.ok) throw Error()
-    const data = await res.json()
-    const {count,skills = []} = data
-    const ready = Array.isArray(data.skills)
-    if (!validCount(count) || !Array.isArray(skills)) throw Error()
-    const rows = skills.map(skill => {
-      const name = skill[he ? 'he' : 'en']
-      if (typeof name !== 'string' || !validCount(skill.count) || skill.count < 1 || skill.count > count) throw Error()
+    const catalog = await read(catalogUrl,controller.signal)
+    const members = new Set(), offers = new Map(), needs = new Set()
+    let partial = false
+    for (let page=1; page<=10; page++) {
+      const data = await read(endpoint+'?state=open&per_page=100&sort=updated&direction=desc&page='+page,controller.signal)
+      if (!Array.isArray(data)) throw Error('Invalid response')
+      for (const item of data) {
+        if (!item || item.state !== 'open' || 'pull_request' in item || item.user?.type !== 'User' ||
+            !Number.isSafeInteger(item.user.id) || item.user.id <= 0 || !Number.isSafeInteger(item.number) ||
+            item.number <= 0 || item.html_url !== issues+item.number || typeof item.title !== 'string') continue
+        const id = item.user.id
+        if (item.title === prefix) { members.add(id); continue }
+        const parts = item.title.split(' · ')
+        const [, kind, key] = parts
+        if (parts.length !== 3 || parts[0] !== prefix || !['offer','need'].includes(kind) ||
+            !Object.hasOwn(catalog,key) || !item.body?.trim()) continue
+        members.add(id)
+        const age = Date.now()-Date.parse(item.updated_at)
+        if (item.locked || !Number.isFinite(age) || age > 30*86400000 || age < -600000) continue
+        if (kind === 'need') { needs.add(item.number); continue }
+        if (!offers.has(key)) offers.set(key,new Set())
+        offers.get(key).add(id)
+      }
+      if (data.length < 100) break
+      if (page===10) partial = true
+    }
+    const total = members.size
+    const numeral = total.toLocaleString(he?'he-IL':'en-US')+(partial?'+':'')
+    const label = total===1 && !partial ? localize('חשבון אחד אישר התקנה','1 account confirmed installation') :
+      localize(numeral+' חשבונות אישרו התקנה',numeral+' accounts confirmed installation')
+    summary.textContent = label
+    count.textContent = localize('תחומי הידע ברשת','Skills on the network')
+    const rows = [...offers].sort((a,b)=>b[1].size-a[1].size).map(([key,ids])=>{
       const row = document.createElement('li')
-      const amount = document.createElement('b')
-      amount.textContent = skill.count.toLocaleString()
-      row.append(name,amount)
+      const value = document.createElement('b')
+      value.textContent = ids.size.toLocaleString()
+      row.append(catalog[key][he?1:0],value)
       return row
     })
-    showAvailability(ready)
-    const n = count.toLocaleString()
-    const label = count === 1 ? localize('התקנה פעילה אחת','1 active installation') :
-      localize(n+' התקנות פעילות',n+' active installations')
-    if (title.textContent !== label) title.textContent = label
     list.replaceChildren(...rows)
     list.hidden = !rows.length
-    empty.hidden = !ready || !!rows.length
+    activity.textContent = needs.size===1 ? localize('בקשה פתוחה אחת','1 open request') :
+      localize( needs.size+' בקשות פתוחות',needs.size+' open requests')
+    if (!rows.length) activity.textContent += localize(' · אין הצעות כרגע',' · No offers yet')
+    if (partial) activity.textContent += localize(' · תוצאות חלקיות',' · Partial results')
+    activity.hidden = false
   } catch {
-    title.textContent = localize('הספירה אינה זמינה כרגע','Activity unavailable right now')
-    list.hidden = empty.hidden = true
+    summary.textContent = localize('לנתוני הרשת','See network activity')
+    count.textContent = localize('הנתונים זמנית לא זמינים','Live count temporarily unavailable')
+    activity.hidden = list.hidden = true
   } finally {
-    clearTimeout(cancel)
-    request = null
+    clearTimeout(timeout)
+    busy = false
   }
 }
-function refresh() {
+function visibility() {
   clearInterval(timer)
-  if (document.hidden) return
-  update()
-  timer = setInterval(update,60000)
+  if (!document.hidden) {
+    refresh()
+    timer = setInterval(refresh,125000)
+  }
 }
-document.addEventListener('visibilitychange',refresh)
-refresh()
+document.addEventListener('visibilitychange',visibility)
+visibility()

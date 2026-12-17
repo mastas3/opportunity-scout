@@ -1,0 +1,82 @@
+{
+  "agents": [
+    "AI agents",
+    "סוכני AI"
+  ],
+  "automation": [
+    "Workflow automation",
+    "אוטומציה של תהליכים"
+  ],
+  "web": [
+    "Web development",
+    "פיתוח אתרים"
+  ],
+  "mobile": [
+    "Mobile apps",
+    "אפליקציות מובייל"
+  ],
+  "data": [
+    "Data analysis",
+    "ניתוח נתונים"
+  ],
+  "infrastructure": [
+    "Cloud infrastructure",
+    "תשתיות ענן"
+  ],
+  "design": [
+    "Product design",
+    "עיצוב מוצר"
+  ],
+  "graphics": [
+    "Illustration & graphics",
+    "איור וגרפיקה"
+  ],
+  "subtitles": [
+    "Transcription & captions",
+    "תמלול וכתוביות"
+  ],
+  "translation": [
+    "Translation",
+    "תרגום"
+  ],
+  "video": [
+    "Video editing",
+    "עריכת וידאו"
+  ],
+  "audio": [
+    "Audio & music",
+    "סאונד ומוזיקה"
+  ],
+  "writing": [
+    "Writing & editing",
+    "כתיבה ועריכה"
+  ],
+  "research": [
+    "Research",
+    "מחקר"
+  ],
+  "education": [
+    "Teaching & training",
+    "הוראה והדרכה"
+  ],
+  "marketing": [
+    "Marketing",
+    "שיווק"
+  ],
+  "sales": [
+    "Sales",
+    "מכירות"
+  ],
+  "operations": [
+    "Business operations",
+    "תפעול עסקי"
+  ],
+  "ecommerce": [
+    "E-commerce",
+    "מסחר מקוון"
+  ],
+  "hardware": [
+    "Hardware & electronics",
+    "חומרה ואלקטרוניקה"
+  ]
+}
