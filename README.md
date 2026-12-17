@@ -1,8 +1,8 @@
 # Opportunity Scout
 
-[לניסיון בעברית](https://whoneedsthis.netlify.app/) · [English](https://whoneedsthis.netlify.app/en/)
+[לניסיון בעברית](https://mastas3.github.io/opportunity-scout/) · [English](https://mastas3.github.io/opportunity-scout/en/)
 
-**[Try Opportunity Scout →](https://whoneedsthis.netlify.app/en/)**
+**[Try Opportunity Scout →](https://mastas3.github.io/opportunity-scout/en/)**
 
 Tell your coding agent about one problem you solved. It looks for people who need something similar and brings one promising lead back to the conversation. You decide whether to explore it or draft a reply.
 
@@ -10,9 +10,9 @@ Free, MIT-licensed beta. No Scout account, hosted dashboard or shared directory 
 
 ## Start in your usual agent
 
-[Copy the setup request](https://whoneedsthis.netlify.app/en/) or paste the following into a coding agent with Git and local skill support.
+[Copy the setup request](https://mastas3.github.io/opportunity-scout/en/) or paste the following into a coding agent with Git and local skill support.
 
-> Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 07fe89a3ea5f238d14d957857291bb14429f13a0. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
+> Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 59bf82b2b9142d97553f0a53c96efb5168bdbc75. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
 >
 > Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money. Ask separately before sharing any community skills or joining the public count.
 
@@ -45,7 +45,9 @@ To stop, ask your agent to pause Scout and check that scheduled tasks are disabl
 
 ## Optional live count
 
-The Netlify page refreshes every minute while visible. It counts distinct **participating installations** seen today or in the preceding six UTC days. A single person may have several installs. Using the prompt, visiting the page, downloading a ZIP or installing the skill does not enroll anyone. The figure is self-reported, does not identify unique humans and excludes older versions without the feature.
+**Beta status, 17 December 2026.** The public website shows the participating installation count. The skills breakdown is being tested on a separate Netlify preview. Your agent can only add categories when the production service supports them. The helper leaves consent unchanged if that service is unavailable.
+
+The page refreshes every minute while visible. It counts distinct **participating installations** seen today or in the preceding six UTC days. A single person may have several installs. Using the prompt, visiting the page, downloading a ZIP or installing the skill does not enroll anyone. The figure is self-reported, does not identify unique humans and excludes older versions without the feature.
 
 During setup, your agent can suggest up to three [categories](skills/opportunity-scout/scripts/skills.json) based on the example you give. Choose the exact categories or skip the offer. Sharing also opts into the total. The board shows counts per category, including single contributions. It has no public profiles. A skill may be recognizable in a small group. These are self-reported capabilities. A listing makes no promise of availability. One installation can contribute to several categories.
 

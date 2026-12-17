@@ -8,14 +8,14 @@
   <meta name="description" content="Tell your agent what you built. It can search the web for someone who needs it and bring you the original request.">
   <meta property="og:title" content="Who needs what you’ve already built?">
   <meta property="og:description" content="Tell your agent what you built. It can search the web for someone who needs it and bring you the original request.">
-  <meta property="og:image" content="https://whoneedsthis.netlify.app/hoopoe.webp">
+  <meta property="og:image" content="https://mastas3.github.io/opportunity-scout/hoopoe.webp">
   <meta property="og:image:alt" content="A hoopoe delivering a letter over Tel Aviv">
-  <meta property="og:url" content="https://whoneedsthis.netlify.app/en/">
+  <meta property="og:url" content="https://mastas3.github.io/opportunity-scout/en/">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://whoneedsthis.netlify.app/en/">
-  <link rel="alternate" hreflang="en" href="https://whoneedsthis.netlify.app/en/">
-  <link rel="alternate" hreflang="he" href="https://whoneedsthis.netlify.app/">
+  <link rel="canonical" href="https://mastas3.github.io/opportunity-scout/en/">
+  <link rel="alternate" hreflang="en" href="https://mastas3.github.io/opportunity-scout/en/">
+  <link rel="alternate" hreflang="he" href="https://mastas3.github.io/opportunity-scout/">
   <link rel="icon" href="../letter.svg">
   <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../scout.css">
@@ -82,7 +82,7 @@ Keep this in chat. Don’t access my files or accounts, sign me up, contact anyo
     <section id="community" class="wrap section">
       <div>
         <h2>Skills in the community</h2>
-        <p>At setup, you can share up to three skills. Each skill counts separately. Names and contact details stay off the board.</p>
+        <p id="about-skills">At setup, you can share up to three skills. Each skill counts separately. Names and contact details stay off the board.</p>
         <details>
           <summary>How do I join or remove a skill?</summary>
           <p>After installation, tell your agent “Share translation and video editing.” Approve the exact categories and inclusion in the count. Say “Remove my skills” to keep only the count, or “Stop counting me” to remove both.</p>
@@ -109,9 +109,9 @@ Keep this in chat. Don’t access my files or accounts, sign me up, contact anyo
           </button>
           <details class="read">
             <summary>Preview setup</summary>
-            <textarea id="setup" readonly aria-label="Copy setup request">Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 07fe89a3ea5f238d14d957857291bb14429f13a0. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
+            <textarea id="setup" readonly aria-label="Copy setup request">Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 59bf82b2b9142d97553f0a53c96efb5168bdbc75. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
 
-Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money. After my example, propose up to three community categories from the list. Explain what is shared. Keep sharing off unless I separately approve the exact categories and inclusion in the public count.</textarea>
+Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money. If category sharing is still in preview, skip it. Otherwise, after my example, propose up to three community categories from the list. Explain what is shared. Keep sharing off unless I separately approve the exact categories and inclusion in the public count.</textarea>
           </details>
           <p class="status" role="status" id="m2"></p>
         </div>
