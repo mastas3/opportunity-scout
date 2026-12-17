@@ -18,3 +18,18 @@ test('all three paths install the same reviewed skill and start with a coding ag
   }
   assert.equal(hashes.size,1)
 })
+test('project examples are distinct from real network activity and privacy is explicit',()=>{
+  for (const file of ['index.html','en/index.html','he/index.html']){
+    const markup=read('docs/'+file)
+    assert.match(markup,/skills\/opportunity-scout\b/)
+    assert.doesNotMatch(markup,/subtitle|כתוביות|scout-facebook-he/i)
+    assert.match(markup,/id="confirmed"/)
+    assert.match(markup,/id="community"/)
+    assert.match(markup,/approval|אישור/)
+    for (const stage of ['plan','build','grow']){
+      assert.ok(markup.includes('aria-controls="'+stage+'"'))
+      assert.ok(markup.includes('<article id="'+stage+'">'))
+    }
+    assert.equal(markup.match(/aria-pressed="true"/g).length,1)
+  }
+})

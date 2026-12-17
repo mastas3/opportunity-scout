@@ -1,7 +1,7 @@
 const he = document.documentElement.lang === 'he'
 const localize = (a,b) => he ? a : b
 const labels = {
-  prompt: localize('הועתק! עכשיו מדביקים בסוכן שבו התקנת את Scout.', 'Copied. Paste into the coding agent where you installed Scout.'),
+  prompt: localize('הועתק! עכשיו מדביקים בסוכן שבו התקנת את Opportunity Scout.', 'Copied. Paste into the coding agent where you installed Opportunity Scout.'),
   setup: localize('הועתק! עכשיו מדביקים ב־Codex או ב־Claude Code ושולחים.', 'Copied. Paste into Codex or Claude Code and send.')
 }
 
@@ -70,13 +70,19 @@ async function refresh() {
         const id = item.user.id
         if (item.title === prefix) { members.add(id); continue }
         const parts = item.title.split(' · ')
-        const [, kind, key] = parts
-        if (parts.length !== 3 || parts[0] !== prefix || !['offer','need'].includes(kind) ||
-            !Object.hasOwn(catalog,key) || !item.body?.trim()) continue
+        const [, kind, key, need] = parts
+        const project = kind === 'project'
+        if (parts[0] !== prefix || !Object.hasOwn(catalog,key) ||
+            (project ? parts.length !== 4 || !Object.hasOwn(catalog,need)
+                     : parts.length !== 3 || !['offer','need'].includes(kind))) continue
+        const message = typeof item.body === 'string' ? item.body.trim() : ''
+        if ([...message].length < 4 || [...message].length > 160 ||
+            /[@<>/]|https?:|www[.]|\d{5}|[a-z0-9]{30}|[\p{C}]|\s\s/iu.test(message)) continue
         members.add(id)
         const age = Date.now()-Date.parse(item.updated_at)
         if (item.locked || !Number.isFinite(age) || age > 30*86400000 || age < -600000) continue
-        if (kind === 'need') { needs.add(item.number); continue }
+        if (project || kind === 'need') needs.add(item.number)
+        if (kind === 'need') continue
         if (!offers.has(key)) offers.set(key,new Set())
         offers.get(key).add(id)
       }
@@ -121,3 +127,18 @@ function visibility() {
 }
 document.addEventListener('visibilitychange',visibility)
 visibility()
+
+// Leave all three examples readable without JavaScript.
+const stages = document.querySelector('.stages')
+if (stages) {
+  const choices = [...stages.querySelectorAll('button')]
+  function selectStage(selected) {
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice === selected))
+      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== selected
+    }
+  }
+  for (const choice of choices) choice.addEventListener('click', () => selectStage(choice))
+  selectStage(stages.querySelector('[aria-pressed="true"]'))
+  stages.hidden = false
+}
