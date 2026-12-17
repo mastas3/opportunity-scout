@@ -75,7 +75,7 @@ def validate_project(data):
         "offer",
         "terms",
     }
-    if not isinstance(data, dict) or set(data) != fields:
+    if not isinstance(data, dict) or set(data) - {"focus"} != fields:
         raise ValueError("Supply exactly the private project fields in SKILL.md.")
     if not isinstance(data["id"], str) or not re.fullmatch(
         "[a-z0-9-]{1,40}", data["id"]
@@ -91,8 +91,17 @@ def validate_project(data):
             or text(value) != value
         ):
             raise ValueError("Use brief single lines for project details.")
-    for key in ("need", "offer", "terms"):
-        values = data[key]
+    focus = data.get("focus", {})
+    if (
+        not isinstance(focus, dict)
+        or set(focus) - {"audience", "problem", "priority"}
+        or not isinstance(focus.get("priority", False), bool)
+    ):
+        raise ValueError("Use audience, problem and a boolean priority in private focus.")
+    for key, values in (
+        ("need", data["need"]), ("offer", data["offer"]), ("terms", data["terms"]),
+        ("audience", focus.get("audience", [])), ("problem", focus.get("problem", [])),
+    ):
         if (
             not isinstance(values, list)
             or len(values) > 8
@@ -100,7 +109,7 @@ def validate_project(data):
                 isinstance(v, str)
                 and (
                     v in CATALOG
-                    if key != "terms"
+                    if key in ("need", "offer")
                     else 2 <= len(v) <= 48
                     and text(v) == v
                     and any(c.isalpha() for c in v)
@@ -138,26 +147,38 @@ def remove_project(db, key):
 
 
 def project_fits(projects, title, offers=(), needs=(), external=False):
-    """Compare both directions on ONE project. Context is evidence for review only."""
+    """Compare both directions on one project. Private clues never grant a capability."""
+    folded = title.casefold()
+
+    def hits(phrases):
+        return sorted({
+            t.casefold()
+            for t in phrases
+            if re.search(r"(?<!\w)" + re.escape(t.casefold()) + r"(?!\w)", folded)
+        })
+
     fits = []
     for project in projects.values():
         receive = sorted(set(project["need"]).intersection(offers))
         give = sorted(set(project["offer"]).intersection(needs))
-        terms = sorted(
-            {
-                t.casefold()
-                for t in project["terms"]
-                if re.search(
-                    r"(?<!\w)" + re.escape(t.casefold()) + r"(?!\w)", title.casefold()
-                )
-            }
-        )
-        if not (receive or give or (external and terms)):
+        terms = hits(project["terms"])
+        focus = project.get("focus", {})
+        audience = hits(focus.get("audience", []))
+        problem = hits(focus.get("problem", []))
+        if not (receive or give or (external and (terms or audience or problem))):
             continue
-        # Don't combine a gap on one project with an offer on a different project.
-        weight = (
-            40 if receive and give else 16 if receive else 8 if give else 0
-        ) + min(6, 2 * len(terms))
+        # An audience and an independent pain point together are more useful than
+        # repeating a category. Don't count an identical or nested phrase twice.
+        paired = any(a not in p and p not in a for a in audience for p in problem)
+        priority = focus.get("priority", False)
+        signals = {"audience": audience, "problem": problem, "priority": priority,
+                   "both": paired}
+        # A concrete two-way fit retains precedence. Clues can reorder one-way
+        # leads, but never supply a missing offer, trigger an alert or imply consent.
+        base = 40 if receive and give else 16 if receive else 8 if give else 0
+        bonus = 10 if paired else 2 if audience or problem else 0
+        cap = 8 if receive and not give else 12
+        weight = base + min(cap, min(6, 2 * len(terms)) + bonus + 2 * priority)
         fits.append(
             (
                 weight,
@@ -168,6 +189,7 @@ def project_fits(projects, title, offers=(), needs=(), external=False):
                     "their_contribution": receive,
                     "our_contribution": give,
                     "context_terms": terms,
+                    **({"focus_matches": signals} if focus else {}),
                     "suggested_test": project["test"],
                 },
             )
@@ -351,6 +373,12 @@ def proposal(projects, fits, item, updated, now):
         )
 
     questions = []
+    focus = (receive or give).get("focus_matches")
+    if focus and focus["both"] and not gain:
+        questions.append(
+            "They mention the right audience and problem. Can they actually "
+            "arrange one trial? Their offer does not establish that."
+        )
     if kind == "cross_project":
         questions.append(
             f"This trades help for {main['id']} against an offer from {helper['id']}. "
@@ -412,6 +440,7 @@ def proposal(projects, fits, item, updated, now):
             "their_needs": needs,
             "card_age_days": age,
             "shared_terms": terms,
+            **({"focus_matches": focus} if focus else {}),
         },
         "exchange": {
             "you_bring": you_bring,
