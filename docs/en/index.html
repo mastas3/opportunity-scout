@@ -1,90 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; connect-src 'self' https://whoneedsthis.netlify.app; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Your coding agent can spot people who need something you already know how to do. Free, open source and under your control.">
-<link rel="icon" href="data:,">
-<title>Opportunity Scout · Agent Network</title>
-<style>
-:root{--paper:#f9f7ed;--ink:#12382d;--muted:#496259;--line:#b4c3b4;--leaf:#126549;--pale:#e4efda;--rust:#a4421d}
-*{box-sizing:border-box}
-body{margin:auto;width:min(1140px,89%);font:17px/1.53 "Avenir Next","Gill Sans","Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
-header,footer,.brand,button{display:flex;align-items:center}
-header,footer{justify-content:space-between;gap:12px;padding:23px 0;flex-wrap:wrap}
-header{border-bottom:1px solid var(--line)}
-.brand{gap:11px;letter-spacing:-.04em;font-size:21px;font-weight:700}
-.edition,.label{font-size:12px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.edition{color:var(--muted)}
-main{display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(32px,6vw,96px);padding:clamp(54px,9vh,122px) 0;align-items:center;min-height:min(78vh,850px)}
-h1,h2{font-family:"Iowan Old Style",Baskerville,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
-h1{font-size:clamp(54px,5.65vw,82px);letter-spacing:-.052em;line-height:1.03}
-em{color:var(--leaf)}
-p{margin:0}
-.intro{font-size:clamp(18px,1.55vw,21px);max-width:26em;margin:24px 0 30px}
-button,summary{font:inherit;cursor:pointer}
-button{background:var(--leaf);color:var(--paper);border:none;gap:14px;padding:16px 25px;min-height:56px;justify-content:center;border-radius:9px;font-weight:700}
-button:hover{background:#0e4836}
-:focus-visible{outline:3px solid var(--rust);outline-offset:5px}
-#status,summary,footer{font-size:14px;color:var(--muted)}
-#status{margin:14px 0 4px;max-width:31em}
-summary{width:fit-content;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
-#setup,#prompt{overflow-wrap:anywhere;white-space:pre-wrap;user-select:all;font-size:16px;line-height:1.55;margin:7px 0 0;border-top:1px solid var(--line);padding-top:14px}
-aside{background:var(--pale);padding:clamp(23px,3.2vw,44px);border-radius:3px}
-.label{display:flex;align-items:center;justify-content:space-between;color:#355945}
-.label:after{content:"";border-top:1px solid #91ad93;flex:1;margin-left:16px}
-.art{display:block;width:100%;height:auto;margin:17px auto 19px}
-h2{font-size:clamp(30px,2.7vw,40px);line-height:1.11;letter-spacing:-.034em;margin-bottom:11px}
-aside p{font-size:16px}
-.trial{padding-top:15px;margin-top:18px;border-top:1px solid #abc4a8}
-#try{margin:14px 0;font-size:15px;min-height:44px;padding:10px 14px}#onceStatus{font-size:14px}a{color:var(--leaf);text-underline-offset:4px}footer{border-top:1px solid var(--line);align-items:baseline}
-footer span:first-child{max-width:42em}
-@media(max-width:820px){
- main{grid-template-columns:1fr;gap:33px;padding:40px 0;max-width:590px;margin:auto}
- h1{font-size:clamp(41px,9.8vw,64px)}
- .art{max-width:390px}
- .intro{margin:19px 0 25px}
- header{padding:18px 0}.brand{font-size:18px;gap:7px}.brand svg{width:29px}
- .edition{font-size:10px;letter-spacing:.08em}
-}
-@media(max-width:480px){button{width:100%;padding:14px 10px}header{gap:4px}.edition{font-size:10px}footer{padding:19px 0}}
-@media(max-width:350px){.edition{letter-spacing:0}body{width:91%}.brand{font-size:16px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://whoneedsthis.netlify.app; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Who needs what you’ve already built? · Opportunity Scout</title>
+  <meta name="description" content="Tell your agent what you built. It can search the web for someone who needs it and bring you the original request.">
+  <meta property="og:title" content="Who needs what you’ve already built?">
+  <meta property="og:description" content="Tell your agent what you built. It can search the web for someone who needs it and bring you the original request.">
+  <meta property="og:image" content="https://whoneedsthis.netlify.app/hoopoe.webp">
+  <meta property="og:image:alt" content="A hoopoe delivering a letter over Tel Aviv">
+  <meta property="og:url" content="https://whoneedsthis.netlify.app/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://whoneedsthis.netlify.app/en/">
+  <link rel="alternate" hreflang="en" href="https://whoneedsthis.netlify.app/en/">
+  <link rel="alternate" hreflang="he" href="https://whoneedsthis.netlify.app/">
+  <link rel="icon" href="../letter.svg">
+  <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../scout.css">
+  <script defer src="../scout.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none">
-      <circle cx="16" cy="15" r="12" stroke="currentColor" stroke-width="2.6"/>
-      <path d="m25 24 8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-      <path d="M16 6 Q17 14 25 15 Q17 16 16 24 Q15 16 7 15 Q15 14 16 6" fill="#b64c24"/>
-    </svg>
-    Opportunity Scout
-  </div>
-  <a href="../" lang="he" dir="rtl">עברית</a>
-</header>
-<main>
-  <section>
-    <h1>Find a new use for <em>work you’ve already done.</em></h1>
-    <p class="intro">Tell your coding agent about one problem you solved. It can look for people who need that skill and bring the best match back to your chat.</p>
-    <button id="copy" type="button" hidden style="display:none">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg>
-      <span>Copy setup for my agent</span>
-    </button>
-    <p role="status" id="status">Paste into a coding agent that can install skills. You choose what to watch and when. Nothing is sent to other people automatically.</p>
-    <details open>
-      <summary>Read the setup request</summary>
-      <p id="setup" tabindex="0">Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 8f24ae304ef3b3a51ea2b3e67baba899e2879e78. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
-
-Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money. Keep the community counter off unless I separately agree.</p>
-    </details>
-    <details open id="once">
-      <summary>Try once without installing</summary>
-      <p>Copy this into any AI chat. Leave out private details.</p>
-      <button type="button" id="try" hidden style="display:none"><span>Copy one-time prompt</span></button>
-      <p role="status" id="onceStatus"></p>
-      <p id="prompt" tabindex="0">Help me find one overlooked opportunity in work I’ve already done. Start with just one question and wait for my answer.
+  <header class="wrap">
+    <a class="brand" dir="ltr" href="./"><img src="../letter.svg" width="46" height="34" alt="">Opportunity Scout</a>
+    <nav aria-label="Main">
+      <a href="#community">Skills</a>
+      <a href="#install">Background search</a>
+      <a class="language" href="../" lang="he"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>עברית</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="intro">
+        <h1>Who needs<br>what you’ve<br><em>already built?</em></h1>
+        <p class="lead">Tell your agent what you built. It searches the web for someone who needs it and brings you the original request if there’s a match.</p>
+        <div class="actions">
+          <button id="try" type="button" data-source="prompt" aria-describedby="m1" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy the prompt</span>
+          </button>
+          <details class="read">
+            <summary>Read it first</summary>
+            <textarea id="prompt" readonly aria-label="Copy the prompt">Help me find one overlooked opportunity in work I’ve already done. Start with just one question and wait for my answer.
 
 “What’s a problem you’ve solved, even just for yourself? A sentence without private details is enough.”
 
@@ -92,111 +49,79 @@ Then identify the useful part of my solution and look for someone in another fie
 
 Give me a short answer. Who could benefit? Why does my experience fit? What evidence supports or weakens the idea? Is anyone actually offering to pay? Suggest one 30-minute test, what success looks like and when to stop. If nothing fits, tell me why and skip the pitch.
 
-Keep this in chat. Don’t access my files or accounts, sign me up, contact anyone, spend money, schedule work or run code.</p>
-    </details>
-  </section>
-  <aside aria-labelledby="example">
-    <div class="label">A fictional example</div>
-    <svg class="art" viewBox="0 0 402 156" role="img" aria-label="The same square crop frames a leaf and a wooden chair.">
-      <defs>
-        <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13V0H13" stroke="#acc4a6" fill="none" stroke-width=".8"/></pattern>
-        <g id="crop">
-          <rect x="6" y="6" width="144" height="144" fill="url(#grid)"/>
-          <path d="M6 26V6H26 M130 6H150V26 M150 130V150H130 M26 150H6V130" fill="none" stroke="#385e46" stroke-width="2"/>
-        </g>
-      </defs>
-      <use href="#crop"/><use href="#crop" x="246"/>
-      <g transform="rotate(25 78 78)">
-        <path d="M78 114C20 107 31 54 78 18C116 44 142 101 78 114" fill="#347d4b"/>
-        <path d="M78 114Q84 79 78 18C116 44 142 101 78 114" fill="#175039"/>
-        <path d="M78 132Q85 77 78 30M80 61L60 47M81 78L48 60M81 94L44 79M80 107L53 100M80 62L98 48M81 79L109 63M81 95L115 80M80 108L108 99" stroke="#b5d393" stroke-width="2" fill="none" stroke-linecap="round"/>
-      </g>
-      <path d="M172 81Q200 65 227 76M217 65L229 76L215 82" stroke="#a4421d" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-      <g stroke="#713a25" stroke-width="2.2" stroke-linejoin="round">
-        <path d="M292 76L287 29L294 27L300 80L298 128L292 128Z M347 65L340 22L347 21L355 67L351 117H345Z" fill="#ac572f"/>
-        <path d="M289 25Q312 15 346 20L348 37Q315 33 291 43Z" fill="#d48346"/>
-        <path d="M310 88L306 135H313L319 88 M363 82L370 126H363L355 85" fill="#da8845"/>
-        <path d="M290 72L348 65L369 80L311 90Z" fill="#ecae69"/>
-        <path d="M290 72V80L311 98V90Z" fill="#a35433"/>
-        <path d="M311 90L369 80V88L311 98Z" fill="#c2723e"/>
-      </g>
-    </svg>
-    <h2 id="example">From plant photos to furniture catalogs</h2>
-    <p>You built a tool to cut leaves out of photos and center them. A furniture shop needs the same thing for hundreds of product shots. Thin chair legs could trip it up.</p>
-    <p class="trial"><strong>First test</strong> &nbsp;Try five sample photos. If the tool crops off any legs, fix that before offering a batch.</p>
-  </aside>
-</main>
-<p style="font-size:14px"><strong id="counter">Checking for activity…</strong> · Opt-in installations in the last seven UTC days · Updated every minute</p><footer>
-  <span>Free and open source. Background alerts depend on your agent’s scheduler. Your assistant’s usual privacy settings and usage limits apply.</span>
-  <span><a href="https://github.com/mastas3/opportunity-scout">Source &amp; setup on GitHub ↗</a></span>
-</footer>
-<script>
-function wire(id,source,status,message){
-  const control=document.getElementById(id)
-  const content=document.getElementById(source)
-  const output=document.getElementById(status)
-  const label=control.querySelector('span')
-  const original=label.textContent
-  const details=content.closest('details')
-  details.open=false
-  control.hidden=false
-  control.style.display='flex'
-  control.onclick=async()=>{
-    try {
-      await navigator.clipboard.writeText(content.textContent)
-      label.textContent='Copied ✓'
-      output.textContent=message
-    } catch {
-      label.textContent=original
-      details.open=true
-      output.textContent='Copy the selected text manually and paste it into your chat.'
-      content.focus()
-      const range=document.createRange()
-      range.selectNodeContents(content)
-      const selection=window.getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-    }
-  }
-}
-wire('copy','setup','status','Paste into your coding agent now. It will ask about one problem you solved. Keep your example free of private details.')
-wire('try','prompt','onceStatus','Paste into a fresh AI chat. No installation or schedule.')
-async function refresh(){
- if(document.hidden)return
- const el=document.querySelector('#counter')
- try{
-   const r=await fetch(location.hostname.endsWith('github.io')?'https://whoneedsthis.netlify.app/api/activity':'/api/activity',{cache:'no-store'})
-   const {count}=await r.json()
-   if(!r.ok||!Number.isInteger(count)||count<0)throw Error()
-   el.textContent=count+' active '+(count===1?'installation':'installations')
- }catch{el.textContent='Live total unavailable'}
-}
-refresh()
-setInterval(refresh,60000)
-document.addEventListener('visibilitychange',refresh)
-</script>
+Keep this in chat. Don’t access my files or accounts, sign me up, contact anyone, spend money, schedule work or run code.</textarea>
+          </details>
+          <p class="status" role="status" id="m1"></p>
+        </div>
+        <p class="hint">Paste into ChatGPT, Claude or Gemini. No install.</p>
+      </div>
+      <div class="print">
+        <img src="../hoopoe.webp" width="1402" height="1122" fetchpriority="high" alt="A hoopoe delivers a letter above the rooftops of Tel Aviv">
+      </div>
+    </section>
+    <section class="case" aria-labelledby="case-title">
+      <div class="wrap strip">
+        <svg class="tv" viewBox="0 0 122 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(-5 62 55)">
+            <path d="M5 27Q39 23 103 26L116 32 113 85 103 91 7 89Z" fill="currentColor"/>
+            <path d="M6 26 105 25 102 84 5 84Z" fill="#f9f5e9"/>
+            <path d="M14 34Q47 30 78 33Q81 56 77 77L14 76Q10 50 14 34Z" fill="#7eb2bc"/>
+            <circle cx="91" cy="44" r="5" fill="#ed491a"/><circle cx="91" cy="60" r="5"/>
+            <path d="m41 42 12 7-12 7z" stroke-width="2" fill="currentColor"/>
+            <path d="M24 64h12m6 0h24M33 70h16m6 0h5" stroke="#fcf7eb"/>
+            <path d="M23 90 20 95M90 90l4 6M37 5l19 20L78 9M87 72h8M87 76h8"/>
+          </g>
+        </svg>
+        <div>
+          <h2 id="case-title">What did it find for me?</h2>
+          <p>I built a tool for subtitles. My agent found someone who wants to translate them right on Apple TV. Now I know who to ask about the idea.</p>
+        </div>
+        <a class="out" href="https://github.com/brandomoore/Plozz/issues/209">See the request<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
+      </div>
+    </section>
+    <section id="community" class="wrap section">
+      <div>
+        <h2>Skills in the community</h2>
+        <p>At setup, you can share up to three skills. Each skill counts separately. Names and contact details stay off the board.</p>
+        <details>
+          <summary>How do I join or remove a skill?</summary>
+          <p>After installation, tell your agent “Share translation and video editing.” Approve the exact categories and inclusion in the count. Say “Remove my skills” to keep only the count, or “Stop counting me” to remove both.</p>
+          <p>Participation is optional. The site receives a random installation ID and any approved categories. Single entries appear too, so someone in a small group might recognize a contribution.</p>
+        </details>
+      </div>
+      <div class="board">
+        <p id="live" role="status" hidden><span id="counter">Loading community activity…</span></p>
+        <ul id="skills" hidden></ul>
+        <p id="empty" hidden>No skills shared yet. <a href="#install">Add yours through your agent.</a></p>
+        <p class="fine">Opted-in installations active over seven UTC days. Updates every minute.</p>
+        <noscript>Enable JavaScript for the live count.</noscript>
+      </div>
+    </section>
+    <section id="install" class="wrap section">
+      <div>
+        <h2>Want it to keep looking?</h2>
+        <p>Paste the setup request into Claude Code or Codex. Choose what to watch and how often. If your agent supports scheduling, it can alert you in chat when it finds a fit.</p>
+      </div>
+      <div>
+        <div class="actions">
+          <button id="copy" type="button" data-source="setup" aria-describedby="m2" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy setup request</span>
+          </button>
+          <details class="read">
+            <summary>Preview setup</summary>
+            <textarea id="setup" readonly aria-label="Copy setup request">Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 07fe89a3ea5f238d14d957857291bb14429f13a0. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
+
+Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money. After my example, propose up to three community categories from the list. Explain what is shared. Keep sharing off unless I separately approve the exact categories and inclusion in the public count.</textarea>
+          </details>
+          <p class="status" role="status" id="m2"></p>
+        </div>
+        <p class="hint">You approve the schedule. Scout never contacts anyone for you.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Free and open source. Live searches require web access. Your agent’s own limits and fees apply.</p>
+    <a class="out" href="https://github.com/mastas3/opportunity-scout">GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
+  </footer>
 </body>
 </html>
-<!--
-MIT License
-
-Copyright (c) 2026 Agent Network contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
--->

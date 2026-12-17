@@ -12,11 +12,11 @@ Free, MIT-licensed beta. No Scout account, hosted dashboard or shared directory 
 
 [Copy the setup request](https://whoneedsthis.netlify.app/en/) or paste the following into a coding agent with Git and local skill support.
 
-> Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 8f24ae304ef3b3a51ea2b3e67baba899e2879e78. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
+> Set up Opportunity Scout in this coding agent for my user only. Get https://github.com/mastas3/opportunity-scout at commit 07fe89a3ea5f238d14d957857291bb14429f13a0. Verify the checkout, review skills/opportunity-scout, then install just that folder as a personal skill using this agent’s supported location. Preserve any existing install. No elevated permissions, plugins or API keys. If you cannot install, use the instructions in this chat and explain the limits.
 >
-> Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money.
+> Read SKILL.md and ask me about one problem I solved. Find one unexpected use and show the evidence. Offer to watch related opportunities in the background. Show me the public search words, sources and schedule before enabling it. Bring the best fit back here. Don’t read my other files, contact anyone or spend money. Ask separately before sharing any community skills or joining the public count.
 
-For a one-time check, choose **Try once without installing** on the same page. Your assistant can use its own web search. Without browsing, suggestions are hypotheses.
+For a one-time check, use **Copy the prompt** on the English page. Your assistant can use its own web search. Without browsing, suggestions are hypotheses.
 
 ## What to say next
 
@@ -47,7 +47,11 @@ To stop, ask your agent to pause Scout and check that scheduled tasks are disabl
 
 The Netlify page refreshes every minute while visible. It counts distinct **participating installations** seen today or in the preceding six UTC days. A single person may have several installs. Using the prompt, visiting the page, downloading a ZIP or installing the skill does not enroll anyone. The figure is self-reported, does not identify unique humans and excludes older versions without the feature.
 
-To opt in, tell your agent “Count this installation.” The helper sends a random local identifier to the activity endpoint when enabled, then at most once per UTC day after successful scans. Netlify receives standard connection metadata. The function stores a one-way digest of the identifier and the UTC day in Netlify Blobs. The request contains no project names, queries, findings or account information. A daily task clears expired entries. Ask your agent to stop counting to disable reports and request deletion. If offline, retry removal when connected. Monitoring works independently of the counter.
+During setup, your agent can suggest up to three [categories](skills/opportunity-scout/scripts/skills.json) based on the example you give. Choose the exact categories or skip the offer. Sharing also opts into the total. The board shows counts per category, including single contributions. It has no public profiles. A skill may be recognizable in a small group. These are self-reported capabilities. A listing makes no promise of availability. One installation can contribute to several categories.
+
+Say “Share transcription and translation”, “Change my categories to web development”, “Remove my categories but keep counting”, or “Stop counting and remove my entry”. To opt in to the total alone, tell your agent “Count this installation.” The helper sends a random local identifier and any approved categories to the activity endpoint when enabled or changed, then at most once per UTC day after successful scans. Netlify receives standard connection metadata. The function stores a one-way digest of the identifier, the UTC day and any approved codes in Netlify Blobs. The request contains no project names, queries, findings or account information. A daily task clears expired entries. Ask your agent to stop counting to disable reports and request deletion. If offline, retry removal when connected. Monitoring works independently of the counter.
+
+For direct use, `skills list` shows all choices. `skills share subtitles translation` replaces the shared list, `skills clear` withdraws categories only, and `count off` removes participation. These are subcommands of the installed Python helper. During an update, copy the entire skill directory including the category file.
 
 ## For contributors
 
