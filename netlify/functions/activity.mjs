@@ -3,7 +3,7 @@ import {activity} from '../activity.mjs'
 export default async function(request) {
   let result
   try {
-    result = await activity(request,getStore({name:'scout-activity-v1',consistency:'strong'}))
+    result = await activity(request,getStore({name:new URL(request.url).hostname.includes('--whoneedsthis.netlify.app')?'scout-preview':'scout-activity-v1',consistency:'strong'}))
   } catch {
     result = Response.json({error:'unavailable'},{status:503,headers:{'Cache-Control':'no-store'}})
   }

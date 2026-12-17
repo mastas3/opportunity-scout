@@ -183,6 +183,35 @@ class Tests(unittest.TestCase):
         self.assertIsNone(s.get(self.db, "activity_id"))
         self.assertFalse(s.status(self.db)["anonymous_count_enabled"])
 
+    def test_community_categories(self):
+        sent = []
+        def record(*args):
+            sent.append(args)
+        self.assertEqual(s.count_activity(self.db, "on", now, record, []), "off")
+        for invalid in [["unknown"], ["data"] * 2, ["sales", "web", "data", "agents"]]:
+            with self.assertRaises(ValueError):
+                s.count_activity(self.db, "on", now, record, invalid)
+        self.assertEqual(sent, [])
+        s.count_activity(self.db, "on", now, record, ["web", "audio"])
+        self.assertEqual(sent[0][1:], ("POST", ["audio", "web"]))
+        s.count_activity(self.db, now=now, send=record)
+        self.assertEqual(len(sent), 1)
+        s.count_activity(self.db, now=now+s.DAY, send=record)
+        self.assertEqual(sent[1], sent[0])
+        def offline(*args):
+            raise OSError()
+        s.count_activity(self.db, "on", now+s.DAY, offline, [])
+        self.assertTrue(s.status(self.db)["update_pending"])
+        s.count_activity(self.db, now=now+s.DAY, send=record)
+        self.assertEqual(sent[-1][1:], ("POST",))
+        self.assertFalse(s.status(self.db)["update_pending"])
+        s.count_activity(self.db, "on", now, record, ["web"])
+        s.count_activity(self.db, "off", now, record)
+        self.assertEqual(sent[-1][1:], ("DELETE",))
+        self.assertEqual(s.status(self.db)["public_skills"], [])
+        s.count_activity(self.db, "on", now, record)
+        self.assertEqual(sent[-1][1:], ("POST",))
+
     def test_offline_removal(self):
         def fails(*args):
             raise OSError()

@@ -1,4 +1,4 @@
-"""Local, dependency-free inbox for a coding assistant. Only GET public feeds."""
+"""Local, dependency-free inbox for a coding assistant. Public feeds and optional community check-ins."""
 
 import argparse
 import datetime as dt
@@ -17,6 +17,7 @@ import urllib.parse
 import urllib.request
 
 DAY = 86400
+CATALOG = json.loads(Path(__file__).with_name("skills.json").read_text(encoding="utf-8"))
 SOURCES = ("github", "ask", "hiring")
 HN = "https://hn.algolia.com/api/v1/search_by_date"
 GH = "https://api.github.com/search/issues"
@@ -80,6 +81,8 @@ def status(db):
         "search": get(db, "config"),
         "paused": get(db, "paused", False),
         "last_scan": get(db, "last"),
+        "public_skills": get(db, "public_skills", []),
+        "update_pending": get(db, "update_pending", False),
         "anonymous_count_enabled": get(db, "share_activity", False),
         "removal_pending": bool(get(db, "activity_id"))
         and not get(db, "share_activity", False),
@@ -222,8 +225,11 @@ def search(read, source, topic, thread, now):
     return rows, bool(result.get("incomplete_results"))
 
 
-def transmit(installation, method):
-    payload = json.dumps({"id": installation}).encode("ascii")
+def transmit(installation, method, skills=()):
+    body = {"id": installation}
+    if skills:
+        body["skills"] = list(skills)
+    payload = json.dumps(body).encode("ascii")
     request = urllib.request.Request(
         "https://whoneedsthis.netlify.app/api/activity",
         data=payload,
@@ -237,32 +243,52 @@ def transmit(installation, method):
         raise ValueError("Counter unavailable")
 
 
-def count_activity(db, choice=None, now=None, send=transmit):
-    # Never run on an ordinary install. One optional check-in per UTC day.
+def count_activity(db, choice=None, now=None, send=transmit, skills=None):
+    """Sync a user-approved change immediately, otherwise once per UTC day."""
+    if skills is not None and (
+        choice != "on" or not isinstance(skills, list) or len(skills) > 3
+        or not all(isinstance(k, str) and k in CATALOG for k in skills)
+        or len(skills) != len(set(skills))
+    ):
+        raise ValueError("Choose up to three distinct categories from skills list.")
     day = iso(int(time.time()) if now is None else now)[:10]
-    if choice is not None:
-        with db:
-            db.execute("BEGIN IMMEDIATE")
+    # Serialize consent changes and check-ins across agents sharing this inbox.
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if choice is not None:
+            if skills == [] and not get(db, "share_activity", False):
+                return "off"
             put(db, "share_activity", choice == "on")
+            if choice == "off":
+                put(db, "public_skills", [])
+            elif skills is not None:
+                put(db, "public_skills", sorted(skills))
             if choice == "on" and not get(db, "activity_id"):
                 put(db, "activity_id", os.urandom(32).hex())
-    enabled = get(db, "share_activity", False)
-    if choice is None and (
-        not enabled or get(db, "paused", False) or get(db, "sent_day") == day
-    ):
-        return "unchanged"
-    identifier = get(db, "activity_id")
-    if not identifier:
-        return "off"
-    try:
-        send(identifier, "POST" if enabled else "DELETE")
-    except (ValueError, OSError):
-        return (
-            "check-in unavailable"
-            if enabled
-            else "off, removal pending. Retry count off"
-        )
-    with db:
+        enabled = get(db, "share_activity", False)
+        if choice is None and (
+            not enabled or get(db, "paused", False) or (
+                get(db, "sent_day") == day and not get(db, "update_pending", False)
+            )
+        ):
+            return "unchanged"
+        identifier = get(db, "activity_id")
+        if not identifier:
+            return "off"
+        labels = get(db, "public_skills", [])
+        try:
+            if enabled and labels:
+                send(identifier, "POST", labels)
+            else:
+                send(identifier, "POST" if enabled else "DELETE")
+        except (ValueError, OSError):
+            put(db, "update_pending", enabled)
+            return (
+                "update pending, prior categories may still be visible. Retry when online"
+                if enabled
+                else "off, removal pending. Retry count off"
+            )
+        put(db, "update_pending", False)
         if enabled:
             put(db, "sent_day", day)
         else:
@@ -447,6 +473,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("count").add_argument("choice", choices=["on", "off"])
+    skills = commands.add_parser("skills").add_subparsers(dest="operation", required=True)
+    skills.add_parser("list")
+    skills.add_parser("clear")
+    skills.add_parser("share").add_argument("labels", nargs="+", choices=sorted(CATALOG))
     setup = commands.add_parser("configure")
     setup.add_argument("--topic", action="append", required=True)
     setup.add_argument("--source", choices=SOURCES, action="append", required=True)
@@ -467,6 +497,13 @@ def main():
         cmd = args.command
         if cmd == "count":
             result = {"activity": count_activity(db, args.choice)}
+        elif cmd == "skills":
+            if args.operation == "list":
+                result = {"available": CATALOG, "sharing": get(db, "public_skills", [])}
+            else:
+                labels = args.labels if args.operation == "share" else []
+                result = {"activity": count_activity(db, "on", skills=labels),
+                          "public_skills": get(db, "public_skills", [])}
         elif cmd == "configure":
             result = configure(db, args.topic, args.source)
         elif cmd == "scan":
