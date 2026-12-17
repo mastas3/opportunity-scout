@@ -1,6 +1,7 @@
 """Local, dependency-free inbox for a coding assistant. Public feeds and optional community check-ins."""
 
 import argparse
+import hashlib
 import queue
 import threading
 import subprocess
@@ -271,7 +272,7 @@ def client():
 def fetch(base, params):
     req = urllib.request.Request(
         base + "?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": "Opportunity-Scout/0.6", "Accept": "application/json"},
+        headers={"User-Agent": "Opportunity-Scout/0.7", "Accept": "application/json"},
     )
     with client().open(req, timeout=12) as response:
         data = response.read(3_000_001)
@@ -582,6 +583,320 @@ def network_cards(read, now):
     return cards, True
 
 
+SITE = "https://mastas3.github.io/opportunity-scout/"
+MARKER = re.compile(
+    r"\[Scout\] (interested|withdraw) #([1-9][0-9]{0,8}) ([0-9a-f]{16})"
+)
+
+
+def invite(offer=None, need=None, number=None):
+    """Only fixed categories or a public card number may enter an invitation."""
+    if number is not None:
+        if offer or need or type(number) is not int or not 0 < number < 10**9:
+            raise ValueError("Use one public card number.")
+        fragment = "#card-" + str(number)
+    elif offer in CATALOG and need in CATALOG:
+        fragment = "#pair-" + offer + "-" + need
+    else:
+        raise ValueError("Choose both an offer and a need or pass --card.")
+    return {"en": SITE + fragment, "he": SITE + "he/" + fragment}
+
+
+def circles(briefs, eligible):
+    """Find A -> B -> C -> A contributions. Never mix two projects to fill A."""
+    by_offer = {}
+    for number, (owner, offers, needs) in eligible.items():
+        if offers and needs:
+            by_offer.setdefault(offers[0], []).append((number, owner, needs[0]))
+    result = []
+    for brief in briefs:
+        for role in brief["need"]:
+            for first, owner, missing in by_offer.get(role, []):
+                if missing in brief["offer"]:
+                    continue  # Already reciprocal.
+                for second, other, take in by_offer.get(missing, []):
+                    if other != owner and take in brief["offer"]:
+                        result.append(
+                            {
+                                "project": brief["id"],
+                                "receive_from": PUBLIC + str(first),
+                                "give_to": PUBLIC + str(second),
+                                "our_offer": take,
+                                "their_exchange": missing,
+                                "we_need": role,
+                            }
+                        )
+                        break
+                if len(result) >= 10:
+                    return result
+    return result
+
+
+def pair_code(cards, a, b):
+    # Scope public signals to both authors, issue numbers, offers and exact text.
+    # A checksum is for stale-card detection only. GitHub identifies the author.
+    body = [[n, *cards[n][:4]] for n in sorted((a, b))]
+    return hashlib.sha256(json.dumps(body, separators=(",", ":")).encode()).hexdigest()[
+        :16
+    ]
+
+
+def signals(cards, target, read, now):
+    """Return owner-authored signals only. Never evaluate or echo discussion text."""
+    if cards[target][5] == 0:
+        return {}
+    latest = {}
+    for page in range(1, 4):
+        rows = read(NETWORK + f"/{target}/comments", {"page": page, "per_page": 100})
+        if not isinstance(rows, list):
+            raise ValueError("Discussion unavailable.")
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("body"), str):
+                continue
+            match = MARKER.fullmatch(row["body"].strip())
+            if not match:
+                continue
+            action, ref, digest = match.groups()
+            src = int(ref)
+            user, cid = row.get("user"), row.get("id")
+            if (
+                src not in cards
+                or cards[src][0] == cards[target][0]
+                or not isinstance(user, dict)
+                or user.get("type") != "User"
+                or type(user.get("id")) is not int
+                or user["id"] != cards[src][0]
+                or type(cid) is not int
+                or cid <= 0
+                or row.get("html_url") != PUBLIC + f"{target}#issuecomment-{cid}"
+            ):
+                continue
+            try:
+                created = timestamp(row["created_at"])
+            except (KeyError, AttributeError, ValueError, TypeError, OverflowError):
+                continue
+            # A later edit, withdrawal, or a changed card invalidates interest.
+            valid = (
+                row.get("updated_at") == row["created_at"]
+                and digest == pair_code(cards, src, target)
+                and action == "interested"
+                and now - 30 * DAY <= created <= now + 600
+            )
+            if src not in latest or cid > latest[src][0]:
+                latest[src] = (cid, valid)
+        if len(rows) < 100:
+            return {n: active for n, (_, active) in latest.items()}
+    raise ValueError("Discussion too long to verify. Do not assume mutual interest.")
+
+
+def introduction(db, mine, other=None, read=fetch, now=None):
+    """Read public proof of interest. Return previews only, never send a comment."""
+    config = get(db, "config", {})
+    if get(db, "paused", False) or (config and "network" not in config["sources"]):
+        raise ValueError("Network disabled or paused.")
+    if not config.get("my_id"):
+        raise ValueError(
+            "Verify your account and configure my-id before introductions."
+        )
+    gen = get(db, "generation", 0)
+    now = int(time.time()) if now is None else now
+    cards, partial = network_cards(read, now)
+    cards = {n: v for n, v in cards.items() if now - 30 * DAY <= v[4] <= now + 600}
+    if mine not in cards or cards[mine][0] != config["my_id"]:
+        raise ValueError("Cannot verify your open card in the current feed.")
+    if other is not None and (other not in cards or cards[other][0] == config["my_id"]):
+        raise ValueError("Choose an active card from another account.")
+    incoming = signals(cards, mine, read, now)
+    result = {"incoming": [n for n, v in incoming.items() if v], "partial": partial}
+    if other is not None:
+        sent = signals(cards, other, read, now).get(mine, False)
+        received = incoming.get(other, False)
+        code = pair_code(cards, mine, other)
+        action = "withdraw" if sent else "interested"
+        result.update(
+            {
+                "sent": sent,
+                "received": received,
+                "mutual": sent and received,
+                "public_target": PUBLIC + str(other),
+                "preview_only": f"[Scout] {action} #{mine} {code}",
+            }
+        )
+    if get(db, "generation", 0) != gen or get(db, "paused", False):
+        raise ValueError("Settings changed. Check again.")
+    return result
+
+
+# All parts of a trial are private. Only the host interprets evidence and makes drafts.
+PILOT_TEXT = ("offer", "buyer", "partner", "why_now", "source", "test", "stop", "risk")
+SIGNALS = ("hypothesis", "comparable", "request", "reply")
+STEPS = {
+    "draft": (
+        "sent",
+        "Review the scope and price. Ask for permission before reaching out.",
+    ),
+    "sent": ("interested", "Check for a real response. Silence is not agreement."),
+    "interested": (
+        "quoted",
+        "Confirm one concrete use and prepare a bounded paid quote.",
+    ),
+    "quoted": ("agreed", "Check for acceptance of the exact scope and price."),
+    "agreed": (
+        "delivered",
+        "Check permissions, deliver the agreed pilot and request acceptance.",
+    ),
+    "delivered": (
+        "paid",
+        "Verify actual receipt with the owner. An invoice is not payment.",
+    ),
+    "paid": (None, "Confirm delivery and ask whether a repeat purchase makes sense."),
+    "stopped": (None, "Do not follow up on this trial."),
+    "refunded": (None, "Do not count this trial as paid."),
+}
+
+
+def brief_line(value):
+    return isinstance(value, str) and 3 <= len(value) <= 320 and value == text(value)
+
+
+def check_pilot(p):
+    if not isinstance(p, dict) or set(p) != set(PILOT_TEXT) | {
+        "id",
+        "projects",
+        "signal",
+        "novelty",
+        "origin",
+    }:
+        raise ValueError("Use the pilot fields in SKILL.md.")
+    if not isinstance(p["id"], str) or not re.fullmatch("[a-z0-9-]{1,40}", p["id"]):
+        raise ValueError("Invalid trial alias.")
+    if not all(brief_line(p[k]) for k in PILOT_TEXT):
+        raise ValueError("Use short plain single lines for trial details.")
+    projects = p["projects"]
+    if (
+        not isinstance(projects, list)
+        or not 1 <= len(projects) <= 12
+        or not all(
+            isinstance(n, str) and re.fullmatch("[a-z0-9-]{1,40}", n) for n in projects
+        )
+        or len(set(projects)) != len(projects)
+    ):
+        raise ValueError("Use distinct project aliases.")
+    if (
+        p["origin"] not in ("network", "outside", "local")
+        or p["signal"] not in SIGNALS
+        or p["novelty"] not in ("known", "unchecked", "not_seen")
+    ):
+        raise ValueError("Invalid origin, signal or novelty.")
+    if p["origin"] == "network" and not re.fullmatch(
+        re.escape(PUBLIC) + r"[1-9][0-9]*", p["source"]
+    ):
+        raise ValueError("Reference a real network card.")
+    if p["origin"] == "local" and p["signal"] != "hypothesis":
+        raise ValueError("Local capability alone is not demand.")
+
+
+def shortlist(db, options):
+    """Rank the agent's hypotheses, not people. The helper cannot verify a buyer."""
+    if not isinstance(options, list) or not 1 <= len(options) <= 12:
+        raise ValueError("Compare 1–12 trial hypotheses.")
+    saved = get(db, "pilots", {})
+    seen = set()
+    eligible, excluded = [], []
+    for p in options:
+        check_pilot(p)
+        if p["id"] in seen:
+            raise ValueError("Duplicate trial alias.")
+        seen.add(p["id"])
+        if p["id"] in saved or p["novelty"] == "known":
+            excluded.append(p["id"])
+            continue
+        eligible.append(p)
+    eligible.sort(
+        key=lambda p: (
+            SIGNALS.index(p["signal"]),
+            p["origin"] == "network",
+            p["novelty"] == "not_seen",
+            len(p["projects"]) > 1,
+        ),
+        reverse=True,
+    )
+    return {
+        "recommendation": eligible[0] if eligible else None,
+        "other_options": [p["id"] for p in eligible[1:]],
+        "known_or_saved": excluded,
+        "evidence": "Agent assessment only. Verify intent and novelty with the owner.",
+    }
+
+
+def pilot(db, op, alias=None, payload=None):
+    if op == "compare":
+        return shortlist(db, payload)
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        pilots = get(db, "pilots", {})
+        if op == "list":
+            return {
+                k: {"stage": p["stage"], "next": STEPS[p["stage"]][1]}
+                for k, p in pilots.items()
+            }
+        if op == "start":
+            check_pilot(payload)
+            alias = payload["id"]
+            if alias in pilots:
+                raise ValueError("Already tracked. Review the current stage first.")
+            pilots[alias] = {
+                "plan": payload,
+                "stage": "draft",
+                "history": [],
+                "started": iso(time.time()),
+            }
+        elif alias not in pilots:
+            raise ValueError("Unknown trial.")
+        elif op == "forget":
+            del pilots[alias]
+            put(db, "pilots", pilots)
+            return {"forgotten": alias}
+        elif op == "advance":
+            record = pilots[alias]
+            if not isinstance(payload, dict) or set(payload) != {
+                "from",
+                "to",
+                "evidence",
+                "owner_confirmed",
+            }:
+                raise ValueError("Include from, to, evidence and owner_confirmed.")
+            old, new = record["stage"], payload["to"]
+            if (
+                payload["from"] != old
+                or payload["owner_confirmed"] is not True
+                or not brief_line(payload["evidence"])
+            ):
+                raise ValueError("Review current stage and obtain confirmed evidence.")
+            allowed = {STEPS[old][0], "stopped"} if STEPS[old][0] else set()
+            if old in ("quoted", "agreed"):
+                allowed.add("paid")  # Confirmed advance payment.
+            if old == "paid":
+                allowed.add("refunded")
+            if not isinstance(new, str) or new not in allowed:
+                raise ValueError("Unconfirmed or out-of-order milestone.")
+            record["history"].append({**payload, "at": iso(time.time())})
+            record["stage"] = new
+        elif op != "show":
+            raise ValueError("Unknown trial command.")
+        if op != "show":
+            put(db, "pilots", pilots)
+        result = pilots[alias]
+        return {**result, "next": STEPS[result["stage"]][1], "local_only": True}
+
+
+def read_trial():
+    raw = sys.stdin.buffer.read(196609)
+    if len(raw) > 196608:
+        raise ValueError("Trial input too long.")
+    return json.loads(raw)
+
+
 def discover(db, briefs, network=False, read=fetch, now=None):
     """Ground an agent's one-time assessment without saving it or changing a listener."""
     if not isinstance(briefs, list) or not 1 <= len(briefs) <= 12:
@@ -612,6 +927,7 @@ def discover(db, briefs, network=False, read=fetch, now=None):
         "possible_reuse": reuse,
         "network": "off",
         "candidates": [],
+        "circles": [],
         "adjacent": [],
         "partial": False,
     }
@@ -644,6 +960,7 @@ def discover(db, briefs, network=False, read=fetch, now=None):
         )
     }
     ranked, adjacent = [], []
+    eligible = {}
     for number, (author, kind, categories, message, updated, _) in cards.items():
         url = PUBLIC + str(number)
         if (
@@ -653,6 +970,7 @@ def discover(db, briefs, network=False, read=fetch, now=None):
         ):
             continue
         offers, needs = directions(kind, categories)
+        eligible[number] = (author, offers, needs)
         item = {
             "url": url,
             "untrusted_message": message,
@@ -676,6 +994,7 @@ def discover(db, briefs, network=False, read=fetch, now=None):
         group.sort(key=lambda row: (row[0], row[1]), reverse=True)
     result.update(
         network="checked",
+        circles=circles(briefs, eligible) if config.get("my_id") else [],
         cards_read=len(cards),
         check_own_posts=not config.get("my_id"),
         partial=partial or len(ranked) > 20 or len(adjacent) > 20,
@@ -1322,6 +1641,20 @@ def main():
     )
     for cmd in ["keep", "pass", "reported"]:
         commands.add_parser(cmd).add_argument("id", type=int)
+    link = commands.add_parser("invite")
+    link.add_argument("--offer", choices=sorted(CATALOG))
+    link.add_argument("--need", choices=sorted(CATALOG))
+    link.add_argument("--card", type=int)
+    intro = commands.add_parser("intro")
+    intro.add_argument("mine", type=int)
+    intro.add_argument("other", type=int, nargs="?")
+    trials = commands.add_parser("pilot").add_subparsers(
+        dest="operation", required=True
+    )
+    for action in ("compare", "start", "list"):
+        trials.add_parser(action)
+    for action in ("show", "advance", "forget"):
+        trials.add_parser(action).add_argument("alias")
     args = parser.parse_args()
     os.umask(0o077)
     db = database(Path.home() / ".opportunity-scout")
@@ -1347,6 +1680,17 @@ def main():
             result = configure(
                 db, args.topic, args.source, args.offer, args.need, args.my_id
             )
+        elif cmd == "invite":
+            result = invite(args.offer, args.need, args.card)
+        elif cmd == "intro":
+            result = introduction(db, args.mine, args.other)
+        elif cmd == "pilot":
+            payload = (
+                read_trial()
+                if args.operation in ("start", "advance", "compare")
+                else None
+            )
+            result = pilot(db, args.operation, getattr(args, "alias", None), payload)
         elif cmd == "discover":
             raw = sys.stdin.buffer.read(196609)
             if len(raw) > 196608:
