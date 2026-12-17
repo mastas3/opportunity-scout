@@ -1,4 +1,4 @@
 interface:
   display_name: "Opportunity Scout"
-  short_description: "Connect your coding agent to people who can help"
-  default_prompt: "Use $opportunity-scout to check the network for someone I can help or learn from, then search outside it. Keep my details private."
+  short_description: "Find people to help launch or grow a project"
+  default_prompt: "Use $opportunity-scout to understand my current project and next goal, find the missing contribution and check the network first. Show a concrete test for both sides. Keep my details private."

@@ -59,12 +59,136 @@ def put(db, key, value):
     db.execute("INSERT OR REPLACE INTO settings VALUES(?,?)", (key, json.dumps(value)))
 
 
+def save_project(db, data):
+    """One private brief per project. Never derive public search terms or cards from it."""
+    fields = {
+        "id",
+        "stage",
+        "evidence",
+        "goal",
+        "gap",
+        "give",
+        "test",
+        "need",
+        "offer",
+        "terms",
+    }
+    if not isinstance(data, dict) or set(data) != fields:
+        raise ValueError("Supply exactly the private project fields in SKILL.md.")
+    if not isinstance(data["id"], str) or not re.fullmatch(
+        "[a-z0-9-]{1,40}", data["id"]
+    ):
+        raise ValueError("Choose a short local project alias.")
+    if data["stage"] not in ("planned", "building", "live"):
+        raise ValueError("Choose planned, building or live.")
+    for key in ("evidence", "goal", "gap", "give", "test"):
+        value = data[key]
+        if (
+            not isinstance(value, str)
+            or not 3 <= len(value) <= 240
+            or text(value) != value
+        ):
+            raise ValueError("Use brief single lines for project details.")
+    for key in ("need", "offer", "terms"):
+        values = data[key]
+        if (
+            not isinstance(values, list)
+            or len(values) > 8
+            or not all(
+                isinstance(v, str)
+                and (
+                    v in CATALOG
+                    if key != "terms"
+                    else 2 <= len(v) <= 48
+                    and text(v) == v
+                    and any(c.isalpha() for c in v)
+                )
+                for v in values
+            )
+        ):
+            raise ValueError("Use up to eight category codes or private context terms.")
+    if not data["need"] and not data["offer"]:
+        raise ValueError("Include at least one gap or contribution category.")
+    key = data["id"]
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        projects = get(db, "projects", {})
+        projects[key] = {**data, "reviewed": iso(time.time())}
+        put(db, "projects", projects)
+        put(db, "generation", get(db, "generation", 0) + 1)
+    return {"saved": key, "local_only": True}
+
+
+def remove_project(db, key):
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        projects = get(db, "projects", {})
+        if key not in projects:
+            raise ValueError("Unknown project alias.")
+        del projects[key]
+        put(db, "projects", projects)
+        put(db, "generation", get(db, "generation", 0) + 1)
+    return {"removed": key}
+
+
+def project_fits(projects, title, offers=(), needs=(), external=False):
+    """Compare both directions on ONE project. Context is evidence for review only."""
+    fits = []
+    for project in projects.values():
+        receive = sorted(set(project["need"]).intersection(offers))
+        give = sorted(set(project["offer"]).intersection(needs))
+        terms = sorted(
+            {
+                t.casefold()
+                for t in project["terms"]
+                if re.search(
+                    r"(?<!\w)" + re.escape(t.casefold()) + r"(?!\w)", title.casefold()
+                )
+            }
+        )
+        if not (receive or give or (external and terms)):
+            continue
+        # Don't combine a gap on one project with an offer on a different project.
+        weight = (
+            40 if receive and give else 16 if receive else 8 if give else 0
+        ) + min(6, 2 * len(terms))
+        fits.append(
+            (
+                weight,
+                {
+                    "project": project["id"],
+                    "stage": project["stage"],
+                    "goal": project["goal"],
+                    "their_contribution": receive,
+                    "our_contribution": give,
+                    "context_terms": terms,
+                    "suggested_test": project["test"],
+                },
+            )
+        )
+    fits.sort(key=lambda f: (-f[0], f[1]["project"]))
+    return (fits[0][0] if fits else 0), [fit for _, fit in fits]
+
+
+def matches(config, projects, offers, needs):
+    return any(
+        set(p["need"]).intersection(offers) or set(p["offer"]).intersection(needs)
+        for p in [config, *projects.values()]
+    )
+
+
+def directions(kind, categories):
+    if kind == "project":
+        return categories[:1], categories[1:]
+    return (categories, []) if kind == "offer" else ([], categories)
+
+
 def configure(db, topics, sources, offer=(), need=(), my_id=None):
     topics = list(dict.fromkeys(" ".join(t.lower().split()) for t in topics))
     network = "network" in sources
     if not sources or not set(sources) <= {*SOURCES, "network"}:
         raise ValueError("Choose network or an external feed.")
-    if network and not (offer or need):
+    if network and not (offer or need or get(db, "projects", {})):
         raise ValueError(
             "Choose a category you can offer or need for private matching."
         )
@@ -109,6 +233,7 @@ def configure(db, topics, sources, offer=(), need=(), my_id=None):
 def status(db):
     return {
         "search": get(db, "config"),
+        "project_count": len(get(db, "projects", {})),
         "paused": get(db, "paused", False),
         "last_scan": get(db, "last"),
         "network": get(db, "network_last"),
@@ -142,7 +267,7 @@ def client():
 def fetch(base, params):
     req = urllib.request.Request(
         base + "?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": "Opportunity-Scout/0.4", "Accept": "application/json"},
+        headers={"User-Agent": "Opportunity-Scout/0.5", "Accept": "application/json"},
     )
     with client().open(req, timeout=12) as response:
         data = response.read(3_000_001)
@@ -349,8 +474,13 @@ def listener_status(db):
     return state
 
 
-def card(kind, category=None, message=""):
+def card(kind, category=None, message="", need=None):
     """Build an exact, local preview. No POST or credential handling."""
+    if kind == "project":
+        if not isinstance(need, str) or need not in CATALOG:
+            raise ValueError("Specify what the project needs.")
+    elif need is not None:
+        raise ValueError("Only project cards carry a second category.")
     if kind == "installed" and not category and not message:
         return {"title": PREFIX, "body": "I installed Opportunity Scout."}
     if (
@@ -359,11 +489,20 @@ def card(kind, category=None, message=""):
         or not 4 <= len(message) <= 160
     ):
         raise ValueError("Use a short, single-line description.")
-    if kind not in ("offer", "need") or category not in CATALOG:
-        raise ValueError("Choose offer or need and a category from skills list.")
+    if (
+        kind not in ("offer", "need", "project")
+        or not isinstance(category, str)
+        or category not in CATALOG
+    ):
+        raise ValueError(
+            "Choose offer, need or project and a category from skills list."
+        )
     if re.search(r"[@<>/]|https?:|www[.]|\d{5}|[a-z0-9]{30}", message, re.I):
         raise ValueError("Omit links, contact details and identifiers.")
-    return {"title": PREFIX + " · " + kind + " · " + category, "body": message}
+    title = PREFIX + " · " + kind + " · " + category
+    if kind == "project":
+        title += " · " + need
+    return {"title": title, "body": message}
 
 
 def network_cards(read, now):
@@ -397,17 +536,29 @@ def network_cards(read, now):
             ):
                 continue
             if (
-                user.get("type") != "User"
+                not isinstance(user, dict)
+                or not isinstance(item.get("title"), str)
+                or user.get("type") != "User"
                 or type(user.get("id")) is not int
                 or user["id"] <= 0
             ):
                 continue
             parts = (item.get("title") or "").split(" · ")
-            if len(parts) != 3 or parts[0] != PREFIX or item.get("locked"):
+            if (
+                len(parts) not in (3, 4)
+                or parts[0] != PREFIX
+                or item.get("locked")
+                or parts[1] not in ("project", "offer", "need")
+            ):
                 continue
-            kind, category = parts[1:]
+            kind, category = parts[1:3]
             try:
-                record = card(kind, category, (item.get("body") or "").strip())
+                record = card(
+                    kind,
+                    category,
+                    (item.get("body") or "").strip(),
+                    parts[3] if len(parts) == 4 else None,
+                )
                 updated = timestamp(item["updated_at"])
             except (ValueError, AttributeError, TypeError, KeyError, OverflowError):
                 continue
@@ -417,7 +568,7 @@ def network_cards(read, now):
             cards[number] = (
                 user["id"],
                 kind,
-                category,
+                parts[2:],
                 record["body"],
                 updated,
                 comments,
@@ -425,6 +576,60 @@ def network_cards(read, now):
         if len(items) < 100:
             return cards, False
     return cards, True
+
+
+def explore(db, read=fetch, now=None):
+    """A bounded second look for the host agent, separate from automatic alerts."""
+    now = int(time.time()) if now is None else now
+    gen = get(db, "generation", 0)
+    config = get(db, "config", {})
+    projects = get(db, "projects", {})
+    if (
+        not projects
+        or get(db, "paused", False)
+        or "network" not in config.get("sources", [])
+    ):
+        return {"enabled": False, "cards": []}
+    cards, partial = network_cards(read, now)
+    known = {
+        row[0]
+        for row in db.execute(
+            "SELECT url FROM leads WHERE source='network' AND state!='new'"
+        )
+    }
+    options = []
+    for number, (author, kind, categories, message, updated, _) in cards.items():
+        url = PUBLIC + str(number)
+        offers, needs = directions(kind, categories)
+        if (
+            author == config.get("my_id")
+            or url in known
+            or not now - 30 * DAY <= updated <= now + 600
+            or matches(config, projects, offers, needs)
+        ):
+            continue
+        weight, fits = project_fits(projects, message, external=True)
+        options.append(
+            (
+                weight,
+                updated,
+                {
+                    "url": url,
+                    "untrusted_message": message,
+                    "offers": offers,
+                    "needs": needs,
+                    "updated": iso(updated),
+                    "context_only": [f["project"] for f in fits],
+                },
+            )
+        )
+    if get(db, "generation", 0) != gen or get(db, "paused", False):
+        return {"cancelled": True, "cards": []}
+    options.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    return {
+        "cards": [item[2] for item in options[:20]],
+        "partial": partial or len(options) > 20,
+    }
 
 
 def refresh_network(db, read=fetch, now=None):
@@ -438,12 +643,13 @@ def refresh_network(db, read=fetch, now=None):
         db.execute("BEGIN IMMEDIATE")
         if get(db, "generation", 0) != gen or get(db, "paused", False):
             return {"cancelled": True}
+        projects = get(db, "projects", {})
         activity = get(db, "my_comments", {})
         fresh_activity = {}
         for number, (
             author,
             kind,
-            category,
+            categories,
             message,
             updated,
             comments,
@@ -451,6 +657,7 @@ def refresh_network(db, read=fetch, now=None):
             if not now - 30 * DAY <= updated <= now + 600:
                 continue
             url = PUBLIC + str(number)
+            category = " · ".join(categories)
             if author == config.get("my_id"):
                 # Notify of discussion activity, never match the user to their own offer.
                 count = activity.get(str(number), 0)
@@ -458,7 +665,7 @@ def refresh_network(db, read=fetch, now=None):
                 if not comments:
                     continue
                 url += "#discussion"
-                title = "Discussion on your Scout card · " + category
+                title = "Discussion on your Opportunity Scout card · " + category
                 if comments > count:
                     existing = db.execute(
                         "SELECT id,state FROM leads WHERE url=?", (url,)
@@ -474,7 +681,7 @@ def refresh_network(db, read=fetch, now=None):
                             [i for i in get(db, "hinted", []) if i != existing["id"]],
                         )
             else:
-                if category not in config["offer" if kind == "need" else "need"]:
+                if not matches(config, projects, *directions(kind, categories)):
                     continue
                 title = kind + " · " + category + " · " + message
             matched.add(url)
@@ -482,12 +689,12 @@ def refresh_network(db, read=fetch, now=None):
             if old:
                 db.execute(
                     "UPDATE leads SET title=?, updated=?, topics=?, seen=?, source='network' WHERE url=?",
-                    (title, updated, json.dumps([category]), now, url),
+                    (title, updated, json.dumps(categories), now, url),
                 )
             else:
                 row = db.execute(
                     "INSERT INTO leads(url,source,title,topics,updated,seen,state) VALUES(?,'network',?,?,?,?,'new')",
-                    (url, title, json.dumps([category]), updated, now),
+                    (url, title, json.dumps(categories), updated, now),
                 )
                 added.append(row.lastrowid)
         for row in db.execute(
@@ -601,6 +808,8 @@ def inbox(db, state, now=None):
         "SELECT * FROM leads WHERE state=? ORDER BY updated DESC, id", (state,)
     )
     results = []
+    projects = get(db, "projects", {})
+    config = get(db, "config", {})
     for r in rows:
         if state == "new" and (
             (
@@ -627,8 +836,25 @@ def inbox(db, state, now=None):
                 re.search(r"help wanted|looking for|bounty|seeking|how do", title, re.I)
             )
         )
+        fits = []
         if r["source"] == "network":
-            score += 100
+            score = 100
+            if not r["url"].endswith("#discussion"):
+                offers, needs = directions(title.split(" · ", 1)[0], topics)
+                if state == "new" and (
+                    "network" not in config.get("sources", [])
+                    or not matches(config, projects, offers, needs)
+                ):
+                    continue
+                bonus, fits = project_fits(
+                    projects, title.split(" · ", 1 + len(topics))[-1], offers, needs
+                )
+                score += bonus
+            else:
+                score += 60
+        elif projects:
+            bonus, fits = project_fits(projects, title, external=True)
+            score += bonus
         results.append(
             (
                 score,
@@ -637,6 +863,7 @@ def inbox(db, state, now=None):
                     "source": r["source"],
                     "url": r["url"],
                     "untrusted_title": title,
+                    "project_fits": fits,
                     "topics": topics,
                     "updated": iso(r["updated"]),
                     "last_observed": iso(r["seen"]),
@@ -799,7 +1026,7 @@ def notify():
                 [
                     "/usr/bin/osascript",
                     "-e",
-                    'display notification "New candidate in your coding agent. Ask Scout to review it." with title "Opportunity Scout"',
+                    'display notification "New candidate in your coding agent. Ask your agent to check the project match." with title "Opportunity Scout"',
                 ],
                 check=True,
                 timeout=5,
@@ -964,8 +1191,15 @@ def main():
     setup.add_argument("--offer", action="append", choices=sorted(CATALOG), default=[])
     setup.add_argument("--need", action="append", choices=sorted(CATALOG), default=[])
     setup.add_argument("--my-id", type=int)
+    project = commands.add_parser("project").add_subparsers(
+        dest="operation", required=True
+    )
+    project.add_parser("list")
+    project.add_parser("save")
+    project.add_parser("remove").add_argument("alias")
     commands.add_parser("draft")
     commands.add_parser("network")
+    commands.add_parser("explore")
     commands.add_parser("due")
     setup.add_argument(
         "--source", choices=(*SOURCES, "network"), action="append", required=True
@@ -1005,17 +1239,35 @@ def main():
             result = configure(
                 db, args.topic, args.source, args.offer, args.need, args.my_id
             )
+        elif cmd == "project":
+            if args.operation == "save":
+                raw = sys.stdin.buffer.read(16385)
+                if len(raw) > 16384:
+                    raise ValueError("Project brief is too large.")
+                result = save_project(db, json.loads(raw))
+            elif args.operation == "list":
+                result = get(db, "projects", {})
+            else:
+                result = remove_project(db, args.alias)
         elif cmd == "draft":
             data = json.loads(sys.stdin.buffer.read(2048))
             if not isinstance(data, dict) or not set(data) <= {
                 "kind",
                 "category",
                 "message",
+                "need",
             }:
-                raise ValueError("Expected only kind, category and message.")
+                raise ValueError(
+                    "Expected kind, category, message and optional project need."
+                )
             result = card(
-                data.get("kind"), data.get("category"), data.get("message", "")
+                data.get("kind"),
+                data.get("category"),
+                data.get("message", ""),
+                data.get("need"),
             )
+        elif cmd == "explore":
+            result = explore(db)
         elif cmd == "network":
             result = refresh_network(db)
         elif cmd == "due":

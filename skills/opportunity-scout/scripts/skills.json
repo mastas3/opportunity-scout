@@ -18,5 +18,11 @@
   "sales": ["Sales", "מכירות"],
   "operations": ["Business operations", "תפעול עסקי"],
   "ecommerce": ["E-commerce", "מסחר מקוון"],
-  "hardware": ["Hardware & electronics", "חומרה ואלקטרוניקה"]
+  "hardware": ["Hardware & electronics", "חומרה ואלקטרוניקה"],
+  "distribution": ["Distribution & audience", "הפצה וגישה לקהל"],
+  "pilots": ["Pilot customers & user testing", "לקוחות לפיילוט ובדיקות משתמשים"],
+  "partnerships": ["Business partnerships", "שותפויות עסקיות"],
+  "community": ["Community building", "בניית קהילות"],
+  "product": ["Product strategy & pricing", "אסטרטגיית מוצר ותמחור"],
+  "fundraising": ["Fundraising", "גיוס הון"]
 }
