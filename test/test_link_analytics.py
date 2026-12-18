@@ -49,8 +49,22 @@ class Anchors(HTMLParser):
     handle_startendtag = handle_starttag
 
 
+VERIFICATION = 'googlea196e5a3924fb0e1.html'
+VERIFICATION_BYTES = b'google-site-verification: googlea196e5a3924fb0e1.html'
+
+
 def public_pages(docs):
     return sorted(docs.rglob('*.html'))
+
+
+def is_verification(docs, file):
+    """Only the exact root Search Console file with its exact bytes is exempt."""
+    return (file.relative_to(docs).as_posix() == VERIFICATION and not file.is_symlink()
+            and file.read_bytes() == VERIFICATION_BYTES)
+
+
+def covered_pages(docs):
+    return [page for page in public_pages(docs) if not is_verification(docs, page)]
 
 
 def page_url(docs, file):
@@ -98,7 +112,7 @@ def codes_in(markup):
 
 class StaticLinkTests(unittest.TestCase):
     def test_every_public_anchor_has_a_unique_well_formed_code(self):
-        pages = public_pages(DOCS)
+        pages = covered_pages(DOCS)
         self.assertGreaterEqual(len(pages), 19)
         for page in pages:
             anchors = Anchors(page.read_text(encoding='utf8')).anchors
@@ -162,7 +176,7 @@ class StaticLinkTests(unittest.TestCase):
                 seen[area, href] = n + 1
 
     def test_every_public_page_loads_current_scripts(self):
-        for page in public_pages(DOCS):
+        for page in covered_pages(DOCS):
             markup = page.read_text(encoding='utf8')
             self.assertRegex(markup, r'<html\b[^>]*\blang="(?:en|he)"', page)
             self.assertEqual(markup.count('metrics.js?v='), 1, page)
@@ -191,6 +205,46 @@ class RebuildTests(unittest.TestCase):
             for rel in first:
                 self.assertEqual(first[rel], second[rel], rel)
             self.assertEqual(second['analytics/links.json'], LINKS.read_bytes(), 'analytics/links.json is stale')
+            self.assertEqual(second['docs/' + VERIFICATION], VERIFICATION_BYTES)
+
+    def test_search_console_file_is_exact_and_only_it_is_exempt(self):
+        self.assertEqual((DOCS / VERIFICATION).read_bytes(), VERIFICATION_BYTES)
+        self.assertIn(DOCS / VERIFICATION, public_pages(DOCS))
+        self.assertNotIn(DOCS / VERIFICATION, covered_pages(DOCS))
+        self.assertEqual(len(public_pages(DOCS)) - len(covered_pages(DOCS)), 1)
+        module = load_build()
+        self.assertEqual(module.verification_bytes, VERIFICATION_BYTES)
+        with tempfile.TemporaryDirectory() as tmp:
+            module.docs = docs = Path(tmp) / 'docs'
+            module.links_file = Path(tmp) / 'analytics/links.json'
+            exact = docs / VERIFICATION
+            body = '<html lang="en"><head></head><body><a href="/">Home</a></body></html>'
+            misleading = [docs / 'sub' / VERIFICATION, docs / 'googlea196e5a3924fb0e2.html',
+                          docs / ('x-' + VERIFICATION), docs / (VERIFICATION + '.html')]
+            for page in misleading:
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text(body)
+            # Misleading names with verification content must not be exempt in tests either.
+            decoy = docs / 'decoy' / VERIFICATION
+            decoy.parent.mkdir()
+            decoy.write_bytes(VERIFICATION_BYTES)
+            exact.write_bytes(VERIFICATION_BYTES)
+            self.assertEqual(covered_pages(docs), sorted(misleading + [decoy]))
+            decoy.unlink()
+            module.save_links()
+            self.assertEqual(exact.read_bytes(), VERIFICATION_BYTES)
+            for page in misleading:
+                markup = page.read_text()
+                self.assertIn('metrics.js?v=6', markup, page)
+                self.assertEqual(len(codes_in(markup)), 1, page)
+            self.assertEqual(len(module.catalog), len(misleading))
+            for bad in (VERIFICATION_BYTES + b'\n', b'\xef\xbb\xbf' + VERIFICATION_BYTES,
+                        VERIFICATION_BYTES.replace(b'e1', b'e2'), b'', body.encode()):
+                exact.write_bytes(bad)
+                self.assertIn(exact, covered_pages(docs))
+                with self.assertRaisesRegex(ValueError, 'Search Console'):
+                    module.save_links()
+                self.assertEqual(exact.read_bytes(), bad)
 
     def test_new_page_new_links_and_changed_destinations(self):
         with tempfile.TemporaryDirectory() as tmp:

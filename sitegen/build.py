@@ -38,6 +38,18 @@ versions = {'metrics': '6', 'scout': '94', 'orbit': '2'}
 landmarks = ('header', 'nav', 'main', 'footer', 'aside', 'article')
 generated = r'\s+data-link="link[a-p]{12}"'
 catalog = {}
+# Search Console ownership file for https://bizcupid.com/, served byte for byte. Only this exact
+# root path with these exact bytes skips analytics; anything else at that path stops the build.
+verification_name = 'googlea196e5a3924fb0e1.html'
+verification_bytes = b'google-site-verification: googlea196e5a3924fb0e1.html'
+
+
+def is_verification(path):
+    if path.relative_to(docs).as_posix() != verification_name:
+        return False
+    if not path.is_symlink() and path.read_bytes() == verification_bytes:
+        return True
+    raise ValueError(f'{verification_name} does not match the Search Console file. Restore it byte for byte.')
 
 
 def link_action(page, area, href, occurrence):
@@ -184,6 +196,8 @@ def save(path, body):
 def save_links():
     catalog.clear()
     for path in sorted(docs.rglob('*.html')):
+        if is_verification(path):
+            continue
         html = path.read_text(encoding='utf-8')
         tagged = finish(html, path)
         if tagged != html:
