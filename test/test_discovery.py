@@ -71,7 +71,7 @@ class DiscoveryTests(unittest.TestCase):
         titles = set()
         for url, head in self.heads.items():
             with self.subTest(url=url):
-                website, page = head.graph
+                website, page = head.graph[:2]
                 self.assertEqual(website['@type'], 'WebSite')
                 self.assertEqual(page['isPartOf']['@id'], website['@id'])
                 self.assertEqual(page['url'], head.links['canonical'])
@@ -88,3 +88,22 @@ class DiscoveryTests(unittest.TestCase):
                     self.assertIn(page['author']['url'], self.heads)
                     self.assertTrue(page['datePublished'])
                     self.assertTrue(page['headline'])
+
+    def test_blog_lists_and_breadcrumbs_follow_language_and_navigation(self):
+        for locale, label in [('', 'Blog'), ('he/', 'בלוג')]:
+            home = SITE+locale
+            blog = home+'blog/'
+            index = self.heads[blog].graph[1]['mainEntity']
+            self.assertEqual(index['@type'], 'ItemList')
+            cards = index['itemListElement']
+            self.assertCountEqual([c['url'] for c in cards],
+                                  [u for u in self.heads if u.startswith(blog) and u != blog])
+            for i, card in enumerate(cards, 1):
+                self.assertEqual(card['position'], i)
+                _, article, crumbs = self.heads[card['url']].graph
+                self.assertEqual(card['name'], article['headline'])
+                self.assertEqual(crumbs['@type'], 'BreadcrumbList')
+                self.assertEqual([(x['position'], x['name'], x['item'])
+                                  for x in crumbs['itemListElement']],
+                                 [(1, 'BizCupid', home), (2, label, blog),
+                                  (3, card['name'], card['url'])])

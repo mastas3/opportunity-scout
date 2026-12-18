@@ -42,6 +42,17 @@ def metadata(html, origin):
         page.update({'@type': 'ProfilePage', 'mainEntity': author})
     elif path == '/'+local+'blog/':
         page['@type'] = 'CollectionPage'
+        # Use the card order a reader sees, including translated headlines.
+        cards = re.findall(r'<a class="dispatch" href="([a-z0-9-]+/)"[^>]*>.*?<h2>([^<]+)</h2>', html, re.S)
+        if not cards or len(cards) != html.count('class="dispatch"'):
+            raise ValueError('Incomplete blog index on ' + canonical)
+        page['mainEntity'] = {
+            '@type': 'ItemList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'url': canonical+slug, 'name': unescape(name)}
+                for i, (slug, name) in enumerate(cards, start=1)
+            ],
+        }
     elif path == '/'+local+'play/':
         page['mainEntity'] = {'@type': 'Game', 'name': match(r'<h1>([^<]+)</h1>'),
                               'inLanguage': lang, 'description': description,
@@ -53,7 +64,18 @@ def metadata(html, origin):
     elif path == '/'+local+'gap/':
         page.update({'author': author, 'about': {'@type': 'Thing', 'name': 'Guided Agent Protocol'}})
 
-    nodes = json.dumps({'@context': 'https://schema.org', '@graph': [site, page]},
+    graph = [site, page]
+    if page['@type'] == 'BlogPosting':
+        graph.append({
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'BizCupid', 'item': origin+local},
+                {'@type': 'ListItem', 'position': 2, 'name': 'בלוג' if local else 'Blog',
+                 'item': origin+local+'blog/'},
+                {'@type': 'ListItem', 'position': 3, 'name': page['headline'], 'item': canonical},
+            ],
+        })
+    nodes = json.dumps({'@context': 'https://schema.org', '@graph': graph},
                        ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     # The homepage is maintained in place. Remove just this generated block.
     html = re.sub(r'  <!-- discovery -->\n.*?  <!-- /discovery -->\n', '', html, flags=re.S)
