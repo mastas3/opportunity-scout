@@ -94,3 +94,22 @@ class Handoff(unittest.TestCase):
         for invalid in ("distribution?note=secret", "other", "", None):
             with self.assertRaises(ValueError):
                 s.invite(need=invalid)
+
+    def test_invite_uses_the_site_and_keeps_legacy_fragments(self):
+        self.assertEqual(s.SITE, "https://bizcupid.com/")
+        self.assertEqual(
+            s.LEGACY_SITE, "https://mastas3.github.io/opportunity-scout/"
+        )
+        expected = {
+            "#need-distribution": s.invite(need="distribution"),
+            "#pair-automation-distribution": s.invite("automation", "distribution"),
+            "#card-12": s.invite(number=12),
+        }
+        for fragment, links in expected.items():
+            self.assertEqual(links, {
+                "en": "https://bizcupid.com/" + fragment,
+                "he": "https://bizcupid.com/he/" + fragment,
+            })
+            for link in links.values():
+                self.assertNotIn("?", link)
+                self.assertEqual(link.count("#"), 1)

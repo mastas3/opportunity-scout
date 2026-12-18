@@ -975,7 +975,10 @@ def network_cards(read, now):
     return cards, True
 
 
-SITE = "https://mastas3.github.io/opportunity-scout/"
+SITE = "https://bizcupid.com/"
+# Earlier releases built invitations here. The address redirects to SITE and
+# the fragments below are unchanged, so links already shared keep opening.
+LEGACY_SITE = "https://mastas3.github.io/opportunity-scout/"
 MARKER = re.compile(
     r"\[Scout\] (interested|withdraw) #([1-9][0-9]{0,8}) ([0-9a-f]{16})"
 )

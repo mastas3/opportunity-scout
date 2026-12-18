@@ -1,4 +1,4 @@
 interface:
   display_name: "BizCupid"
   short_description: "Meet the missing partner and test one paid pilot"
-  default_prompt: "Use $opportunity-scout to run BizCupid on my current work and plans. Infer what is missing without a questionnaire, check the network first, and show me one joint business experiment. Say what each side brings and gets, who might pay, the smallest test and what would prove it wrong. Separate evidence from guesses. Continue my current pilot if I have one. Ask before saving, publishing, sending or spending."
+  default_prompt: "Use $opportunity-scout to run BizCupid on my current work and plans. Infer what is missing without a questionnaire and check the network first. Give me the first reply that SKILL.md describes, in my language. Continue my current pilot if I have one. Keep it private and ask before saving, publishing, sending or spending."
