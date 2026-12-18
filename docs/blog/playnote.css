@@ -103,6 +103,14 @@
   .play-count{gap:6px}
   .play-count::before{width:12px}
 }
+@media(max-width:559px){
+  /* Blog index only: stacked mast and shelf head so a late font swap cannot reflow one row into two (CLS) */
+  :root .journal:has(>.play-shelf)>.mast{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:6px}
+  :root .journal:has(>.play-shelf)>.mast>h1{max-width:100%;line-height:1.08}
+  :root .journal:has(>.play-shelf)>.mast>span{display:block;line-height:44px}
+  :root .journal:has(>.play-shelf)>.mast .author{min-height:44px;line-height:inherit;vertical-align:top}
+  :root .journal>.play-shelf .play-shelf-head{display:grid;justify-content:stretch;gap:4px}
+}
 @media(prefers-reduced-motion:reduce){
   .play-cover img,.play-arrow,.play-cue{transition:none}
   .play-card:hover .play-cover img,.play-next:hover .play-arrow{transform:none}
