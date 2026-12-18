@@ -1,5 +1,8 @@
 """Rebuild the public blog, feeds and shared gallery with Python 3.9+.
 
+Running the build twice gives the same files. The home pages are kept by hand and the
+build only replaces their footer, the counting diagram in the FAQ and asset versions.
+
 Every saved HTML page also gets a stable data-link="link" + 12 letters [a-p]
 on each <a>/<area> with an href (generated link codes are recomputed on every
 build). The data-link attribute is reserved for the generator.
@@ -25,7 +28,7 @@ from discovery import publish_index
 from labs import lab
 from play import play_page
 import playnotes
-from portfolio import featured, human_design, more
+from portfolio import featured, groups, human_design, more, shelf as shelf_label
 from posts import posts
 
 root_dir = Path(__file__).resolve().parents[1]
@@ -35,7 +38,15 @@ origin = 'https://bizcupid.com/'
 github = 'https://github.com/mastas3/'
 repo = github + 'opportunity-scout/'
 footer_pattern = r'<footer class="studio"(?: id="projects")?>.*?</footer>'
-versions = {'metrics': '7', 'scout': '94', 'orbit': '2'}
+# Bump a number when the matching file changes. finish() applies metrics, scout, orbit
+# and css to every page, including the pages kept by hand.
+versions = {'metrics': '7', 'scout': '95', 'orbit': '2', 'css': '96', 'notes': '3'}
+# Each older post has its own print at docs/blog/prints/{metric}-{lang}.png for social
+# cards and a .webp twin for the index and the article.
+print_size = (1200, 630)
+# These posts keep a working address and stay out of the blog index, the feed and the
+# read next links. The counting diagram now lives in the home FAQ.
+unlisted = {'counting'}
 landmarks = ('header', 'nav', 'main', 'footer', 'aside', 'article')
 generated = r'\s+data-link="link[a-p]{12}"'
 catalog = {}
@@ -163,6 +174,7 @@ def finish(html, path):
     html = re.sub(generated, '', html)
     html = re.sub(r'(src="[^"]*?\b(scout|orbit)\.js\?v=)\d+',
                   lambda m: m.group(1) + versions[m.group(2)], html)
+    html = re.sub(r'(href="[^"]*?\bscout\.css\?v=)\d+', lambda m: m.group(1) + versions['css'], html)
     # One tracker even for standalone pages added outside the blog templates.
     loader = r"""<script\b[^>]*\bsrc=["'](?:[./]*)metrics\.js(?:\?v=\d+)?["'][^>]*>\s*</script>"""
     script = f'<script defer src="{"../" * (page.count("/") - 1)}metrics.js?v={versions["metrics"]}"></script>'
@@ -208,9 +220,58 @@ def save_links():
     links_file.write_text(text + '\n', encoding='utf-8')
 
 
-def footer(source, base, local, lang):
+def counting_faq(html, he):
+    """Show the counting diagram inside the home FAQ answer about counting.
+
+    The answer is the FAQ item marked id="counting". Without that mark, the first item
+    whose question mentions counting is used. A second run replaces the earlier copy.
+    """
+    html = re.sub(r'[ \t]*<!-- counting -->.*?<!-- /counting -->\n?', '', html, flags=re.S)
+    faq = re.search(r'<details class="faq"[^>]*>', html)
+    if not faq:
+        return html
+    items, depth, opened = [], 0, None
+    for tag in re.compile(r'<details\b[^>]*>|</details>').finditer(html, faq.end()):
+        if tag.group() != '</details>':
+            if depth == 0:
+                opened = tag
+            depth += 1
+        elif depth == 0:
+            break
+        else:
+            depth -= 1
+            if depth == 0:
+                items.append((opened, tag.start()))
+
+    def question(item):
+        found = re.search(r'<summary>(.*?)</summary>', html[item[0].end():item[1]], re.S)
+        return found[1] if found else ''
+
+    marked = [item for item in items if re.search(r'\bid="counting"', item[0].group())]
+    named = [item for item in items if re.search(r'\bcount|סופר|ספיר|נספר', question(item), re.I)]
+    if not marked and not named:
+        raise ValueError('No FAQ answer about counting on the home page. '
+                         'Add id="counting" to its <details> and rebuild.')
+    end = (marked or named)[0][1]
+    line = html.rfind('\n', 0, end) + 1
+    figure = lab('counting', he, '').replace('<h2>', '<h3>').replace('</h2>', '</h3>')
+    if html[line:end].strip():
+        # The closing tag shares a line with the answer. Give the diagram its own lines.
+        pad = re.match(r'[ \t]*', html[line:]).group()
+        block = f'\n{pad}  <!-- counting -->\n{figure}\n{pad}  <!-- /counting -->\n{pad}'
+        return html[:end] + block + html[end:]
+    pad = html[line:end]
+    block = f'{pad}  <!-- counting -->\n{figure}\n{pad}  <!-- /counting -->\n'
+    return html[:line] + block + html[line:]
+
+
+def footer(source, base, local, lang, full=False):
+    """The signature and GAP links stay visible. Every project sits behind one summary
+    row that opens in place. full shows the gallery open, as on the About pages.
+    """
     h = int(lang == 'he')
-    head = source.split('<div class="prints">')[0]
+    # The home page may hold the older open gallery or the shelf from an earlier build.
+    head = re.split(r'<details class="shelf"[^>]*>|<div class="prints">', source, maxsplit=1)[0]
     tail = source.split('<div class="studio-end">')[1]
     for name, target in [('who', 'about/'), ('guide', 'gap/#gap'), ('work', 'gap/#start')]:
         head = re.sub('(<a class="'+name+'"[^>]+href=")[^"]+', r'\g<1>'+local+target, head)
@@ -222,28 +283,30 @@ def footer(source, base, local, lang):
             label = rtl if h else title
             hint = rtlcaption if h else caption
             target = url.format(lang=lang, locale='he/' if h else '')
-            links.append(f'''        <a data-count="{key}" href="{escape(target)}" title="{escape(hint)}">
-          <img loading="lazy" decoding="async" src="{base}more/{key}.webp" width="{width}" height="{height}" alt="">
-          <strong><bdi>{escape(label)}</bdi></strong>
-        </a>''')
+            links.append(f'''          <a data-count="{key}" href="{escape(target)}" title="{escape(hint)}">
+            <img loading="lazy" decoding="async" src="{base}more/{key}.webp" width="{width}" height="{height}" alt="">
+            <strong><bdi>{escape(label)}</bdi></strong>
+          </a>''')
         return '\n'.join(links)
 
-    hd_title = 'עיצוב אנושי' if h else 'Human Design'
-    summary = 'כלים ליוצרים ומשחקים' if h else 'Creative tools and games'
-    return head + f'''<div class="prints">
-{prints(featured)}
-      </div>
-      <section class="hd-collection" aria-labelledby="hd-title">
-        <h3 id="hd-title">{hd_title}</h3>
-        <div class="prints compact">
-{prints(human_design, 256, 171)}
-        </div>
-      </section>
-      <details class="workshop">
-        <summary>{summary}</summary>
+    count = len(featured) + len(human_design) + len(more)
+    return head + f'''<details class="shelf"{' open' if full else ''}>
+        <summary>{shelf_label[h].format(n=count)}</summary>
         <div class="prints">
-{prints(more)}
+{prints(featured)}
         </div>
+        <section class="hd-collection" aria-labelledby="hd-title">
+          <h3 id="hd-title">{groups['human_design'][h]}</h3>
+          <div class="prints compact">
+{prints(human_design, 256, 171)}
+          </div>
+        </section>
+        <section class="hd-collection" aria-labelledby="tools-title">
+          <h3 id="tools-title">{groups['more'][h]}</h3>
+          <div class="prints">
+{prints(more)}
+          </div>
+        </section>
       </details>
       <div class="studio-end">''' + tail
 
@@ -260,15 +323,20 @@ def build(he):
     brand = t("Stas","סטס")
     title = t("Things I tried","דברים שניסיתי")
     intro = t("How to find a marketing partner, test a paid pilot and work with coding agents. Plus experiments with games and film.","איך למצוא שותף לשיווק, לנסות פיילוט בתשלום ולעבוד עם סוכני קוד. וגם ניסויים במשחקים ובקולנוע.")
-    root = (docs / locale / "index.html").read_text()
+    root = (docs / locale / "index.html").read_text(encoding='utf-8')
     source = re.sub(generated, '', re.search(footer_pattern, root, re.S).group())
     brandmark = re.sub(generated, '', re.search('<a class="brand".*?</a>',root).group())
-    for route in [locale, locale+'gap/', locale+'about/'] + ([] if he else ['en/']):
+    homes = [locale] + ([] if he else ['en/'])
+    for route in [locale, locale+'gap/', locale+'about/'] + homes[1:]:
         base = '../'*route.count('/')
         local = base+locale
         page = docs / route / 'index.html'
-        html = page.read_text()
-        html = re.sub(footer_pattern, lambda m: footer(source, base, local, lang), html, flags=re.S)
+        html = page.read_text(encoding='utf-8')
+        # About frames the whole gallery, so it opens there.
+        full = route.endswith('about/')
+        html = re.sub(footer_pattern, lambda m: footer(source, base, local, lang, full), html, flags=re.S)
+        if route in homes:
+            html = counting_faq(html, he)
         link = f'<a class="journal-link" data-count="blog" href="{local}blog/">{blog}</a>'
         if 'class="journal-link"' not in html:
             html = html.replace('<a class="language"',link+'\n      <a class="language"')
@@ -311,7 +379,7 @@ def build(he):
     channel = ET.SubElement(rss,"channel")
     for k,v in [('title',title+' · '+brand),('link',origin+locale+'blog/'),('description',intro),('language',lang)]:
         ET.SubElement(channel,k).text=v
-    # The four playable experiments come first in the feed and on the index.
+    # The four playable experiments come first in the feed. On the index they follow the lead post.
     for game in playnotes.games:
         route = locale+'blog/'+game['slug']+'/'
         base = '../'*route.count('/')
@@ -323,7 +391,28 @@ def build(he):
         for k,v in [('title',pick(game['title'])),('link',origin+route),('guid',origin+route),
                     ('description',pick(game['description']))]:
             ET.SubElement(item,k).text=v
-    for i, post in enumerate([None]+posts):
+    listed = [post for post in posts if post['metric'] not in unlisted]
+    pw, ph = print_size
+
+    def print_art(post, kind):
+        return f'blog/prints/{post["metric"]}-{lang}.{kind}'
+
+    def print_alt(post):
+        # posts.py may describe a print with cover_alt=(en, he). The title is the fallback.
+        if 'cover_alt' in post:
+            return pick(post['cover_alt'])
+        return t('Cover print for “{}”', 'שער הפוסט ״{}״').format(pick(post['title']))
+
+    def card(base, entry, lead=False):
+        # The headline beside the print names the post, so the print stays silent here.
+        lazy = '' if lead else ' loading="lazy"'
+        excerpt = '<p>'+escape(pick(entry['intro']))+'</p>' if lead else ''
+        return f'''<a class="dispatch" href="{entry["slug"]}/">
+  <img class="print" src="{base}{print_art(entry, "webp")}" alt="" width="{pw}" height="{ph}" decoding="async"{lazy}>
+  <div><span class="kicker">{kinds[entry["kind"]]}</span><h2>{escape(pick(entry["title"]))}</h2>{excerpt}</div>
+</a>'''
+
+    for post in [None]+posts:
         suffix = 'blog/' + (post['slug']+'/' if post else '')
         route = locale+suffix
         base = '../'*route.count('/')
@@ -332,20 +421,29 @@ def build(he):
         search_title = pick(post.get('search', post['title'])) if post else t(
             'Finding partners, paid pilots and coding agents', 'שותפים למיזם, פיילוטים בתשלום וסוכני קוד')
         description = pick(post['intro']) if post else intro
-        art = 'more/'+(post or posts[0])['image']+'.webp'
+        art = print_art(post or listed[0], 'png')
+        art_alt = print_alt(post or listed[0])
         brandlink = re.sub('href="[^"]+"',f'href="{local or "./"}"',brandmark)
         brandlink = re.sub('src="[^"]+"',f'src="{base}pair.svg"',brandlink)
         byline = f'<a class="author" data-count="about" href="{local}about/">{brand}</a>'
         nav = f'<a href="{local}blog/">{blog}</a>' if post else f'<a data-count="about" href="{local}about/">{t("About","אודות")}</a>'
         shelf_css = f'\n  <link rel="stylesheet" href="{base}blog/playnote.css?v={playnotes.assets["playnote"]}">'
+        # Primary headline and body faces from scout.css, fetched early so the swap lands before first paint.
+        font_preloads = '\n'.join(
+            f'  <link rel="preload" href="{base}fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>'
+            for name in (('suez-one-hebrew-400-normal', 'assistant-hebrew-wght-normal') if he
+                         else ('fraunces-latin-wght-normal', 'dm-sans-latin-wght-normal')))
         if post:
-            item = ET.SubElement(channel,'item')
-            for k,v in [('title',page_title),('link',origin+route),('guid',origin+route),('description',description)]:
-                ET.SubElement(item,k).text=v
-            nxt = posts[i%len(posts)]
+            if post in listed:
+                item = ET.SubElement(channel,'item')
+                for k,v in [('title',page_title),('link',origin+route),('guid',origin+route),('description',description)]:
+                    ET.SubElement(item,k).text=v
+                nxt = listed[(listed.index(post)+1)%len(listed)]
+            else:
+                nxt = listed[0]
             next_title = escape(pick(nxt['title']))
             cover = '' if post['kind']=='graphic' else (
-                f'<img class="print" src="{base}{art}" alt="{escape(pick(post["alt"]))}" width="1120" height="747">')
+                f'<img class="print" src="{base}{print_art(post, "webp")}" alt="{escape(art_alt)}" width="{pw}" height="{ph}" decoding="async">')
             content = f'''<article class="story{'' if cover else ' graphic'}">
   <div class="article-head">
     <div><div class="kicker">{kinds[post["kind"]]} · {byline} · <time datetime="{post["date"]}">{post["date"]}</time></div>
@@ -358,17 +456,11 @@ def build(he):
   </div>
 </article>'''
         else:
-            cards = []
-            for j,entry in enumerate(posts):
-                lazy = ' loading="lazy"' if j else ''
-                excerpt = '<p>'+escape(pick(entry['intro']))+'</p>' if not j else ''
-                cards.append(f'''<a class="dispatch" href="{entry["slug"]}/">
-  <img class="print" src="{base}more/{entry["image"]}.webp" alt="{escape(pick(entry["alt"]))}" width="1120" height="747"{lazy}>
-  <div><span class="kicker">{kinds[entry["kind"]]}</span><h2>{escape(pick(entry["title"]))}</h2>{excerpt}</div>
-</a>''')
+            # The post that answers a first visitor's doubt leads, above the experiments.
             content = f'''<div class="mast"><h1>{title}</h1><span>{t("A blog by","בלוג מאת")} {byline}</span></div>
+<div class="dispatches feature">{card(base, listed[0], True)}</div>
 {playnotes.shelf(he, base)}
-<div class="dispatches">'''+'\n'.join(cards)+'</div>\n<a class="feed" href="feed.xml">RSS</a>'
+<div class="dispatches">'''+'\n'.join(card(base, entry) for entry in listed[1:])+'</div>\n<a class="feed" href="feed.xml">RSS</a>'
         html = f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
@@ -384,9 +476,17 @@ def build(he):
   <link rel="alternate" type="application/rss+xml" title="{title}" href="{local}blog/feed.xml">
   <meta property="og:title" content="{escape(page_title)}">
   <meta property="og:image" content="{origin}{art}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="{pw}">
+  <meta property="og:image:height" content="{ph}">
+  <meta property="og:image:alt" content="{escape(art_alt)}">
   <meta property="og:url" content="{origin}{route}">
-  <link rel="stylesheet" href="{base}scout.css?v=95">
-  <link rel="stylesheet" href="{base}blog/notes.css?v=2">{'' if post else shelf_css}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{origin}{art}">
+  <meta name="twitter:image:alt" content="{escape(art_alt)}">
+{font_preloads}
+  <link rel="stylesheet" href="{base}scout.css?v={versions["css"]}">
+  <link rel="stylesheet" href="{base}blog/notes.css?v={versions["notes"]}">{'' if post else shelf_css}
   <script defer src="{base}metrics.js?v={versions["metrics"]}"></script>
   <script defer src="{base}blog/notes.js?v=2"></script>
 </head>

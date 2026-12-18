@@ -1,5 +1,6 @@
 // Share the canonical page address. On the invention page, add only the current card pair
 // that the game publishes on #workbench as data-pair. Nothing else from the page or URL is sent.
+// The bar a player picks and the questions they tick stay in the game and are never read here.
 ;(() => {
   const row = document.querySelector('.play-share')
   const article = document.querySelector('article.playnote')

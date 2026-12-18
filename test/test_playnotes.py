@@ -17,6 +17,9 @@ CONTRACT = [
     ('invent', 'accidental-invention', 'Invent something by accident', 'invent'),
 ]
 LANGS = [('en', ''), ('he', 'he/')]
+# The post that leads the blog index, and the one that keeps its address without a listing.
+LEAD = 'empty-network'
+UNLISTED = 'three-agents'
 
 
 def load_playnotes():
@@ -336,12 +339,31 @@ class GeneratedPageTests(unittest.TestCase):
                 other = '' if lang == 'he' else 'he/'
                 self.assertRegex(markup, f'<a class="language" lang="[a-z]+" hreflang="[a-z]+" href="(../)+{other}blog/{slug}/"')
 
-    def test_blog_indexes_feature_the_four_first(self):
+    def test_blog_indexes_lead_with_one_post_then_the_four_together(self):
         for lang, prefix in LANGS:
             with self.subTest(lang=lang):
                 markup = (DOCS / prefix / 'blog' / 'index.html').read_text(encoding='utf8')
                 page = Page(markup)
-                self.assertEqual(page.order[:2], ['play-shelf', 'dispatches'])
+                # One lead post, the four experiments in one block, then the older notes.
+                self.assertEqual(page.order, ['dispatches', 'play-shelf', 'dispatches'])
+                self.assertEqual(markup.count('class="play-shelf"'), 1)
+                self.assertEqual(markup.count('class="dispatches feature"'), 1)
+                lead = markup.split('class="dispatches feature"')[1].split('class="play-shelf"')[0]
+                self.assertEqual(re.findall(r'<a class="dispatch" href="([a-z0-9-]+)/"', lead), [LEAD])
+                self.assertEqual(lead.count('<h2>'), 1)
+                self.assertRegex(lead, r'</h2><p>[^<]+</p>')
+                self.assertNotIn('loading="lazy"', lead)
+                self.assertNotIn('play-card', lead)
+                older = markup.split('<div class="dispatches">')[1].split('</main>')[0]
+                rest = re.findall(r'<a class="dispatch" href="([a-z0-9-]+)/"', older)
+                self.assertEqual(len(rest), 6)
+                self.assertEqual(len(set(rest) | {LEAD}), 7)
+                self.assertNotIn('play-card', older)
+                slugs = {slug for _, slug, _, _ in CONTRACT}
+                self.assertFalse(slugs & set(rest + [LEAD]))
+                for slug in rest + [LEAD]:
+                    self.assertNotIn('<article class="playnote"', read(prefix, slug), slug)
+                self.assertNotIn(UNLISTED, markup)
                 shelf = markup.split('class="play-shelf"')[1].split('class="dispatches"')[0]
                 cards = re.findall(r'<a class="play-card" href="([a-z0-9-]+)/" data-game="([a-z]+)"', shelf)
                 self.assertEqual(cards, [(slug, code) for code, slug, _, _ in CONTRACT])
@@ -356,8 +378,12 @@ class GeneratedPageTests(unittest.TestCase):
                 self.assertNotIn('workbench.js', markup)
                 ld = re.search(r'"itemListElement":\[(.*?)\]\}', markup).group(1)
                 urls = re.findall(r'"url":"([^"]+)"', ld)
-                self.assertEqual(urls[:4], [f'{SITE}{prefix}blog/{slug}/' for _, slug, _, _ in CONTRACT])
+                # Search metadata follows the order a reader sees.
+                self.assertEqual(urls[0], f'{SITE}{prefix}blog/{LEAD}/')
+                self.assertEqual(urls[1:5], [f'{SITE}{prefix}blog/{slug}/' for _, slug, _, _ in CONTRACT])
+                self.assertEqual(urls[5:], [f'{SITE}{prefix}blog/{slug}/' for slug in rest])
                 self.assertEqual(len(urls), 4 + markup.count('class="dispatch"'))
+                self.assertEqual(len(urls), 11)
                 for code, slug, _, _ in CONTRACT:
                     title = Page(read(prefix, slug)).h1[0]
                     self.assertIn(f'<h3>{title}</h3>', shelf)
@@ -365,8 +391,22 @@ class GeneratedPageTests(unittest.TestCase):
     def test_feeds_list_the_experiments(self):
         for lang, prefix in LANGS:
             links = [i.findtext('link') for i in ElementTree.parse(DOCS / prefix / 'blog' / 'feed.xml').findall('channel/item')]
-            self.assertEqual(links[:4], [f'{SITE}{prefix}blog/{slug}/' for _, slug, _, _ in CONTRACT])
+            four = [f'{SITE}{prefix}blog/{slug}/' for _, slug, _, _ in CONTRACT]
+            lead = f'{SITE}{prefix}blog/{LEAD}/'
             self.assertEqual(len(links), len(set(links)))
+            self.assertEqual(len(links), 11)
+            # The four stay together in play order and the lead post comes before every older note.
+            start = links.index(four[0])
+            self.assertEqual(links[start:start + 4], four)
+            self.assertIn(start, (0, 1))
+            self.assertEqual([link for link in links if link not in four][0], lead)
+            self.assertNotIn(f'{SITE}{prefix}blog/{UNLISTED}/', links)
+
+    def test_unlisted_post_stays_out_of_the_experiment_pages(self):
+        for code, slug, script, lang, prefix, markup in self.pages():
+            self.assertNotIn(UNLISTED, markup, (code, lang))
+        for _, prefix in LANGS:
+            self.assertTrue((DOCS / prefix / 'blog' / UNLISTED / 'index.html').is_file())
 
     def test_sitemap_lists_both_languages(self):
         sitemap = (DOCS / 'sitemap.xml').read_text(encoding='utf8')

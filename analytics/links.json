@@ -104,6 +104,13 @@
     "page": "/blog/sound-of-a-cut/",
     "target": "011990acc298db25"
   },
+  "linkadcibjmknndg": {
+    "area": "main",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/about/",
+    "target": "81b4454c88c00708"
+  },
   "linkadelpolcmimp": {
     "area": "footer",
     "destination": "https://2027prophecy.com/",
@@ -125,6 +132,13 @@
     "page": "/blog/sound-of-a-cut/",
     "target": "5aa768608d2182de"
   },
+  "linkadjioengnkha": {
+    "area": "aside",
+    "destination": "/he/blog/empty-network/",
+    "label": "ואם אני היחיד פה?",
+    "page": "/he/blog/three-agents/",
+    "target": "5f72d044d6f8805f"
+  },
   "linkadleiplcgmjh": {
     "area": "article",
     "destination": "/he/about/",
@@ -135,7 +149,7 @@
   "linkadlfhpemddbb": {
     "area": "nav",
     "destination": "/he/blog/600-metres/",
-    "label": "הניסוי הבא 600 מטר ביניהם. למה אין התאמה?",
+    "label": "הניסוי הבא 600 מטר זה מזה. למה אין התאמה?",
     "page": "/he/blog/who-connects-us/",
     "target": "9e8fa1485a1756fd"
   },
@@ -145,6 +159,13 @@
     "label": "Radar · Hebrew",
     "page": "/blog/time-saved/",
     "target": "cfa60c8effe874ec"
+  },
+  "linkadnpaijddehl": {
+    "area": "aside",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "How to find a marketing partner for your app",
+    "page": "/blog/empty-network/",
+    "target": "9160b8f21521bb35"
   },
   "linkadpdhcmoeckn": {
     "area": "footer",
@@ -503,13 +524,6 @@
     "page": "/blog/empty-network/",
     "target": "7a9c524c3356920b"
   },
-  "linkapolngemofon": {
-    "area": "main",
-    "destination": "/he/blog/three-agents/",
-    "label": "אינפוגרפיקה שלושה סוכנים. כמה אנשים?",
-    "page": "/he/blog/",
-    "target": "150308d9fc103cee"
-  },
   "linkbaeaddlgfbab": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/",
@@ -709,7 +723,7 @@
   "linkbjocldkgcdma": {
     "area": "main",
     "destination": "/en/#invite",
-    "label": "Invite someone",
+    "label": "Invite the person you’re missing",
     "page": "/en/",
     "target": "f592f811041be817"
   },
@@ -958,13 +972,6 @@
     "page": "/gap/",
     "target": "5aa768608d2182de"
   },
-  "linkcebbpgjbaokk": {
-    "area": "main",
-    "destination": "/#community",
-    "label": "See the network",
-    "page": "/",
-    "target": "2c5291236f6de167"
-  },
   "linkcebnhogenepn": {
     "area": "footer",
     "destination": "https://hidden-village-tycoon.netlify.app/",
@@ -1105,13 +1112,6 @@
     "page": "/blog/accidental-invention/",
     "target": "962619abd387ce03"
   },
-  "linkcjdmochillmf": {
-    "area": "aside",
-    "destination": "/blog/find-a-marketing-partner/",
-    "label": "How to find a marketing partner for your app",
-    "page": "/blog/three-agents/",
-    "target": "9160b8f21521bb35"
-  },
   "linkcjijhbdffigh": {
     "area": "aside",
     "destination": "/blog/one-label/",
@@ -1189,13 +1189,6 @@
     "page": "/he/blog/two-agents/",
     "target": "ed9e884e015aca1b"
   },
-  "linkcnoejnonihbn": {
-    "area": "main",
-    "destination": "/he/#community",
-    "label": "מה קורה ברשת",
-    "page": "/he/",
-    "target": "0ccfa60ac09e8f7b"
-  },
   "linkcnpnjmhbiaon": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/en/learn/",
@@ -1230,13 +1223,6 @@
     "label": "2027 Prophecy",
     "page": "/he/blog/empty-network/",
     "target": "cdbf446107cd55a3"
-  },
-  "linkcogioplgiabm": {
-    "area": "main",
-    "destination": "/blog/three-agents/",
-    "label": "Infographic Three agents. How many people?",
-    "page": "/blog/",
-    "target": "b0f622643660639c"
   },
   "linkcpfbcnjnania": {
     "area": "footer",
@@ -2547,6 +2533,13 @@
     "page": "/he/blog/empty-network/",
     "target": "f72e5edf89b131c2"
   },
+  "linkgaonohlnophj": {
+    "area": "main",
+    "destination": "/#invite",
+    "label": "Invite someone",
+    "page": "/",
+    "target": "896fc0dac8e10b32"
+  },
   "linkgbjaeibpoood": {
     "area": "footer",
     "destination": "https://github.com/mastas3/nano-banana-character-bible",
@@ -2707,6 +2700,13 @@
     "label": "Example",
     "page": "/gap/",
     "target": "a888cffeefec8f70"
+  },
+  "linkgidlfgenjglo": {
+    "area": "aside",
+    "destination": "/blog/empty-network/",
+    "label": "What if I’m the only person here?",
+    "page": "/blog/three-agents/",
+    "target": "e14c4789f3da2429"
   },
   "linkgijnndgfjipo": {
     "area": "footer",
@@ -3282,13 +3282,6 @@
     "page": "/blog/one-label/",
     "target": "ff6be41109efa072"
   },
-  "linkhnolldoamflg": {
-    "area": "aside",
-    "destination": "/he/blog/three-agents/",
-    "label": "שלושה סוכנים. כמה אנשים?",
-    "page": "/he/blog/empty-network/",
-    "target": "150308d9fc103cee"
-  },
   "linkhobinmdkhnkn": {
     "area": "footer",
     "destination": "https://pardes.studio/#/portrait",
@@ -3530,7 +3523,7 @@
   "linkiglajppghnlj": {
     "area": "main",
     "destination": "/#invite",
-    "label": "Invite someone",
+    "label": "Invite the person you’re missing",
     "page": "/",
     "target": "896fc0dac8e10b32"
   },
@@ -3722,6 +3715,20 @@
     "label": "GitHub ↗",
     "page": "/he/blog/one-label/",
     "target": "962619abd387ce03"
+  },
+  "linkimmbenemaaej": {
+    "area": "main",
+    "destination": "https://stasmaksin.netlify.app/he/learn/",
+    "label": "שיעורים אישיים",
+    "page": "/he/about/",
+    "target": "c33673d3ed9e582b"
+  },
+  "linkineoliignnpk": {
+    "area": "main",
+    "destination": "https://stasmaksin.netlify.app/en/learn/",
+    "label": "1:1 lessons",
+    "page": "/about/",
+    "target": "0616fc40159b1122"
   },
   "linkinfmjnhmbkin": {
     "area": "footer",
@@ -4325,6 +4332,13 @@
     "page": "/he/blog/falafel-remote/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkkbmphbncjege": {
+    "area": "main",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/he/about/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linkkbnnoodpjplm": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-director",
@@ -4373,6 +4387,13 @@
     "label": "BizCupid, לעמוד הבית",
     "page": "/he/about/",
     "target": "7c5b7ec97b99695d"
+  },
+  "linkkeblldhfjbbn": {
+    "area": "main",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/he/about/",
+    "target": "81b4454c88c00708"
   },
   "linkkedggmmmecdb": {
     "area": "footer",
@@ -4461,7 +4482,7 @@
   "linkkgkmcdlpdigl": {
     "area": "main",
     "destination": "/he/blog/600-metres/",
-    "label": "02 600 מטר ביניהם. למה אין התאמה? לשחק",
+    "label": "02 600 מטר זה מזה. למה אין התאמה? לשחק",
     "page": "/he/blog/",
     "target": "9e8fa1485a1756fd"
   },
@@ -4962,6 +4983,13 @@
     "page": "/he/blog/find-a-marketing-partner/",
     "target": "847f56a60fe5bc27"
   },
+  "linklicmecgcfaop": {
+    "area": "main",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/about/",
+    "target": "7515a996888d9369"
+  },
   "linkljgiaojfiile": {
     "area": "article",
     "destination": "/he/about/",
@@ -5123,13 +5151,6 @@
     "page": "/he/blog/accidental-invention/",
     "target": "43a77cfb5a1ba524"
   },
-  "linkmaafccfgeipg": {
-    "area": "aside",
-    "destination": "/he/blog/find-a-marketing-partner/",
-    "label": "איך למצוא שותף לשיווק האפליקציה שלך",
-    "page": "/he/blog/three-agents/",
-    "target": "e04b01e57df7189f"
-  },
   "linkmaahamldcbfo": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -5269,6 +5290,13 @@
     "label": "2027 Prophecy",
     "page": "/he/about/",
     "target": "cdbf446107cd55a3"
+  },
+  "linkmdmmnjeoimil": {
+    "area": "main",
+    "destination": "/he/#invite",
+    "label": "הזמנת שותף",
+    "page": "/he/",
+    "target": "5c3a8d45c427c3d0"
   },
   "linkmdmodcdgcmkn": {
     "area": "footer",
@@ -5480,6 +5508,13 @@
     "page": "/blog/two-agents/",
     "target": "847f56a60fe5bc27"
   },
+  "linkmkgkcabioafk": {
+    "area": "main",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/he/about/",
+    "target": "7515a996888d9369"
+  },
   "linkmkhfciblagnp": {
     "area": "article",
     "destination": "/he/play/",
@@ -5591,6 +5626,13 @@
     "label": "Hidden Village Tycoon",
     "page": "/he/blog/accidental-invention/",
     "target": "ff6be41109efa072"
+  },
+  "linkmpligkdngajc": {
+    "area": "aside",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "איך למצוא שותף לשיווק האפליקציה שלך",
+    "page": "/he/blog/empty-network/",
+    "target": "e04b01e57df7189f"
   },
   "linkmplncohnfloj": {
     "area": "footer",
@@ -5774,6 +5816,13 @@
     "page": "/he/blog/sound-of-a-cut/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkngieahminnmj": {
+    "area": "main",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/about/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linknglhnnhoghlm": {
     "area": "footer",
     "destination": "/about/",
@@ -5819,7 +5868,7 @@
   "linknjlbljimkaem": {
     "area": "main",
     "destination": "/he/#invite",
-    "label": "הזמנת שותף",
+    "label": "להזמין את מי שחסר",
     "page": "/he/",
     "target": "5c3a8d45c427c3d0"
   },
@@ -5897,13 +5946,6 @@
     "area": "nav",
     "destination": "/en/#community",
     "label": "Network",
-    "page": "/en/",
-    "target": "1bc2a789154715e1"
-  },
-  "linknnfaoiegbcam": {
-    "area": "main",
-    "destination": "/en/#community",
-    "label": "See the network",
     "page": "/en/",
     "target": "1bc2a789154715e1"
   },
@@ -6264,6 +6306,13 @@
     "page": "/he/blog/600-metres/",
     "target": "43a77cfb5a1ba524"
   },
+  "linkonoiajgbeleo": {
+    "area": "main",
+    "destination": "/en/#invite",
+    "label": "Invite someone",
+    "page": "/en/",
+    "target": "f592f811041be817"
+  },
   "linkooamogeabbal": {
     "area": "footer",
     "destination": "/he/gap/#gap",
@@ -6473,13 +6522,6 @@
     "label": "אומרים שלום",
     "page": "/he/gap/",
     "target": "3a2f17b621b047a5"
-  },
-  "linkpgaccjghddgc": {
-    "area": "aside",
-    "destination": "/blog/three-agents/",
-    "label": "Three agents. How many people?",
-    "page": "/blog/empty-network/",
-    "target": "b0f622643660639c"
   },
   "linkpgbjmmcnggef": {
     "area": "main",

@@ -43,7 +43,8 @@ def metadata(html, origin):
     elif path == '/'+local+'blog/':
         page['@type'] = 'CollectionPage'
         # Use the card order a reader sees, including translated headlines.
-        # Playable experiment cards come first and use h3 inside their own section.
+        # The lead post comes first. Playable experiment cards follow and use h3 inside
+        # their own section. Posts left out of the index stay out of this list.
         cards = re.findall(r'<a class="(?:dispatch|play-card)" href="([a-z0-9-]+/)"[^>]*>.*?<(h[23])>([^<]+)</\2>', html, re.S)
         cards = [(slug, name) for slug, _, name in cards]
         if not cards or len(cards) != html.count('class="dispatch"') + html.count('class="play-card"'):

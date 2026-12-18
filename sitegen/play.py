@@ -9,7 +9,11 @@ def play_page(he, footer, brand, origin):
     url = origin+t('play/', 'he/play/')
     title = t('Who’s Missing? · A business matchmaking game by BizCupid', 'מי חסר פה? · משחק השידוכים העסקיים של BizCupid')
     intro = t('Three fictional projects. Pick the person who can help each one and gets something in return. Challenge a friend to beat your score.',
-              'שלושה פרויקטים דמיוניים. בוחרים למי כדאי להכיר את היזמים כדי ששני הצדדים ירוויחו. אפשר לאתגר חברים באותן חידות.')
+              'שלושה פרויקטים מומצאים. בוחרים למי כדאי להכיר את היזמים כדי ששני הצדדים ירוויחו. אפשר לאתגר חברים באותן חידות.')
+    # The brand share card in the page language, 1200x630. Portfolio art under more/ stays in the footer shelf.
+    card = origin+t('share-en.png', 'share-he.png')
+    card_alt = t('BizCupid share card. A hoopoe carries a red envelope over a seaside town, beside the words “You two should meet.”',
+                 'כרטיס שיתוף של BizCupid. דוכיפת נושאת מעטפה אדומה מעל עיר על חוף הים, לצד הכותרת ״כדאי לכם להכיר.״')
     return f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
 <head>
@@ -19,16 +23,23 @@ def play_page(he, footer, brand, origin):
   <title>{title}</title>
   <meta name="description" content="{intro}">
   <meta property="og:title" content="{title}">
-  <meta property="og:image" content="{origin}more/match.webp">
+  <meta property="og:image" content="{card}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{card_alt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{card}">
+  <meta name="twitter:image:alt" content="{card_alt}">
   <meta name="referrer" content="same-origin">
   <link rel="icon" href="{base}pair.svg">
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="en" href="{origin}play/">
   <link rel="alternate" hreflang="he" href="{origin}he/play/">
-  <link rel="stylesheet" href="{base}scout.css?v=95">
-  <link rel="stylesheet" href="{base}play/play.css?v=1">
-  <script defer src="{base}metrics.js?v=6"></script>
-  <script type="module" src="{base}play/play.js?v=1"></script>
+  <link rel="stylesheet" href="{base}scout.css?v=96">
+  <link rel="stylesheet" href="{base}play/play.css?v=2">
+  <script defer src="{base}metrics.js?v=7"></script>
+  <script type="module" src="{base}play/play.js?v=2"></script>
 </head>
 <body>
   <header class="wrap">
@@ -38,7 +49,7 @@ def play_page(he, footer, brand, origin):
   </header>
   <main class="wrap game">
     <div class="game-title">
-      <img src="{base}play/courier.svg" alt="" width="118" height="92">
+      <img src="{base}hoopoe.webp" alt="" width="1400" height="1120" decoding="async">
       <div><h1>{t('Who’s missing?', 'מי חסר פה?')}</h1>
       <p>{t('Three projects. One intro each. Pick the match that helps both sides.', 'שלושה פרויקטים. היכרות אחת לכל פרויקט. בחרו חיבור שיעזור לשני הצדדים.')}</p></div>
     </div>
@@ -78,7 +89,7 @@ def play_page(he, footer, brand, origin):
         <a class="real" href="{local}#start">{t('Find the missing person for my project','למצוא את החיבור שחסר לפרויקט שלי')} {t('→','←')}</a>
       </div>
     </section>
-    <div class="footnote"><span>{t('Fictional cases · 2 points per match, 1 with a clue', 'מקרים דמיוניים · 2 נקודות להתאמה, נקודה אחת עם רמז')}</span>
+    <div class="footnote"><span>{t('Fictional cases · 2 points per match, 1 with a clue', 'מקרים מומצאים · 2 נקודות להתאמה, נקודה אחת עם רמז')}</span>
       <a href="{local}blog/find-a-marketing-partner/">{t('Try this with a real project','איך עושים את זה בפרויקט אמיתי?')}</a>
     </div>
   </main>

@@ -54,7 +54,7 @@ h1,h2{font:650 clamp(40px,13vw,68px)/.98 var(--headline);letter-spacing:-.05em;t
 h1 em{position:relative;font-style:normal;white-space:nowrap;color:var(--burnt)}
 h1 em::after{content:"";position:absolute;inset-inline:0;bottom:-.1em;height:.11em;background:var(--teal);clip-path:polygon(1% 66%,15% 35%,35% 15%,39% 19%,43% 9%,55% 3%,70% 10%,94% 44%,100% 82%,95% 75%,98% 99%,64% 61%,44% 65%,20% 76%,0 100%,6% 78%);transform:rotate(-1deg)}
 :root[dir=rtl] h1 em::after{bottom:.02em;inset-inline:-3% 0;height:.13em}
-.lead{max-width:41ch;text-wrap:pretty;font-size:1.08em;line-height:1.5;margin:22px 0 20px}
+.lead{max-width:44ch;text-wrap:pretty;font-size:1.08em;line-height:1.5;margin:22px 0 20px}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px}
 .actions:has(details[open]) details{width:100%}
 button{font:650 17px/1.25 var(--body);border:0;cursor:pointer;color:var(--paper);background:var(--ink);gap:10px;justify-content:center;min-height:56px;padding:13px 24px;border-radius:100px;transition:background .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}
@@ -88,6 +88,28 @@ h2{font-size:clamp(31px,8.4vw,52px);line-height:1.08;letter-spacing:-.04em}
 
 .tip{font-size:.91em;line-height:1.45;margin-block-start:10px;max-width:41ch;text-wrap:pretty}
 #examples{min-width:0}
+
+/* Sample reply: a static paper slip with a made-up case. The hoopoe sits outside the
+   slip's filter so its white ground multiplies into the page and the paper alike.
+   The whole drawing shows, uncropped. It sits in the row above the slip and dips 30px
+   into the slip's top corner, where the label's end padding keeps the text clear. */
+.exhibit{position:relative;min-width:0;width:min(100%,480px);display:grid;justify-items:start;gap:12px}
+.reply{position:relative;width:100%;margin:0;padding:20px 20px 14px;background:var(--card);filter:drop-shadow(0 1px 0 var(--rule)) drop-shadow(0 10px 16px rgba(38,34,29,.1))}
+.reply::before,.reply::after{content:"";position:absolute;inset-inline:0;height:8px}
+.reply::before{top:-8px;background:conic-gradient(from 135deg at top,var(--card) 90deg,transparent 0) 50%/16px 100%}
+.reply::after{bottom:-8px;background:conic-gradient(from -45deg at bottom,var(--card) 90deg,transparent 0) 50%/16px 100%}
+.reply-label{padding-inline-end:40%;font:750 .74em/1.3 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--burnt-ink);text-wrap:balance}
+.reply-what{margin:8px 0 14px;padding-inline-end:22%;font:600 1.3em/1.15 var(--headline);letter-spacing:-.02em;text-wrap:balance}
+.reply dl{margin:0;border-top:1.5px dashed rgba(38,34,29,.42)}
+.reply dl div{padding:11px 0 12px;border-bottom:1.5px dashed rgba(38,34,29,.42)}
+.reply dt{font:750 .74em/1.3 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.reply dd{margin-top:3px;font-size:.96em;line-height:1.45;text-wrap:pretty}
+.reply-end{margin-top:10px;font-size:.86em;color:var(--muted)}
+:root[dir=rtl] :is(.reply-label,.reply dt){letter-spacing:0;font-size:.86em;font-weight:800}
+:root[dir=rtl] .reply-what{font-weight:400;letter-spacing:0;line-height:1.2}
+.reply-bird{position:relative;z-index:1;order:-1;justify-self:end;width:clamp(116px,38%,172px);height:auto;margin-block-end:-42px;margin-inline-end:-4px;mix-blend-mode:multiply;transform:scaleX(calc(-1*var(--dx)));pointer-events:none}
+.play-link{font-size:.9em;font-weight:780;color:var(--teal);text-underline-offset:4px}
+.play-link:hover{color:var(--burnt-ink)}
 @media(max-width:530px){
   .hero{gap:12px;padding-block-start:22px}
   .lead{margin:16px 0 14px;font-size:1em}
@@ -117,7 +139,7 @@ h2{font-size:clamp(31px,8.4vw,52px);line-height:1.08;letter-spacing:-.04em}
 :is(#skills,#wanted){padding:0;margin:0;list-style:none}
 :is(#skills,#wanted) li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
 :is(#skills,#wanted) b{color:var(--teal)}
-#wanted-label,#exchange h3{margin:22px 0 0;font-size:1.06em;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+#offered-label,#wanted-label,#exchange h3{margin:22px 0 0;font-size:1.06em;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
 .fine{margin-top:14px}
 .board .out{margin-top:6px}
 #cards>div{display:flex;align-items:center;gap:2px 16px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--rule);padding:6px 0}
@@ -164,7 +186,9 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
   .brand{font-size:clamp(25px,2.3vw,32px)}
   nav{gap:clamp(20px,2.8vw,42px);font-size:.9em}
   .nav-how{display:inline-flex}
-  .hero{display:grid;grid-template-columns:0.91fr 1.09fr;align-items:center;gap:5%;padding-block:clamp(30px,3.6vw,54px)}
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:5%;padding-block:clamp(30px,3.6vw,54px)}
+  .exhibit{justify-self:end}
+  .reply{padding:24px 26px 16px;rotate:calc(-.8deg*var(--dx))}
   .descriptor{font-size:clamp(15px,1.2vw,18px);margin-bottom:18px}
   :root[dir=rtl] .descriptor{font-size:clamp(17px,1.35vw,20px)}
   h1{font-size:clamp(48px,5.85vw,80px)}
@@ -256,12 +280,25 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
 .film-info{display:flex;align-items:baseline;justify-content:space-between;gap:0 8px;flex-wrap:wrap;color:var(--muted);font-size:.82em}
 .film-info details[open]{width:100%}
 .film-info p{font-size:1.1em;color:var(--ink);max-width:52ch}
-#community{align-items:center}
+/* The poster and film carry a blank band along the bottom. Until the first play the
+   frame is cut to the artwork, and the full frame returns with the native controls. */
+.screen:has(#watch:not([hidden])) video{aspect-ratio:1152/594;object-fit:cover;object-position:top}
+.screen:has(#watch:not([hidden])) #watch svg{top:62.8%}
+.filmstrip{display:grid;gap:10px;padding-block:26px 22px;border-bottom:1px solid var(--rule)}
+.filmstrip h2{font-size:clamp(25px,6.6vw,38px)}
+.filmstrip .screen{margin-top:4px}
+.filmstrip details p{font-size:.95em;max-width:52ch;margin:2px 0 8px;text-wrap:pretty}
+#community{align-items:start}
 .reading{min-width:0}
 .reading .fine{max-width:43ch}
 .reading #people{font-size:1.1em;color:var(--teal);margin-top:20px}
 .reading #activity{margin-top:0}
+.reading #confirmed{font-size:.95em;margin:-2px 0 6px}
 #public-board{margin-top:10px}
+#quiet{padding-top:10px}
+#quiet a{font-size:.94em;font-weight:650;color:var(--teal)}
+#quiet a:hover{color:var(--burnt-ink)}
+#community .atlas{width:100%;max-width:440px}
 .atlas{isolation:isolate;overflow:hidden;border-radius:12px;padding-bottom:16px;text-align:center;color:#f8edcf;background:radial-gradient(ellipse at center,#225761 0,#0b353c 78%)}
 #sky{aspect-ratio:800/478;background-image:radial-gradient(#99e1cc30 1px,transparent 1px);background-size:18px 18px}
 #sky svg{display:block;width:100%;height:auto}
@@ -284,6 +321,14 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
 .faq details{max-width:65ch;font-size:.96em}
 .faq details p{padding-bottom:1rem}
 .jumps{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:.9em}
+@media(min-width:790px){
+  .filmstrip{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);grid-template-rows:auto 1fr;column-gap:6%;align-items:start;padding-block:clamp(40px,4.4vw,64px)}
+  .filmstrip h2{grid-area:1/1}
+  .filmstrip .screen{grid-area:1/2/3/3;margin-top:0}
+  .filmstrip details{grid-area:2/1}
+  #community{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6%}
+  #community .atlas{justify-self:end;position:sticky;top:16px}
+}
 @media(max-width:789px){
   .hero{padding-bottom:16px}
   #community{display:flex;flex-direction:column;align-items:stretch;padding-block:26px}
@@ -295,7 +340,7 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
 }
 @media(max-width:560px){
   nav{gap:12px}
-  .nav-net,.nav-hello{display:none}
+  .nav-hello{display:none}
   nav .language svg{display:none}
   .prints{gap:20px 14px}
 }
@@ -307,6 +352,15 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
   #copy{padding-inline:14px;font-size:16px}
   .actions summary{font-size:15px}
 }
+/* Home keeps Network, Blog and the language switch in the masthead down to 320px. */
+@media(max-width:370px){
+  header:has(.nav-net){gap:10px}
+  header:has(.nav-net) .brand{font-size:18px}
+  header:has(.nav-net) nav{gap:10px;font-size:14px}
+  :root[dir=rtl] header:has(.nav-net) nav{font-size:15px}
+  header:has(.nav-net) .language{font-size:14px}
+  header:has(.nav-net) .language:lang(he){font-size:15px}
+}
 #sky .skill-orbit{cursor:pointer;text-decoration:none}
 #sky .skill-orbit:is(:hover,:focus-visible) rect{stroke-width:5;fill:#17555f}
 #skills li:focus,#wanted li:focus{background:var(--teal-tint);outline:2px solid var(--teal);outline-offset:2px}
@@ -314,6 +368,38 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
   .orbit-trail{animation:orbit-trail 7s linear 1}
   @keyframes orbit-trail{to{stroke-dashoffset:-1710}}
 }
+/* Footer shelf. The signature and GAP links stay in view and one summary row holds every project. About pages render it open. */
+.studio .signature{margin-bottom:18px}
+.shelf{border-block-start:1px solid #648587;padding-top:6px}
+.shelf>summary{width:100%;justify-content:space-between;text-decoration:none;font-size:1.04em;color:#ffbf88}
+.shelf>summary::after{margin-inline-end:5px}
+.shelf>.prints{padding-top:12px}
+.shelf>.hd-collection:last-child{padding-bottom:22px}
+@media(max-width:500px){
+  .studio .signature{margin-bottom:12px}
+  .shelf>.hd-collection:last-child{padding-bottom:16px}
+}
 
-.film-info .play-link{font-weight:780;color:var(--teal);text-underline-offset:4px}
-.film-info .play-link:hover{color:var(--burnt-ink)}
+/* Counting diagram inside the home FAQ. It is selectable text and the shapes only illustrate the counts beside them. */
+.faq .diagram{margin:4px 0 1rem;padding:clamp(12px,3vw,26px);text-align:center;line-height:1.45;background:var(--teal-tint);border-radius:6px}
+.faq .diagram figcaption{font-weight:750;color:var(--teal-deep);margin-bottom:16px}
+.faq .diagram :is(.people,.tally){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq .diagram .people>div{padding:18px 8px 6px;background:var(--card);border:1px solid var(--ink);border-radius:50% 50% 4px 4px / 44px 44px 4px 4px}
+.faq .diagram h3{font-family:var(--headline);font-size:1.35em;line-height:1.16;margin:0 0 16px}
+.faq .diagram .agents{display:flex;gap:5%;justify-content:center;align-items:center;margin:0 auto 14px;max-width:184px;height:52px}
+.faq .diagram .agents i{width:29%;aspect-ratio:1.16;border-radius:28% 28% 42% 42%;background:var(--teal);display:flex;align-items:center;justify-content:space-evenly;box-shadow:inset 0 -4px #0002}
+.faq .diagram .agents i::before,.faq .diagram .agents i::after{content:"";width:14%;height:30%;border-radius:50%;background:var(--card)}
+.faq .diagram .people>div+div i{background:var(--burnt-ink);border-radius:50% 50% 50% 4px}
+.faq .diagram p{font-size:clamp(15px,1.3vw,18px);line-height:1.3;padding:0}
+.faq .diagram .people p{margin:.5em 0}
+.faq .diagram .tally{margin-top:14px}
+.faq .diagram .tally p{background:var(--teal-deep);color:var(--paper);padding:12px 8px 18px;border-radius:5px}
+.faq .diagram .tally strong{display:block;font:680 64px/1.1 var(--serif);color:#ffcd66}
+.faq .diagram small{display:block;margin-top:12px;line-height:1.4}
+@media(max-width:450px){
+  .faq .diagram{padding:12px}
+  .faq .diagram :is(.people,.tally){gap:7px}
+  .faq .diagram .people b{font-size:16px}
+  .faq .diagram .agents{height:34px}
+  .faq .diagram .tally strong{font-size:48px}
+}

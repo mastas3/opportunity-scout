@@ -6,13 +6,16 @@
 :root[dir=rtl] .journal :is(h1,h2){letter-spacing:0}
 .dispatches{display:grid;grid-template-columns:1fr 1fr;gap:48px 5%}
 .dispatch{display:block;text-decoration:none}
-.dispatch:first-child,.article-head{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;border-bottom:1px solid var(--ink)}
-.dispatch:first-child{grid-column:1/-1;padding-bottom:clamp(32px,4vw,54px)}
-.print{width:100%;aspect-ratio:3/2;height:auto;display:block;object-fit:cover;border-radius:6px;background:var(--wash)}
+/* The lead post sits alone above the playable experiments. */
+.feature{margin-bottom:clamp(28px,4vw,52px)}
+.feature .dispatch,.article-head{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;border-bottom:1px solid var(--ink)}
+.feature .dispatch{grid-column:1/-1;padding-bottom:clamp(32px,4vw,54px)}
+/* Each print is a 1200x630 card made for its post. Show all of it. */
+.print{width:100%;aspect-ratio:40/21;height:auto;display:block;object-fit:cover;border-radius:6px;background:var(--wash)}
 .kicker{display:block;color:var(--teal);font-weight:750;font-size:.86em;margin-bottom:12px}
-.dispatch:not(:first-child) .kicker{margin-top:20px}
+.dispatches:not(.feature) .kicker{margin-top:20px}
 .dispatch h2{font-size:clamp(27px,3.1vw,46px);text-wrap:pretty}
-.dispatch:first-child h2,.journal .article-head h1,:root[dir=rtl] .journal .article-head h1{font-size:clamp(33px,4.2vw,65px);line-height:1.07;text-wrap:pretty}
+.feature h2,.journal .article-head h1,:root[dir=rtl] .journal .article-head h1{font-size:clamp(33px,4.2vw,65px);line-height:1.07;text-wrap:pretty}
 .dispatch p{margin-top:20px;max-width:44ch}
 .feed{margin-top:20px;color:var(--teal)}
 .prose{width:min(100%,660px);margin:clamp(24px,4vw,56px) auto 0;line-height:1.62;font-size:clamp(18px,1.65vw,21px);overflow-wrap:anywhere}
@@ -42,10 +45,10 @@
 .prose aside{border-top:1px solid var(--ink);padding-top:24px}
 .prose aside a{display:block;font:600 1.3em/1.25 var(--headline);margin-top:12px}
 @media(max-width:740px){
-  .dispatches,.dispatch:first-child,.article-head{display:block}
+  .dispatches,.feature .dispatch,.article-head{display:block}
   .dispatch{margin-bottom:32px}
-  .dispatch:first-child .kicker,.article-head img{margin-top:20px}
-  .article-head img{max-height:32vh}
+  .feature .dispatch{margin-bottom:0}
+  .feature .kicker,.article-head img{margin-top:20px}
   .mast{gap:8px 20px}
   .lab button,:root[dir=rtl] .lab button{padding:10px 14px}
 }

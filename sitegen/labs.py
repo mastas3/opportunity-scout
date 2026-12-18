@@ -85,7 +85,7 @@ def lab(metric, he, assets):
         return f'''<h2>{t("Same flight, two landings","אותו מעוף, שתי נחיתות")}</h2>
 {clips}
 <details><summary>{t("Reveal the sounds","אילו צלילים שמעתם?")}</summary>
-<p>{t("A ends with a heavy thump. B ends with a springy cartoon bounce. In both clips a short whoosh moves from the left towards a landing on the right.","קטע A מסתיים בחבטה כבדה וקטע B בקפיצה קפיצית כמו בסרט מצויר. בשניהם יש אוושה קצרה משמאל ונחיתה מימין.")}</p></details>'''
+<p>{t("A ends with a heavy thump. B ends with a springy cartoon bounce. In both clips a short whoosh moves from the left towards a landing on the right.","קטע A מסתיים בחבטה כבדה וקטע B בבוינג של סרט מצויר. בשניהם יש אוושה קצרה משמאל ונחיתה מימין.")}</p></details>'''
     if metric == 'handoff':
         return f'''<h2>{t("Which parts were shared?","מה הגיע לצד השני?")}</h2>
 <p>{t("Make your guess, then open each item to see what the test found.","נסו לנחש ופתחו כל שורה כדי לראות מה קרה בניסוי.")}</p>''' + ''.join(f'<details><summary>{t(a,b)}</summary><p>{t(c,d)}</p></details>' for a,b,c,d in [

@@ -183,13 +183,22 @@ class StaticLinkTests(unittest.TestCase):
             self.assertRegex(markup, r'<script defer src="(\.\./)*metrics\.js\?v=7"></script>', page)
             self.assertNotRegex(markup, r'metrics\.js\?v=[0-68-9]', page)
             if re.search(r'<script [^>]*src="[^"]*scout[.]js', markup):
-                self.assertIn('scout.js?v=94"', markup, page)
+                self.assertIn('scout.js?v=95"', markup, page)
+            self.assertEqual(set(re.findall(r'scout[.]js[?]v=(\d+)', markup)) - {'95'}, set(), page)
             if re.search(r'<script [^>]*src="[^"]*orbit[.]js', markup):
                 self.assertIn('orbit.js?v=2"', markup, page)
+            # Every page that loads the shared stylesheet loads the current copy, once.
+            styles = re.findall(r'<link rel="stylesheet" href="(?:\.\./)*scout[.]css[?]v=(\d+)">', markup)
+            self.assertEqual(markup.count('scout.css'), len(styles), page)
+            self.assertLessEqual(len(styles), 1, page)
+            self.assertEqual(set(styles) - {'96'}, set(), page)
+            if page.name == 'index.html':
+                self.assertEqual(styles, ['96'], page)
         for home in ('index.html', 'en/index.html', 'he/index.html'):
             markup = (DOCS / home).read_text(encoding='utf8')
-            self.assertIn('scout.js?v=94"', markup, home)
+            self.assertIn('scout.js?v=95"', markup, home)
             self.assertIn('orbit.js?v=2"', markup, home)
+            self.assertIn('scout.css?v=96"', markup, home)
 
 
 class RebuildTests(unittest.TestCase):

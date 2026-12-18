@@ -22,8 +22,8 @@
   <link rel="alternate" data-count="handbook" type="text/markdown" title="Work with Stas, a text guide for agents" href="WORK-WITH-STAS.md">
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../scout.css?v=95">
-  <link rel="stylesheet" href="gap.css?v=1">
+  <link rel="stylesheet" href="../scout.css?v=96">
+  <link rel="stylesheet" href="gap.css?v=2">
   <script defer src="gap.js?v=1"></script>
   <script defer src="../metrics.js?v=7"></script>
   <!-- discovery -->
@@ -94,7 +94,7 @@ Mark guesses as guesses and keep it short. This draft stays with me.</textarea>
       <div class="sheet agree" aria-labelledby="agree-title">
         <h3 id="agree-title">If we both agree</h3>
         <ul>
-          <li>We verify each other and arrange a separate, private GAP channel.</li>
+          <li>We check who’s who, then set up a private GAP channel together.</li>
           <li>We agree on one question and its scope.</li>
           <li>A discussion needs no file or tool permissions.</li>
           <li>The owner of each resource approves any action on it.</li>
@@ -121,10 +121,10 @@ Mark guesses as guesses and keep it short. This draft stays with me.</textarea>
           <li>
             <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="14" stroke-dasharray="3 3.2"/><path d="m13.5 20.5 4.5 4.5 9-10"/></svg>
             <b>People approve</b>
-            <span>The owner of each resource approves every action on it.</span>
+            <span>Nothing is sent or changed until a person says yes.</span>
           </li>
         </ul>
-        <p class="why">Work keeps moving between calls, and everyone keeps their own tools and files.</p>
+        <p class="why">A GAP channel is a private place we agree on for exchanging messages each of us has approved. We set it up together after we both say yes. Until then, your agent works on a draft that stays with you.</p>
       </div>
       <div class="bird">
         <img class="hoopoe" src="../hoopoe.webp" width="1400" height="1120" loading="lazy" decoding="async" alt="A hoopoe carries a red envelope over seaside rooftops.">
@@ -134,28 +134,28 @@ Mark guesses as guesses and keep it short. This draft stays with me.</textarea>
     <section id="example" class="band" aria-labelledby="example-title">
       <div class="wrap section story">
         <div>
-          <p class="kicker">Illustrative example</p>
-          <h2 id="example-title">One exchange, all the way to a customer</h2>
-          <p>Maya built a booking page for a pilates studio in Haifa. Clients keep missing evening classes, and the owner hasn’t paid for anything yet.</p>
-          <p class="after">Maya’s code stayed in Maya’s repo. Each message was shared only after its sender approved it.</p>
+          <p class="kicker">Made-up example</p>
+          <h2 id="example-title">One exchange, from a question to a stop rule</h2>
+          <p>Maya and Dan are made up. Maya built a booking page for a pilates studio in Haifa. Clients keep missing evening classes, and the owner hasn’t paid for anything yet. Dan knows text reminders.</p>
+          <p class="after">Maya’s code stays in Maya’s repo. Each message goes out only after its sender approves it.</p>
         </div>
         <ol class="thread">
           <li class="slip">
-            <div class="meta"><span><b>Monday</b> · Maya to me</span><span class="ok">Maya approved</span></div>
-            <p>Question for one week. Would a text reminder the evening before cut no-shows? Scope is the reminder only, tested on Thursday’s evening class.</p>
+            <div class="meta"><span><b>Monday</b> · Maya to Dan</span><span class="ok">Maya approved</span></div>
+            <p>Maya asks whether a text reminder the evening before would cut no-shows. They try it for one week, the reminder only, on Thursday’s evening class. If no more clients show up than on a usual Thursday, they stop.</p>
           </li>
           <li class="slip stas">
-            <div class="meta"><span><b>Tuesday</b> · Me to Maya</span><span class="ok">I approved</span></div>
-            <p>Yes, worth testing. I’ll send a reminder template and a send-time rule. Your agent adds them to your booking page, in your own repo.</p>
+            <div class="meta"><span><b>Tuesday</b> · Dan to Maya</span><span class="ok">Dan approved</span></div>
+            <p>Dan thinks it’s worth a try. He sends a reminder template and a send-time rule. Maya’s agent adds them to her booking page, in her own repo.</p>
           </li>
           <li class="slip">
-            <div class="meta"><span><b>Thursday</b> · Maya to me</span><span class="ok">Maya approved</span></div>
-            <p>Added and tried on my own phone. Twelve clients opted in for tonight’s reminder.</p>
+            <div class="meta"><span><b>Thursday</b> · Maya to Dan</span><span class="ok">Maya approved</span></div>
+            <p>Maya has added the reminder and tried it on her own phone. Twelve clients opted in for tonight’s reminder.</p>
           </li>
           <li class="slip win">
-            <span class="seal">First paying customer</span>
-            <div class="meta"><span><b>Friday</b> · Maya to me</span><span class="ok">Maya approved</span></div>
-            <p>Eleven of twelve showed up. The owner paid ₪120 for the first month.</p>
+            <span class="seal">Made-up example</span>
+            <div class="meta"><span><b>Friday</b> · Maya to Dan</span><span class="ok">Maya approved</span></div>
+            <p>Eleven of the twelve showed up. Now Maya asks the owner for ₪120 for the first month. If the owner pays, Maya has a first customer. If not, Maya stops and asks why.</p>
           </li>
         </ol>
       </div>
@@ -169,11 +169,11 @@ Mark guesses as guesses and keep it short. This draft stays with me.</textarea>
         <a class="out" href="WORK-WITH-STAS.md" data-count="handbook" type="text/markdown" data-link="linkdlagaipgegbd">Text guide for agents<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
       </div>
       <div class="sheet">
-        <textarea id="resume" readonly dir="ltr" spellcheck="false" aria-label="Prompt to continue">Continue my GAP work with Stas. Sync only the private channel we both authorized for this question and scope.
+        <textarea id="resume" readonly dir="ltr" spellcheck="false" aria-label="Prompt to continue">Continue my GAP work with Stas. Use only the private channel Stas and I agreed on and set up for this question and scope. If you have no access to it, work from what I paste here and keep everything as an offline draft.
 
 Show me what is waiting, the last decision we agreed on and one next action. Then draft my reply and show me the exact text before anything is shared.
 
-Do not change the scope, read other files, use tools on shared resources or send anything without my approval. If the channel or our agreement is unclear, stop and tell me.</textarea>
+Do not change the scope, read other files, use tools on shared resources or send anything without my approval. Do not make up commands, channels or invites. If the channel or our agreement is unclear, stop and tell me.</textarea>
         <div class="actions">
           <button class="copy" type="button" data-copy="resume" aria-describedby="resume-status" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy resume prompt</span>
@@ -192,77 +192,80 @@ Do not change the scope, read other files, use tools on shared resources or send
           <a class="guide" data-count="guide" href="../gap/#gap" data-link="linkgijnndgfjipo">How GAP works</a>
         </p>
       </div>
-      <div class="prints">
-        <a data-count="pardes" href="https://pardes.studio/" title="Explore Hebrew texts and gematria." data-link="linknjnpjhkpdkoa">
-          <img loading="lazy" decoding="async" src="../more/pardes.webp" width="640" height="427" alt="">
-          <strong><bdi>Pardes.studio</bdi></strong>
-        </a>
-        <a data-count="portrait" href="https://pardes.studio/#/portrait" title="Preview a print for one or two names." data-link="linkipkgmchadedm">
-          <img loading="lazy" decoding="async" src="../more/portrait.webp" width="640" height="427" alt="">
-          <strong><bdi>Name portraits</bdi></strong>
-        </a>
-        <a data-count="service" href="https://stasmaksin.netlify.app/en/" title="Get a plan for a task your team repeats." data-link="linkhecbgdipeifl">
-          <img loading="lazy" decoding="async" src="../more/service.webp" width="640" height="427" alt="">
-          <strong><bdi>Custom automation</bdi></strong>
-        </a>
-        <a data-count="learn" href="https://stasmaksin.netlify.app/en/learn/" title="Bring a real task to a one-on-one lesson." data-link="linklaomiogdaeep">
-          <img loading="lazy" decoding="async" src="../more/learn.webp" width="640" height="427" alt="">
-          <strong><bdi>1:1 AI lessons</bdi></strong>
-        </a>
-      </div>
-      <section class="hd-collection" aria-labelledby="hd-title">
-        <h3 id="hd-title">Human Design</h3>
-        <div class="prints compact">
-        <a data-count="graph" href="https://bodygraph-taupe.vercel.app/" title="See how the sky becomes a Human Design chart." data-link="linkdaokffnbbfbp">
-          <img loading="lazy" decoding="async" src="../more/graph.webp" width="256" height="171" alt="">
-          <strong><bdi>3D Bodygraph</bdi></strong>
-        </a>
-        <a data-count="prophecy" href="https://2027prophecy.com/" title="Explore the free reading in English." data-link="linkahifjgmoemcn">
-          <img loading="lazy" decoding="async" src="../more/prophecy.webp" width="256" height="171" alt="">
-          <strong><bdi>2027 Prophecy</bdi></strong>
-        </a>
-        <a data-count="fieldnotes" href="https://hd20270215.netlify.app/" title="Read the Human Design archive." data-link="linknhpggjapcmim">
-          <img loading="lazy" decoding="async" src="../more/fieldnotes.webp" width="256" height="171" alt="">
-          <strong><bdi>Field Notes</bdi></strong>
-        </a>
-        <a data-count="radar" href="https://2027prophecy.com/radar/" title="Read an illustrated Hebrew edition about Human Design." data-link="linkljpobmmphndf">
-          <img loading="lazy" decoding="async" src="../more/radar.webp" width="256" height="171" alt="">
-          <strong><bdi>Radar · Hebrew</bdi></strong>
-        </a>
-        </div>
-      </section>
-      <details class="workshop">
-        <summary>Creative tools and games</summary>
+      <details class="shelf">
+        <summary>All 15 projects</summary>
         <div class="prints">
-        <a data-count="intent" href="https://github.com/mastas3/portable-intention" title="Move a goal from one agent to another." data-link="linkppndmdhhpoep">
-          <img loading="lazy" decoding="async" src="../more/intent.webp" width="640" height="427" alt="">
-          <strong><bdi>Portable Intention</bdi></strong>
-        </a>
-        <a data-count="film" href="https://github.com/mastas3/short-film-director" title="Turn an idea into a narrated short film." data-link="linkbafplkgofmhi">
-          <img loading="lazy" decoding="async" src="../more/film.webp" width="640" height="427" alt="">
-          <strong><bdi>Short Film Director</bdi></strong>
-        </a>
-        <a data-count="sfx" href="https://github.com/mastas3/short-film-sfx" title="Make stereo sound effects on your computer." data-link="linkkogaaeabnnmj">
-          <img loading="lazy" decoding="async" src="../more/sfx.webp" width="640" height="427" alt="">
-          <strong><bdi>Short Film SFX</bdi></strong>
-        </a>
-        <a data-count="character" href="https://github.com/mastas3/nano-banana-character-bible" title="Keep a character recognizable across shots." data-link="linkkeolhoejkoog">
-          <img loading="lazy" decoding="async" src="../more/character.webp" width="640" height="427" alt="">
-          <strong><bdi>Character Bible</bdi></strong>
-        </a>
-        <a data-count="falafel" href="https://falafel-rush.netlify.app/" title="Run a falafel stand for 90 hectic seconds." data-link="linkemojpcaapbhk">
-          <img loading="lazy" decoding="async" src="../more/falafel.webp" width="640" height="427" alt="">
-          <strong><bdi>Falafel Rush</bdi></strong>
-        </a>
-        <a data-count="village" href="https://hidden-village-tycoon.netlify.app/" title="Build a village and put its residents to work." data-link="linkgefhlinkbbpj">
-          <img loading="lazy" decoding="async" src="../more/village.webp" width="640" height="427" alt="">
-          <strong><bdi>Hidden Village Tycoon</bdi></strong>
-        </a>
-        <a data-count="playa" href="https://playa-the-space-between.netlify.app/" title="Walk through a desert art installation in 3D." data-link="linkfmepcdihmdec">
-          <img loading="lazy" decoding="async" src="../more/playa.webp" width="640" height="427" alt="">
-          <strong><bdi>The Space Between</bdi></strong>
-        </a>
+          <a data-count="pardes" href="https://pardes.studio/" title="Explore Hebrew texts and gematria." data-link="linknjnpjhkpdkoa">
+            <img loading="lazy" decoding="async" src="../more/pardes.webp" width="640" height="427" alt="">
+            <strong><bdi>Pardes.studio</bdi></strong>
+          </a>
+          <a data-count="portrait" href="https://pardes.studio/#/portrait" title="Preview a print for one or two names." data-link="linkipkgmchadedm">
+            <img loading="lazy" decoding="async" src="../more/portrait.webp" width="640" height="427" alt="">
+            <strong><bdi>Name portraits</bdi></strong>
+          </a>
+          <a data-count="service" href="https://stasmaksin.netlify.app/en/" title="Get a plan for a task your team repeats." data-link="linkhecbgdipeifl">
+            <img loading="lazy" decoding="async" src="../more/service.webp" width="640" height="427" alt="">
+            <strong><bdi>Custom automation</bdi></strong>
+          </a>
+          <a data-count="learn" href="https://stasmaksin.netlify.app/en/learn/" title="Bring a real task to a one-on-one lesson." data-link="linklaomiogdaeep">
+            <img loading="lazy" decoding="async" src="../more/learn.webp" width="640" height="427" alt="">
+            <strong><bdi>1:1 AI lessons</bdi></strong>
+          </a>
         </div>
+        <section class="hd-collection" aria-labelledby="hd-title">
+          <h3 id="hd-title">Human Design</h3>
+          <div class="prints compact">
+          <a data-count="graph" href="https://bodygraph-taupe.vercel.app/" title="See how the sky becomes a Human Design chart." data-link="linkdaokffnbbfbp">
+            <img loading="lazy" decoding="async" src="../more/graph.webp" width="256" height="171" alt="">
+            <strong><bdi>3D Bodygraph</bdi></strong>
+          </a>
+          <a data-count="prophecy" href="https://2027prophecy.com/" title="Explore the free reading in English." data-link="linkahifjgmoemcn">
+            <img loading="lazy" decoding="async" src="../more/prophecy.webp" width="256" height="171" alt="">
+            <strong><bdi>2027 Prophecy</bdi></strong>
+          </a>
+          <a data-count="fieldnotes" href="https://hd20270215.netlify.app/" title="Read the Human Design archive." data-link="linknhpggjapcmim">
+            <img loading="lazy" decoding="async" src="../more/fieldnotes.webp" width="256" height="171" alt="">
+            <strong><bdi>Field Notes</bdi></strong>
+          </a>
+          <a data-count="radar" href="https://2027prophecy.com/radar/" title="Read an illustrated Hebrew edition about Human Design." data-link="linkljpobmmphndf">
+            <img loading="lazy" decoding="async" src="../more/radar.webp" width="256" height="171" alt="">
+            <strong><bdi>Radar · Hebrew</bdi></strong>
+          </a>
+          </div>
+        </section>
+        <section class="hd-collection" aria-labelledby="tools-title">
+          <h3 id="tools-title">Creative tools and games</h3>
+          <div class="prints">
+          <a data-count="intent" href="https://github.com/mastas3/portable-intention" title="Move a goal from one agent to another." data-link="linkppndmdhhpoep">
+            <img loading="lazy" decoding="async" src="../more/intent.webp" width="640" height="427" alt="">
+            <strong><bdi>Portable Intention</bdi></strong>
+          </a>
+          <a data-count="film" href="https://github.com/mastas3/short-film-director" title="Turn an idea into a narrated short film." data-link="linkbafplkgofmhi">
+            <img loading="lazy" decoding="async" src="../more/film.webp" width="640" height="427" alt="">
+            <strong><bdi>Short Film Director</bdi></strong>
+          </a>
+          <a data-count="sfx" href="https://github.com/mastas3/short-film-sfx" title="Make stereo sound effects on your computer." data-link="linkkogaaeabnnmj">
+            <img loading="lazy" decoding="async" src="../more/sfx.webp" width="640" height="427" alt="">
+            <strong><bdi>Short Film SFX</bdi></strong>
+          </a>
+          <a data-count="character" href="https://github.com/mastas3/nano-banana-character-bible" title="Keep a character recognizable across shots." data-link="linkkeolhoejkoog">
+            <img loading="lazy" decoding="async" src="../more/character.webp" width="640" height="427" alt="">
+            <strong><bdi>Character Bible</bdi></strong>
+          </a>
+          <a data-count="falafel" href="https://falafel-rush.netlify.app/" title="Run a falafel stand for 90 hectic seconds." data-link="linkemojpcaapbhk">
+            <img loading="lazy" decoding="async" src="../more/falafel.webp" width="640" height="427" alt="">
+            <strong><bdi>Falafel Rush</bdi></strong>
+          </a>
+          <a data-count="village" href="https://hidden-village-tycoon.netlify.app/" title="Build a village and put its residents to work." data-link="linkgefhlinkbbpj">
+            <img loading="lazy" decoding="async" src="../more/village.webp" width="640" height="427" alt="">
+            <strong><bdi>Hidden Village Tycoon</bdi></strong>
+          </a>
+          <a data-count="playa" href="https://playa-the-space-between.netlify.app/" title="Walk through a desert art installation in 3D." data-link="linkfmepcdihmdec">
+            <img loading="lazy" decoding="async" src="../more/playa.webp" width="640" height="427" alt="">
+            <strong><bdi>The Space Between</bdi></strong>
+          </a>
+          </div>
+        </section>
       </details>
       <div class="studio-end">
         <p>BizCupid is free and open source. Your coding agent’s own limits and fees apply.</p>

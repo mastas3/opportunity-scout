@@ -1,4 +1,4 @@
-// Original fictional cases. The last option is the reciprocal fit. The dealer
+// Original made-up cases. The last option is the reciprocal fit. The dealer
 // shuffles the introductions separately for each case before the player sees them.
 export const cases = [
   {
@@ -8,10 +8,10 @@ export const cases = [
       ['Arcade owner','I need a game for my coin-operated cabinets.','The cabinets need a joystick and coin slot. Neither works with the prototype.'],
       ['Food critic','I can review a new falafel place this evening.','A review gets readers hungry, but it won’t put a remote in anyone’s hand.'],
       ['Quiz host','Our pub has a projector and a long break between rounds.','The host gets a halftime contest. You get to see which button a new player reaches for first.']],
-    he:['פלאפל בטלוויזיה','בניתי משחק בישול שעובד עם שלט של טלוויזיה. הערב אני צריך חדר מלא באנשים שלא מכירים אותו.',
-      'למי יש מסך, קהל שמחכה ומשהו שצריך למלא את הזמן?',
-      ['בעל משחקייה','חסר לי משחק למכונות עם ג׳ויסטיק ומטבעות.','למשחק אין תמיכה בג׳ויסטיק או במטבעות.'],
-      ['מבקרת אוכל','אני יכולה לסקר פלאפלייה חדשה הערב.','הקוראים יהיו רעבים, אבל אף אחד מהם לא יחזיק שלט.'],
+    he:['פלאפל בטלוויזיה','בניתי משחק בישול שעובד עם שלט של טלוויזיה. הערב חסר לי חדר מלא באנשים שעוד לא שיחקו בו.',
+      'למי יש מסך, קהל שמחכה וזמן שצריך למלא?',
+      ['בעל משחקייה','חסר לי משחק למכונות עם ג׳ויסטיק ומטבעות.','המכונות צריכות ג׳ויסטיק ומטבעות, והמשחק לא עובד עם אף אחד מהם.'],
+      ['מבקרת אוכל','אני יכולה לכתוב הערב ביקורת על פלאפלייה חדשה.','הקוראים יהיו רעבים, אבל אף אחד מהם לא יחזיק שלט.'],
       ['מנחה חידונים','יש לנו מקרן בפאב והפסקה ארוכה בין הסבבים.','המנחה מקבל תחרות להפסקה. אתם מגלים על איזה כפתור שחקן חדש לוחץ קודם.']]
   },
   {
@@ -23,8 +23,8 @@ export const cases = [
       ['Café manager','Three people want Friday off. Can I do this by text?','The manager tests swaps by text. Count how many messages it takes to fill the shift.']],
     he:['מי סוגר שישי?','בניתי כלי להחלפת משמרות. צריך בית קפה שינסה אותו ביום שישי אחד בלי להתקין אפליקציה.',
       'מי יכול לשנות את שיטת העבודה כבר במשמרת הקרובה?',
-      ['מדריכת בריסטות','אפשר להדגים בקורס המקוון שלי בחודש הבא.','קורס בחודש הבא לא יבדוק את הכלי במשמרת של יום שישי.'],
-      ['מפתח שכר','צריך לחבר למערכת שלי כלי לסידור משמרות.','החיבור ידרוש עוד פיתוח. עדיין חסר בית קפה ליום שישי.'],
+      ['מדריכת בריסטות','אפשר להדגים בקורס האונליין שלי בחודש הבא.','קורס בחודש הבא לא יבדוק את הכלי במשמרת של יום שישי.'],
+      ['מפתח מערכת שכר','חסר לי כלי לסידור משמרות שמתחבר למערכת שלי.','חיבור כזה הוא פרויקט חדש. עדיין חסר לכם בית קפה ליום שישי.'],
       ['מנהלת בית קפה','שלושה ביקשו חופש בשישי. אפשר לסגור את זה בהודעות?','המנהלת מנסה החלפות בהודעות. ספרו כמה הודעות צריך כדי לסגור את המשמרת.']]
   },
   {
@@ -34,7 +34,7 @@ export const cases = [
       ['Silent film curator','We need live music for a chase scene.','The chase is on screen. Viewers can see exactly what happened.'],
       ['Sound librarian','I need 200 isolated effects tagged by material.','The library needs individual files. Who will play them in a story?'],
       ['Radio detective','Listeners vote on which object broke in our mystery.','Score the scene with a snapped key. The show gets a clue and the votes tell you what people heard.']],
-    he:['מה נשבר?','אני יוצר אפקטים קוליים. חסר לי סיפור בלי תמונה שבו אוכל לבדוק מה המאזינים הבינו מהצלילים.',
+    he:['מה נשבר?','אני עושה אפקטים של סאונד. חסר לי סיפור בלי תמונה, שבו אפשר לבדוק מה המאזינים הבינו מהצלילים.',
       'חפשו סצנה שבה הקהל חייב לסמוך על האוזניים.',
       ['אוצרת קולנוע','חסרה לנו מוזיקה חיה למרדף בסרט אילם.','רואים את המרדף על המסך. הקהל לא צריך לנחש מה קרה.'],
       ['ספרן סאונד','חסרים לי מאתיים צלילים נפרדים לפי סוג חומר.','הספרייה צריכה קבצים בודדים. מי ישלב אותם בסיפור?'],
@@ -47,11 +47,11 @@ export const cases = [
       ['Print shop','I can give you half price on 500 prints today.','A discount still leaves you paying for 500 unsold prints.'],
       ['Gallery curator','I want twenty framed examples before opening night.','The gallery needs finished work before you have an order.'],
       ['Reunion organizer','Our guests are booking tickets. We need personalized place cards.','Offer a portrait at checkout. Print only the names of people who paid, and the organizer gets the place cards.']],
-    he:['שם על הנייר','אני מאייר דיוקנאות לפי שמות. רוצה למכור סדרה לפני שאדפיס אפילו דף אחד.',
-      'מי כבר אוסף שמות ותשלום באותו תהליך?',
-      ['בעלת דפוס','אתן לך חצי מחיר על 500 הדפסים היום.','גם בחצי מחיר תשלמו מראש על 500 הדפסים שטרם נמכרו.'],
-      ['אוצר גלריה','אני צריך עשרים דוגמאות ממוסגרות לערב הפתיחה.','הגלריה צריכה עבודות מודפסות לפני שקיבלת הזמנה.'],
-      ['מארגנת מפגש','ההרשמה למפגש נפתחה. חסרים כרטיסי שם לשולחנות.','מציעים דיוקן ברכישת הכרטיס. מדפיסים רק למי ששילם והמארגנת מקבלת כרטיסי הושבה.']]
+    he:['שם על הנייר','אני הופך שמות לאיורים למזכרת. המטרה היא למכור סדרה לפני שמדפיסים אפילו דף אחד.',
+      'מי כבר אוסף שמות ותשלום באותו מקום?',
+      ['בעלת דפוס','חצי מחיר על 500 הדפסים, רק היום.','גם בחצי מחיר תשלמו מראש על 500 הדפסים שעוד לא נמכרו.'],
+      ['אוצר גלריה','חסרות לי עשרים דוגמאות ממוסגרות לערב הפתיחה.','הגלריה רוצה עבודות גמורות לפני שקיבלתם הזמנה אחת.'],
+      ['מארגנת מפגש','ההרשמה למפגש נפתחה. חסרים לנו כרטיסי שם לשולחנות.','מציעים דיוקן כבר בקניית הכרטיס. מדפיסים רק למי ששילם, והמארגנת מקבלת כרטיסי שם לשולחנות.']]
   },
   {
     art:'service',
@@ -59,12 +59,12 @@ export const cases = [
       'Look for someone who makes realistic mistakes on purpose.',
       ['Store manager','You can use last week’s orders under a private agreement.','A private agreement rules out sharing the samples.'],
       ['Forms designer','I sell immaculate blank order templates.','Blank forms skip the messy part the importer needs to handle.'],
-      ['Bookkeeping tutor','I write fake orders full of errors. I need an answer key.','Publish ten invented orders with the fixes. Students get an answer key and you get a public test set.']],
+      ['Bookkeeping tutor','I write made-up orders full of errors. I need an answer key.','Publish ten made-up orders with the fixes. Students get an answer key and you get a public test set.']],
     he:['הר של נייר','הכלי שלי קורא הזמנות מבולגנות. חסרות לי עשר דוגמאות מציאותיות שאפשר לפרסם בלי לחשוף לקוחות.',
       'מי ממציא טעויות בכוונה?',
-      ['מנהל חנות','אפשר להשתמש בהזמנות מהשבוע שעבר בהסכם סודיות.','הסכם הסודיות לא מאפשר לפרסם את הדוגמאות.'],
-      ['מעצבת טפסים','אני מוכרת תבניות נקיות להזמנות ריקות.','טופס ריק לא בודק איך הכלי מתמודד עם בלגן.'],
-      ['מורה להנהלת חשבונות','אני ממציאה הזמנות עם טעויות. חסר לי דף פתרונות.','מפרסמים עשר הזמנות מומצאות עם התיקונים. התלמידים מקבלים פתרונות ולכם יש דוגמאות לבדיקה.']]
+      ['מנהל חנות','אפשר להשתמש בהזמנות מהשבוע שעבר, עם הסכם סודיות.','עם הסכם סודיות אי אפשר לפרסם את הדוגמאות.'],
+      ['מעצבת טפסים','אני מוכרת טפסי הזמנה ריקים ומסודרים.','טופס ריק לא בודק איך הכלי מתמודד עם בלגן.'],
+      ['מורה להנהלת חשבונות','אני כותבת הזמנות מומצאות מלאות טעויות. חסר לי דף פתרונות.','מפרסמים עשר הזמנות מומצאות עם התיקונים. התלמידים מקבלים דף פתרונות, ולכם יש דוגמאות שאפשר לפרסם.']]
   },
   {
     art:'film',
@@ -73,8 +73,8 @@ export const cases = [
       ['Festival programmer','I have one public slot before the feature.','One public screening gives you no private comparison.'],
       ['Travel creator','I can post one version to each of two different channels.','Two audiences and two openings. Which one explains the difference?'],
       ['Film club host','Our members pick next week’s movie at a closed screening.','Show each opening to the club in alternating order. They get a preview and you get a private vote.']],
-    he:['חמש שניות למסך','אני עורך קדימונים קצרצרים. רוצה להשוות שתי פתיחות מול אותו קהל בלי לפרסם אותן ברשת.',
-      'איפה כבר צופים ומצביעים בפורום סגור?',
+    he:['חמש שניות למסך','אני עורך טריילרים קצרצרים. חסר לי קהל אחד שיראה שתי פתיחות, בלי לפרסם אותן ברשת.',
+      'איפה כבר צופים ומצביעים בקבוצה סגורה?',
       ['מנהלת פסטיבל','יש לי מקום להקרנה פומבית אחת לפני הסרט.','הקרנה פומבית אחת לא מאפשרת השוואה פרטית.'],
       ['יוצר תוכן','אפשר לפרסם גרסה שונה בכל אחד משני הערוצים שלי.','שני קהלים ושתי פתיחות. איך נדע מה השפיע?'],
       ['מנחת מועדון קולנוע','החברים בוחרים את הסרט הבא בהקרנה סגורה.','מחליפים את סדר ההקרנה בין קבוצות במועדון. החברים מקבלים הצצה ואתם מקבלים הצבעה פרטית.']]

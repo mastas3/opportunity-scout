@@ -1,4 +1,4 @@
-import {cases} from './cases.js'
+import {cases} from './cases.js?v=2'
 import {game} from './deal.js'
 
 const by = id => document.getElementById(id)

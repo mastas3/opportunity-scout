@@ -5,7 +5,7 @@
 #sound[aria-pressed=true]{color:var(--burnt-ink)}
 .game-title,.counter,.again,.footnote,#stamps{display:flex;align-items:center}
 .game-title{gap:20px;justify-content:center;margin-bottom:clamp(16px,3.6vh,42px)}
-.game-title img{width:clamp(78px,11vw,136px);height:auto;animation:flight 4s ease-in-out infinite}
+.game-title img{flex:none;width:clamp(104px,15vw,176px);height:auto;mix-blend-mode:multiply;animation:flight 5s ease-in-out infinite}
 :dir(rtl) .game-title img{scale:-1 1}
 .game-title h1{font-size:clamp(34px,5.1vw,68px);letter-spacing:-.044em;color:var(--teal-deep)}
 :root[dir=rtl] .game h1{letter-spacing:0}
@@ -57,13 +57,13 @@
 .real{color:var(--burnt-ink);font-weight:750;margin-top:14px}
 .footnote{margin-top:17px;gap:0 16px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:15px}
 .footnote a{color:var(--teal);font-weight:650}
-@keyframes flight{50%{transform:translateY(-5px) rotate(-4deg)}}
+@keyframes flight{50%{transform:translateY(-5px)}}
 @keyframes stamp{0%{transform:scale(2) rotate(-18deg);opacity:0}80%{transform:scale(.94) rotate(12deg)}100%{transform:rotate(9deg)}}
 @keyframes rise{from{opacity:.3;transform:translateY(5px)}}
 @media(max-width:720px){
   .game{padding:18px 0 32px;width:min(100% - 26px,530px)}
   .game-title{gap:10px;margin-bottom:16px}
-  .game-title img{width:18%}
+  .game-title img{width:27%}
   .game-title h1,:root[dir=rtl] .game-title h1{font-size:clamp(28px,8.3vw,42px)}
   .game-title p{font-size:15px;margin-top:5px}
   .board{display:block;padding:14px}
@@ -84,6 +84,6 @@
   #clue,:root[dir=rtl] #clue{margin:8px auto -8px;font-size:15px}
   #advance{width:100%}
 }
-@media(max-width:375px){.game-title img{width:15%}#sound,:root[dir=rtl] #sound{font-size:14px}nav{gap:9px}.counter{padding:8px;font-size:13px}.board{padding:10px}.brief{padding:8px}}
+@media(max-width:375px){.game-title img{width:24%}#sound,:root[dir=rtl] #sound{font-size:14px}nav{gap:9px}.counter{padding:8px;font-size:13px}.board{padding:10px}.brief{padding:8px}}
 :root[dir=rtl] #stamps{direction:rtl}
 @media(prefers-reduced-motion:reduce){.game *,.game *:after{animation:none!important;transition:none!important}}

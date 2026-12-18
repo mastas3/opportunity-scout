@@ -10,7 +10,7 @@ from html import escape
 
 date = '2026-12-18'
 # Bump a number when the matching file changes so browsers fetch the new copy.
-assets = {'playnote': '1', 'workbench': '1', 'invent': '1', 'share': '1'}
+assets = {'playnote': '1', 'workbench': '2', 'invent': '2', 'share': '2'}
 cover_size = (1200, 630)
 poster_size = (600, 315)
 
@@ -42,17 +42,17 @@ games = [
     dict(
         code='radius', slug='600-metres', script='workbench',
         label=('Radius', 'טווח'),
-        title=('600 metres apart. Why no match?', '600 מטר ביניהם. למה אין התאמה?'),
-        search=('600 metres apart. Why no match? A search radius puzzle', '600 מטר ביניהם. למה אין התאמה? חידה על טווח חיפוש'),
+        title=('600 metres apart. Why no match?', '600 מטר זה מזה. למה אין התאמה?'),
+        search=('600 metres apart. Why no match? A search radius puzzle', '600 מטר זה מזה. למה אין התאמה? חידה על טווח חיפוש'),
         intro=('A baker needs a photographer. There’s one 600 metres down the street. '
                'Both search within 400 metres. Change their limits and find a match.',
                'לקונדיטורית חסר צלם. יש אחד 600 מטר בהמשך הרחוב. '
                'שניהם מחפשים עד 400 מטר. שנו את הטווח ומצאו התאמה.'),
         description=('A baker and a photographer are 600 metres apart, and each searches within 400 metres. '
                      'What does it take to match them?',
-                     'קונדיטורית וצלם במרחק 600 מטר זה מזה, וכל אחד מחפש עד 400 מטר. מה צריך כדי שתהיה ביניהם התאמה?'),
+                     'קונדיטורית וצלם, 600 מטר אחד מהשני, וכל אחד מחפש עד 400 מטר. מה צריך כדי שתהיה ביניהם התאמה?'),
         fallback=('Each side has to search at least 600 metres. Their circles can touch and they still won’t see each other.',
-                  'כל צד צריך לחפש לפחות 600 מטר. המעגלים יכולים לגעת ועדיין הם לא יראו זה את זה.'),
+                  'כל צד צריך לחפש לפחות 600 מטר. המעגלים יכולים לגעת ועדיין הם לא יראו אחד את השני.'),
         cover_alt=('Illustrated street map with a bakery pin and a camera pin, each inside its own search circle, the two circles overlapping',
                    'מפת רחובות מאוירת עם סיכה של מאפייה וסיכה של מצלמה, כל אחת בתוך מעגל חיפוש משלה, ושני המעגלים חופפים'),
         after_title=('Check your own limit', 'בדקו את הטווח שלכם'),
@@ -92,22 +92,26 @@ games = [
         title=('Invent something by accident', 'להמציא משהו במקרה'),
         search=('Invent something by accident. Two problems, one offer', 'להמציא משהו במקרה. שתי בעיות, הצעה אחת'),
         intro=('Draw two problems from groups that seem unrelated. '
-               'Combine them into one offer someone would pay for.',
+               'Combine them into one offer someone might pay for, then set your bar before the test card flips.',
                'שלפו שתי בעיות של קבוצות שנראות לא קשורות. '
-               'חברו אותן להצעה אחת שמישהו ישלם עליה.'),
-        description=('Two problem cards from unrelated groups. Join them into one small offer someone would pay for.',
-                     'שני כרטיסי בעיה מקבוצות שלא קשורות זו לזו. מחברים אותם להצעה קטנה שמישהו ישלם עליה.'),
+               'חברו אותן להצעה אחת שמישהו אולי ישלם עליה, וקבעו רף לפני שכרטיס הניסוי מתהפך.'),
+        description=('Two problem cards from unrelated groups. Join them into one small offer, '
+                     'then pick the number that decides whether you run it again.',
+                     'שני כרטיסי בעיה מקבוצות שלא קשורות אחת לשנייה. מחברים אותם להצעה קטנה '
+                     'ובוחרים את המספר שיקבע אם ממשיכים.'),
         fallback=('Here’s one pair to try on paper. Night-shift nurses have nothing hot to eat after midnight. '
-                  'Late kitchens throw out good food at closing time. What could one sell the other?',
+                  'Late kitchens throw out good food at closing time. What could one sell the other, '
+                  'and how many sales would make you try it twice?',
                   'הנה זוג לנסות על דף. לאחיות במשמרת לילה אין מה לאכול חם אחרי חצות. '
-                  'מטבחים שסוגרים מאוחר זורקים אוכל טוב בסוף הערב. מה אחד יכול למכור לשני?'),
+                  'מטבחים שסוגרים מאוחר זורקים אוכל טוב בסוף הערב. מה אחד יכול למכור לשני, '
+                  'וכמה מכירות יצדיקו ניסיון נוסף?'),
         cover_alt=('Illustration of two playing cards side by side, one with a dog for dog owners and one with an armchair for care homes',
                    'איור של שני קלפים זה לצד זה, באחד כלב של בעלי כלבים ובשני כורסה של בתי אבות'),
         after_title=('Try it with problems you know', 'נסו עם בעיות שאתם מכירים'),
         after=('Pick two groups you already know. Write down what each one has spare and what it keeps running out of. '
-               'Offer the smallest paid version to one person this week.',
+               'Write down your bar, then offer the smallest paid version to one person this week.',
                'בחרו שתי קבוצות שאתם כבר מכירים. רשמו מה יש לכל אחת בעודף ומה תמיד חסר לה. '
-               'הציעו השבוע לאדם אחד את הגרסה הכי קטנה בתשלום.'),
+               'רשמו רף, ואז הציעו השבוע לאדם אחד את הגרסה הכי קטנה בתשלום.'),
         link=('../find-a-marketing-partner/', 'Find a marketing partner', 'איך למצוא שותף לשיווק'),
     ),
 ]
@@ -122,7 +126,7 @@ words = {
     'field': ('Link to this experiment', 'קישור לניסוי'),
     'loop': ('All four experiments', 'כל ארבעת הניסויים'),
     'next': ('Next experiment', 'הניסוי הבא'),
-    'shelf': ('Four experiments to play', 'ארבעה ניסויים לשחק'),
+    'shelf': ('Four experiments to play', 'ארבע חידות לשחק בהן'),
     'shelf_note': ('Short puzzles you can play right here. Each one leads to the next.',
                    'חידות קצרות שאפשר לשחק כאן. כל אחת מובילה לבאה.'),
     'play': ('Play', 'לשחק'),

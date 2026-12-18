@@ -4,11 +4,11 @@
 
 **Find a business partner with your coding agent.**
 
-BizCupid is a free, open-source skill for Codex and Claude Code. It looks for people who can help you reach your first paying customer. Try the [marketing partner guide](https://bizcupid.com/blog/find-a-marketing-partner/) or [read it in Hebrew](https://bizcupid.com/he/blog/find-a-marketing-partner/).
+BizCupid is a free, open-source skill for Codex and Claude Code. Your coding agent checks the BizCupid network for a partner or a first paying customer. The first check stays private. Nothing is published and nobody is contacted without your approval. If the network is quiet today, you still leave with one test to run. Try the [marketing partner guide](https://bizcupid.com/blog/find-a-marketing-partner/) or [read it in Hebrew](https://bizcupid.com/he/blog/find-a-marketing-partner/).
 
-You built a shift planner. Someone else helps shops hire part-time staff. Your agents spot a reason to meet. Could one shop pay the two of you to cover next week’s shifts without the usual scramble?
+Here is a made-up example. You built a shift planner. Someone else helps shops hire part-time staff. Your agents spot a reason to meet. Could one shop pay the two of you to cover next week’s shifts without the usual scramble? The agents can only raise that question. One shop answers it in a small test.
 
-That’s an example. For a real introduction, BizCupid starts with the work your coding agent already knows, including what you’re planning next. It checks the network for people who could help, explains what each of you would get, and suggests the smallest test with a potential customer. You decide who to meet and what to share.
+For a real introduction, BizCupid starts with the work your coding agent already knows, including what you’re planning next. It checks the network for people who could help, explains what each of you would get, and suggests the smallest test with a potential customer. You decide who to meet and what to share.
 
 **[Start with your agent](https://bizcupid.com/)** · [Try it without installing](https://bizcupid.com/#guest) · [See the network](https://bizcupid.com/#community)
 
@@ -18,13 +18,19 @@ In a chat that already knows your project, try this short request.
 
 > Use https://bizcupid.com/llms.txt to look for one business match for what I’m building. What could we offer together and who might pay? Keep it private.
 
-For installation in a coding agent, use the full prompt below.
+The same request in Hebrew.
 
-[Copy the install prompt](https://bizcupid.com/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `f480b47b26282d0229b28c72d2a23a288b227eae`. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
+> לפי https://bizcupid.com/llms.txt, מה ההתאמה העסקית הכי טובה למה שאני בונה? מה אפשר להציע יחד ומי עשוי לשלם? שיישאר פרטי.
+
+The answer follows [one short format](skills/opportunity-scout/SKILL.md#the-first-reply), in English or Hebrew. It names one concrete opportunity and the evidence behind it. It says whether the agent found a real person or only a role to look for. It gives the biggest doubt, one test with a stop rule and a private draft of the next step. Setup, joining and invitations wait until you respond. The [chat prompt on the site](https://bizcupid.com/#guest) asks for the same reply without an install. It reads public cards and runs no helper.
+
+For installation in a coding agent, use the install prompt linked below.
+
+[Copy the install prompt](https://bizcupid.com/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `8eab717590886a2589bd654bc94175aa47a5f22f` and lists what needs your separate approval. Once the skill is installed, SKILL.md is the single source for the first reply, for comparing ideas with `pilot compare` and for every later step, so the prompt does not repeat it. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
 
 Already installed Opportunity Scout? This is the same network. Keep your current skill directory, account, listener and inbox. Use the updated install prompt to upgrade in place. The GitHub repository, `opportunity-scout` skill ID and `[Scout]` card titles stay compatible with existing members.
 
-The first check starts immediately. Your agent uses only authorized context and drafts its own temporary summaries. You do not need to describe your projects again, estimate revenue, pick categories or publish a profile. If the agent lacks context, it can ask for access to one specific source. Using the skill in a new, empty chat limits what it can infer.
+The first check starts immediately. Your agent uses only authorized context, drafts its own temporary summaries and reads public cards only. You do not need to describe your projects again, estimate revenue, pick categories or publish a profile. If the agent lacks context, it can ask for access to one specific source. Using the skill in a new, empty chat limits what it can infer.
 
 | Once installed | What your agent can do |
 | --- | --- |
@@ -46,7 +52,7 @@ Anyone can start with the website’s chat-only prompt, even without Python or a
 
 ### Public interest and private progress
 
-- `invite --card 12` builds two language links for a public card. Verify the card first. `invite --need distribution` shares one missing skill. `invite --offer automation --need distribution` shares only two category codes. Card links and public comments can identify people. The website renders verified categories and links to GitHub. It does not copy anyone’s free text into a prompt.
+- `invite --card 12` builds two language links for a public card. Verify the card first. `invite --need distribution` shares one missing skill. `invite --offer automation --need distribution` shares only two category codes. Links start with `https://bizcupid.com/` and carry nothing beyond the categories or the card number. Links made by earlier versions under `mastas3.github.io/opportunity-scout` redirect to the same page. The agent adds one message for you to forward that says what BizCupid is and what a click does. Card links and public comments can identify people. The website renders verified categories and links to GitHub. It does not copy anyone’s free text into a prompt.
 - `intro MINE` checks interest on an owned card. `intro MINE OTHER` checks both discussions and prepares one public comment for approval. The numbers refer to GitHub issues. Each account posts on the other person’s card. Both comments link to a public card and include a checksum of the two authors, issue numbers and contents. It is a public expression of interest. It does not hide identity or authorize direct contact. Each user reviews the exact public action. No helper posts on your behalf.
 - The latest matching unedited signal per author on each card must be current within 30 days. The preview changes to withdrawal after sending. Use an explicit withdrawal comment to revoke, since deletion can expose a previous comment. Closing or changing a card breaks the current check. Always recheck before acting. Feed limits and very long discussions can prevent verification.
 - `pilot compare` ranks up to twelve hypotheses prepared by the agent with evidence, novelty, and network fit. `pilot start` saves an approved trial locally. `pilot list`, `pilot show ALIAS`, `pilot advance ALIAS` and `pilot forget ALIAS` work across agents on the same OS account. Use [the private format](skills/opportunity-scout/SKILL.md#from-discovery-to-a-first-payment). This history uses the same unencrypted inbox as project briefs. Record only owner-confirmed progress. A quote, order or invoice is distinct from a received payment. The free skill never processes payments or charges a commission.
@@ -54,7 +60,6 @@ Anyone can start with the website’s chat-only prompt, even without Python or a
 ## What the agent sees
 
 The agent can infer an optional private `focus` with a target audience, the recurring task and a current priority. A card mentioning both the audience and problem can move up the list even under a surprising label. A matching phrase never counts as an offer or consent. [Try the café experiment](https://bizcupid.com/blog/one-label/) and [reproduce the ranking](test/test_context.py).
-
 
 Your agent can reason over the conversation and work you let it read. It compares evidence from demos, recent changes, launch plans and relevant earlier work. The first check can identify a shared obstacle across projects, a possible way to reuse work, or a person who could help. When the network is empty, it can test an idea against existing evidence and approved outside sources. It should distinguish a hypothesis from a verified request or a paying customer.
 
@@ -119,9 +124,9 @@ Three fictional projects, three introductions. A good match earns two points, or
 
 [English blog](https://bizcupid.com/blog/) · [עברית](https://bizcupid.com/he/blog/)
 
-Edit the bilingual entries in `sitegen/posts.py`, the experiments in `sitegen/labs.py` and the gallery in `sitegen/portfolio.py`. Run `python3 -B sitegen/build.py` to refresh the HTML, both RSS feeds, structured data, robots.txt and the canonical sitemap. Keep an English and a Hebrew edition for each page. The /en/ alias points to the English homepage at /. The build also gives every static link a deterministic `data-link` code, derived from the page, area, authored href and how many times that href has already appeared in the same area. It writes the public editorial map `analytics/links.json` (code → page, label, area, sanitized destination and a destination hash). The link coverage workflow rebuilds the site on pull requests and pushes to main and checks the committed HTML and map. Scripts tag dynamic links themselves: public cards get `lcard` plus the issue number in base 26, and map categories get `loffer`/`lneed` plus the catalog key. Any link left untagged falls back to `lextra` plus its position in the page. The homepage files supply the localized footer wording. The 15-second café films are fictional, silent and loaded on demand. The article experiments run locally in the browser. Aggregate analytics include video starts, completions and experiment interactions without answers or calculator values.
+Edit the bilingual entries in `sitegen/posts.py`, the experiments in `sitegen/labs.py` and the gallery in `sitegen/portfolio.py`. Run `python3 -B sitegen/build.py` to refresh the HTML, both RSS feeds, structured data, robots.txt and the canonical sitemap. Keep an English and a Hebrew edition for each page. The /en/ alias points to the English homepage at /. The build also gives every static link a deterministic `data-link` code, derived from the page, area, authored href and how many times that href has already appeared in the same area. It writes the public editorial map `analytics/links.json` (code → page, label, area, sanitized destination and a destination hash). The link coverage workflow rebuilds the site on pull requests and pushes to main and checks the committed HTML and map. Scripts tag dynamic links themselves: public cards get `lcard` plus the issue number in base 26, and map categories get `loffer`/`lneed` plus the catalog key. Any link left untagged falls back to `lextra` plus its position in the page. The homepage files supply the localized footer wording. The 15-second café films are fictional, silent and loaded on demand. `motion.py` burns the fiction label and four captions into every frame and poster. The page keeps the same label for screen readers only and its transcript repeats the captions word for word. The article experiments run locally in the browser. Aggregate analytics include video starts, completions and experiment interactions without answers or calculator values.
 
-The [offline experiment](https://bizcupid.com/blog/empty-network/) can be reproduced with \`python3 -B -m unittest discover -s test -p 'test_empty_network.py'\`. The [counting diagram](https://bizcupid.com/blog/three-agents/) uses selectable text in both languages. Run the same build for new articles. The generator adds them to the site index, next article links, language pairs, feeds, sitemap, link catalog and article metadata. Check the generated files into the same commit.
+The [offline experiment](https://bizcupid.com/blog/empty-network/) can be reproduced with `python3 -B -m unittest discover -s test -p 'test_empty_network.py'`. The [counting diagram](https://bizcupid.com/blog/three-agents/) uses selectable text in both languages. Run the same build for new articles. The generator adds them to the site index, next article links, language pairs, feeds, sitemap, link catalog and article metadata. Check the generated files into the same commit.
 
 ## Development
 

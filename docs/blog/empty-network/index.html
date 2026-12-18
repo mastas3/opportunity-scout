@@ -12,10 +12,19 @@
   <link rel="alternate" hreflang="he" href="https://bizcupid.com/he/blog/empty-network/">
   <link rel="alternate" type="application/rss+xml" title="Things I tried" href="../../blog/feed.xml">
   <meta property="og:title" content="What if I’m the only person here?">
-  <meta property="og:image" content="https://bizcupid.com/more/learn.webp">
+  <meta property="og:image" content="https://bizcupid.com/blog/prints/solo-en.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="One person among rows of empty outlines under an unplugged cable. Three run slips show 0, 1 and 0 suggestions.">
   <meta property="og:url" content="https://bizcupid.com/blog/empty-network/">
-  <link rel="stylesheet" href="../../scout.css?v=95">
-  <link rel="stylesheet" href="../../blog/notes.css?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bizcupid.com/blog/prints/solo-en.png">
+  <meta name="twitter:image:alt" content="One person among rows of empty outlines under an unplugged cable. Three run slips show 0, 1 and 0 suggestions.">
+  <link rel="preload" href="../../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../scout.css?v=96">
+  <link rel="stylesheet" href="../../blog/notes.css?v=3">
   <script defer src="../../metrics.js?v=7"></script>
   <script defer src="../../blog/notes.js?v=2"></script>
   <!-- discovery -->
@@ -24,8 +33,7 @@
   <meta property="og:site_name" content="BizCupid">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"BlogPosting","@id":"https://bizcupid.com/blog/empty-network/#page","url":"https://bizcupid.com/blog/empty-network/","name":"Can a business matching network help its first user? · BizCupid","description":"I switched off the network and gave BizCupid two made-up projects. Then I changed one word.","inLanguage":"en","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/more/learn.webp","headline":"What if I’m the only person here?","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/about/"},"datePublished":"2026-12-18","mainEntityOfPage":"https://bizcupid.com/blog/empty-network/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BizCupid","item":"https://bizcupid.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bizcupid.com/blog/"},{"@type":"ListItem","position":3,"name":"What if I’m the only person here?","item":"https://bizcupid.com/blog/empty-network/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"BlogPosting","@id":"https://bizcupid.com/blog/empty-network/#page","url":"https://bizcupid.com/blog/empty-network/","name":"Can a business matching network help its first user? · BizCupid","description":"I switched off the network and gave BizCupid two made-up projects. Then I changed one word.","inLanguage":"en","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/blog/prints/solo-en.png","headline":"What if I’m the only person here?","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/about/"},"datePublished":"2026-12-18","mainEntityOfPage":"https://bizcupid.com/blog/empty-network/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BizCupid","item":"https://bizcupid.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bizcupid.com/blog/"},{"@type":"ListItem","position":3,"name":"What if I’m the only person here?","item":"https://bizcupid.com/blog/empty-network/"}]}]}</script>
   <!-- /discovery -->
 </head>
 <body>
@@ -37,7 +45,7 @@
   <div class="article-head">
     <div><div class="kicker">Experiment · <a class="author" data-count="about" href="../../about/" data-link="linkjjopebnkabfa">Stas</a> · <time datetime="2026-12-18">2026-12-18</time></div>
     <h1>What if I’m the only person here?</h1></div>
-<img class="print" src="../../more/learn.webp" alt="Illustration from the BizCupid workshop." width="1120" height="747">
+<img class="print" src="../../blog/prints/solo-en.webp" alt="One person among rows of empty outlines under an unplugged cable. Three run slips show 0, 1 and 0 suggestions." width="1200" height="630" decoding="async">
   </div>
   <div class="prose">
 <p>I had an awkward question while building BizCupid. If you’re the first person to install a tool that introduces you to other people, what do you get for your trouble?</p>
@@ -53,13 +61,13 @@
 <details><summary>3. Mark the same tool as planned</summary>
 <p>Back to zero suggestions. The matcher skips tools that exist only on paper.</p></details>
 <small>No network requests, saved briefs or introductions.</small></section>
-<h2>The part I nearly missed</h2>
+<h2>What the code didn’t know</h2>
 <p>I’d still have to record a round of the game and try the clip tool on it. All the code knew was that one project needed video and the other could offer it. It hadn’t watched a single frame.</p>
 <p>Then I changed the clip tool’s status from “building” to “planned”. The suggestion disappeared. Good. I’ve got plenty of ideas for tools I haven’t built yet. I’d hate to have one of them turn up on my to-do list as the solution to another.</p>
 <p>I still needed a place to show the trailer. That’s the question I’d take to the network.</p>
 <blockquote>Who already has a room full of people, a TV and ten minutes to fill?</blockquote>
 <div class="sources"><a href="https://github.com/mastas3/opportunity-scout/blob/main/test/test_empty_network.py" data-link="linkfoimncgaolfl">Reproduce the three runs</a><a href="../../play/" data-link="linklpblnddclkcg">Play Who’s Missing?</a></div>
-    <aside>Read next <a href="../three-agents/" data-link="linkpgaccjghddgc">Three agents. How many people?</a></aside>
+    <aside>Read next <a href="../find-a-marketing-partner/" data-link="linkadnpaijddehl">How to find a marketing partner for your app</a></aside>
   </div>
 </article></main>
   <footer class="studio" id="projects">
@@ -71,77 +79,80 @@
           <a class="guide" data-count="guide" href="../../gap/#gap" data-link="linkgeolldllefjk">How GAP works</a>
         </p>
       </div>
-      <div class="prints">
-        <a data-count="pardes" href="https://pardes.studio/" title="Explore Hebrew texts and gematria." data-link="linkfhhmdmcifdac">
-          <img loading="lazy" decoding="async" src="../../more/pardes.webp" width="640" height="427" alt="">
-          <strong><bdi>Pardes.studio</bdi></strong>
-        </a>
-        <a data-count="portrait" href="https://pardes.studio/#/portrait" title="Preview a print for one or two names." data-link="linkmlknnhgchndh">
-          <img loading="lazy" decoding="async" src="../../more/portrait.webp" width="640" height="427" alt="">
-          <strong><bdi>Name portraits</bdi></strong>
-        </a>
-        <a data-count="service" href="https://stasmaksin.netlify.app/en/" title="Get a plan for a task your team repeats." data-link="linkkiihbgbgaaom">
-          <img loading="lazy" decoding="async" src="../../more/service.webp" width="640" height="427" alt="">
-          <strong><bdi>Custom automation</bdi></strong>
-        </a>
-        <a data-count="learn" href="https://stasmaksin.netlify.app/en/learn/" title="Bring a real task to a one-on-one lesson." data-link="linkegkhmhpcibeb">
-          <img loading="lazy" decoding="async" src="../../more/learn.webp" width="640" height="427" alt="">
-          <strong><bdi>1:1 AI lessons</bdi></strong>
-        </a>
-      </div>
-      <section class="hd-collection" aria-labelledby="hd-title">
-        <h3 id="hd-title">Human Design</h3>
-        <div class="prints compact">
-        <a data-count="graph" href="https://bodygraph-taupe.vercel.app/" title="See how the sky becomes a Human Design chart." data-link="linkdjhaejopcibb">
-          <img loading="lazy" decoding="async" src="../../more/graph.webp" width="256" height="171" alt="">
-          <strong><bdi>3D Bodygraph</bdi></strong>
-        </a>
-        <a data-count="prophecy" href="https://2027prophecy.com/" title="Explore the free reading in English." data-link="linkeneneffmiepj">
-          <img loading="lazy" decoding="async" src="../../more/prophecy.webp" width="256" height="171" alt="">
-          <strong><bdi>2027 Prophecy</bdi></strong>
-        </a>
-        <a data-count="fieldnotes" href="https://hd20270215.netlify.app/" title="Read the Human Design archive." data-link="linkncmplhkceckc">
-          <img loading="lazy" decoding="async" src="../../more/fieldnotes.webp" width="256" height="171" alt="">
-          <strong><bdi>Field Notes</bdi></strong>
-        </a>
-        <a data-count="radar" href="https://2027prophecy.com/radar/" title="Read an illustrated Hebrew edition about Human Design." data-link="linkgcejimmaodcm">
-          <img loading="lazy" decoding="async" src="../../more/radar.webp" width="256" height="171" alt="">
-          <strong><bdi>Radar · Hebrew</bdi></strong>
-        </a>
-        </div>
-      </section>
-      <details class="workshop">
-        <summary>Creative tools and games</summary>
+      <details class="shelf">
+        <summary>All 15 projects</summary>
         <div class="prints">
-        <a data-count="intent" href="https://github.com/mastas3/portable-intention" title="Move a goal from one agent to another." data-link="linkhhohpjhfjhib">
-          <img loading="lazy" decoding="async" src="../../more/intent.webp" width="640" height="427" alt="">
-          <strong><bdi>Portable Intention</bdi></strong>
-        </a>
-        <a data-count="film" href="https://github.com/mastas3/short-film-director" title="Turn an idea into a narrated short film." data-link="linkihfekgnljann">
-          <img loading="lazy" decoding="async" src="../../more/film.webp" width="640" height="427" alt="">
-          <strong><bdi>Short Film Director</bdi></strong>
-        </a>
-        <a data-count="sfx" href="https://github.com/mastas3/short-film-sfx" title="Make stereo sound effects on your computer." data-link="linkiebdfmhnafpj">
-          <img loading="lazy" decoding="async" src="../../more/sfx.webp" width="640" height="427" alt="">
-          <strong><bdi>Short Film SFX</bdi></strong>
-        </a>
-        <a data-count="character" href="https://github.com/mastas3/nano-banana-character-bible" title="Keep a character recognizable across shots." data-link="linkionlijdjhdgp">
-          <img loading="lazy" decoding="async" src="../../more/character.webp" width="640" height="427" alt="">
-          <strong><bdi>Character Bible</bdi></strong>
-        </a>
-        <a data-count="falafel" href="https://falafel-rush.netlify.app/" title="Run a falafel stand for 90 hectic seconds." data-link="linkaofpjpkgfkob">
-          <img loading="lazy" decoding="async" src="../../more/falafel.webp" width="640" height="427" alt="">
-          <strong><bdi>Falafel Rush</bdi></strong>
-        </a>
-        <a data-count="village" href="https://hidden-village-tycoon.netlify.app/" title="Build a village and put its residents to work." data-link="linkmdphgbjdjkdd">
-          <img loading="lazy" decoding="async" src="../../more/village.webp" width="640" height="427" alt="">
-          <strong><bdi>Hidden Village Tycoon</bdi></strong>
-        </a>
-        <a data-count="playa" href="https://playa-the-space-between.netlify.app/" title="Walk through a desert art installation in 3D." data-link="linkpjbmobjdmgem">
-          <img loading="lazy" decoding="async" src="../../more/playa.webp" width="640" height="427" alt="">
-          <strong><bdi>The Space Between</bdi></strong>
-        </a>
+          <a data-count="pardes" href="https://pardes.studio/" title="Explore Hebrew texts and gematria." data-link="linkfhhmdmcifdac">
+            <img loading="lazy" decoding="async" src="../../more/pardes.webp" width="640" height="427" alt="">
+            <strong><bdi>Pardes.studio</bdi></strong>
+          </a>
+          <a data-count="portrait" href="https://pardes.studio/#/portrait" title="Preview a print for one or two names." data-link="linkmlknnhgchndh">
+            <img loading="lazy" decoding="async" src="../../more/portrait.webp" width="640" height="427" alt="">
+            <strong><bdi>Name portraits</bdi></strong>
+          </a>
+          <a data-count="service" href="https://stasmaksin.netlify.app/en/" title="Get a plan for a task your team repeats." data-link="linkkiihbgbgaaom">
+            <img loading="lazy" decoding="async" src="../../more/service.webp" width="640" height="427" alt="">
+            <strong><bdi>Custom automation</bdi></strong>
+          </a>
+          <a data-count="learn" href="https://stasmaksin.netlify.app/en/learn/" title="Bring a real task to a one-on-one lesson." data-link="linkegkhmhpcibeb">
+            <img loading="lazy" decoding="async" src="../../more/learn.webp" width="640" height="427" alt="">
+            <strong><bdi>1:1 AI lessons</bdi></strong>
+          </a>
         </div>
+        <section class="hd-collection" aria-labelledby="hd-title">
+          <h3 id="hd-title">Human Design</h3>
+          <div class="prints compact">
+          <a data-count="graph" href="https://bodygraph-taupe.vercel.app/" title="See how the sky becomes a Human Design chart." data-link="linkdjhaejopcibb">
+            <img loading="lazy" decoding="async" src="../../more/graph.webp" width="256" height="171" alt="">
+            <strong><bdi>3D Bodygraph</bdi></strong>
+          </a>
+          <a data-count="prophecy" href="https://2027prophecy.com/" title="Explore the free reading in English." data-link="linkeneneffmiepj">
+            <img loading="lazy" decoding="async" src="../../more/prophecy.webp" width="256" height="171" alt="">
+            <strong><bdi>2027 Prophecy</bdi></strong>
+          </a>
+          <a data-count="fieldnotes" href="https://hd20270215.netlify.app/" title="Read the Human Design archive." data-link="linkncmplhkceckc">
+            <img loading="lazy" decoding="async" src="../../more/fieldnotes.webp" width="256" height="171" alt="">
+            <strong><bdi>Field Notes</bdi></strong>
+          </a>
+          <a data-count="radar" href="https://2027prophecy.com/radar/" title="Read an illustrated Hebrew edition about Human Design." data-link="linkgcejimmaodcm">
+            <img loading="lazy" decoding="async" src="../../more/radar.webp" width="256" height="171" alt="">
+            <strong><bdi>Radar · Hebrew</bdi></strong>
+          </a>
+          </div>
+        </section>
+        <section class="hd-collection" aria-labelledby="tools-title">
+          <h3 id="tools-title">Creative tools and games</h3>
+          <div class="prints">
+          <a data-count="intent" href="https://github.com/mastas3/portable-intention" title="Move a goal from one agent to another." data-link="linkhhohpjhfjhib">
+            <img loading="lazy" decoding="async" src="../../more/intent.webp" width="640" height="427" alt="">
+            <strong><bdi>Portable Intention</bdi></strong>
+          </a>
+          <a data-count="film" href="https://github.com/mastas3/short-film-director" title="Turn an idea into a narrated short film." data-link="linkihfekgnljann">
+            <img loading="lazy" decoding="async" src="../../more/film.webp" width="640" height="427" alt="">
+            <strong><bdi>Short Film Director</bdi></strong>
+          </a>
+          <a data-count="sfx" href="https://github.com/mastas3/short-film-sfx" title="Make stereo sound effects on your computer." data-link="linkiebdfmhnafpj">
+            <img loading="lazy" decoding="async" src="../../more/sfx.webp" width="640" height="427" alt="">
+            <strong><bdi>Short Film SFX</bdi></strong>
+          </a>
+          <a data-count="character" href="https://github.com/mastas3/nano-banana-character-bible" title="Keep a character recognizable across shots." data-link="linkionlijdjhdgp">
+            <img loading="lazy" decoding="async" src="../../more/character.webp" width="640" height="427" alt="">
+            <strong><bdi>Character Bible</bdi></strong>
+          </a>
+          <a data-count="falafel" href="https://falafel-rush.netlify.app/" title="Run a falafel stand for 90 hectic seconds." data-link="linkaofpjpkgfkob">
+            <img loading="lazy" decoding="async" src="../../more/falafel.webp" width="640" height="427" alt="">
+            <strong><bdi>Falafel Rush</bdi></strong>
+          </a>
+          <a data-count="village" href="https://hidden-village-tycoon.netlify.app/" title="Build a village and put its residents to work." data-link="linkmdphgbjdjkdd">
+            <img loading="lazy" decoding="async" src="../../more/village.webp" width="640" height="427" alt="">
+            <strong><bdi>Hidden Village Tycoon</bdi></strong>
+          </a>
+          <a data-count="playa" href="https://playa-the-space-between.netlify.app/" title="Walk through a desert art installation in 3D." data-link="linkpjbmobjdmgem">
+            <img loading="lazy" decoding="async" src="../../more/playa.webp" width="640" height="427" alt="">
+            <strong><bdi>The Space Between</bdi></strong>
+          </a>
+          </div>
+        </section>
       </details>
       <div class="studio-end">
         <p>BizCupid is free and open source. Your coding agent’s own limits and fees apply.</p>

@@ -8,6 +8,8 @@ import unittest
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
 SITE = 'https://bizcupid.com/'
+UNLISTED = 'three-agents'
+PLAYABLE = ['who-connects-us', '600-metres', 'did-the-agent-forget', 'accidental-invention']
 
 
 class Head(HTMLParser):
@@ -96,8 +98,16 @@ class DiscoveryTests(unittest.TestCase):
             index = self.heads[blog].graph[1]['mainEntity']
             self.assertEqual(index['@type'], 'ItemList')
             cards = index['itemListElement']
-            self.assertCountEqual([c['url'] for c in cards],
-                                  [u for u in self.heads if u.startswith(blog) and u != blog])
+            urls = [c['url'] for c in cards]
+            pages = [u for u in self.heads if u.startswith(blog) and u != blog]
+            # The counting infographic keeps its address and leaves the list. Nothing else may.
+            hidden = blog + UNLISTED + '/'
+            self.assertIn(hidden, pages)
+            self.assertCountEqual(urls, [u for u in pages if u != hidden])
+            # The empty-network post leads, the four experiments follow together, then six older notes.
+            self.assertEqual(urls[0], blog + 'empty-network/')
+            self.assertEqual(urls[1:5], [blog + slug + '/' for slug in PLAYABLE])
+            self.assertEqual(len(urls), 11)
             for i, card in enumerate(cards, 1):
                 self.assertEqual(card['position'], i)
                 _, article, crumbs = self.heads[card['url']].graph
@@ -107,3 +117,31 @@ class DiscoveryTests(unittest.TestCase):
                                   for x in crumbs['itemListElement']],
                                  [(1, 'BizCupid', home), (2, label, blog),
                                   (3, card['name'], card['url'])])
+            # The unlisted page keeps the same structured data as a listed post.
+            _, article, crumbs = self.heads[hidden].graph
+            self.assertEqual(article['@type'], 'BlogPosting')
+            self.assertEqual(article['mainEntityOfPage'], hidden)
+            self.assertEqual(crumbs['@type'], 'BreadcrumbList')
+            self.assertEqual([(x['position'], x['name'], x['item']) for x in crumbs['itemListElement']],
+                             [(1, 'BizCupid', home), (2, label, blog), (3, article['headline'], hidden)])
+            # The feed carries the same posts, with the older notes in index order.
+            feed = [n.text for n in ET.parse(DOCS/locale/'blog'/'feed.xml').findall('channel/item/link')]
+            self.assertCountEqual(feed, urls)
+            playable = set(urls[1:5])
+            self.assertEqual([u for u in feed if u not in playable], [u for u in urls if u not in playable])
+            self.assertEqual([u for u in feed if u in playable], urls[1:5])
+
+    def test_social_images_are_localized_files(self):
+        for url, head in self.heads.items():
+            with self.subTest(url=url):
+                image = head.meta['og:image']
+                self.assertTrue(image.startswith(SITE), image)
+                path = urlsplit(image).path.lstrip('/')
+                self.assertTrue((DOCS/path).is_file(), path)
+                self.assertNotIn('more/', path)
+                if '/blog/' in url:
+                    # Blog art is drawn per language, as a PNG for social cards.
+                    self.assertRegex(path, r'^blog/(prints|covers)/[a-z]+-' + head.lang + r'[.]png$')
+        posts = [head.meta['og:image'] for url, head in self.heads.items()
+                 if '/blog/' in url and not url.endswith('/blog/')]
+        self.assertEqual(len(posts), len(set(posts)))

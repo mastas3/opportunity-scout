@@ -204,8 +204,8 @@
       ticks.replaceChildren();
       for (var n = 0; n < total; n++) ticks.appendChild(h('i', { cls: n >= total - lost ? 'off' : null }));
       legend.textContent = away === -1
-        ? t('All 36 pairs can reach each other.', 'כל 36 הזוגות יכולים להגיע זה לזה.')
-        : t(names[away] + ' is out. ' + (28 - lost) + ' of 28 pairs can still reach each other.', names[away] + ' בחוץ. ' + (28 - lost) + ' מתוך 28 הזוגות עדיין יכולים להגיע זה לזה.');
+        ? t('All 36 pairs can reach each other.', 'כל 36 הזוגות יכולים להגיע אחד לשני.')
+        : t(names[away] + ' is out. ' + (28 - lost) + ' of 28 pairs can still reach each other.', names[away] + ' בחוץ. ' + (28 - lost) + ' מתוך 28 הזוגות עדיין יכולים להגיע אחד לשני.');
 
       introduce.hidden = !(lost || repaired);
       introduce.textContent = repaired ? t('Undo the introduction', 'לבטל את ההיכרות') : t('Introduce Ari and Tess', 'להכיר בין חן לטל');
@@ -343,7 +343,7 @@
       svg.classList.toggle('matched', ok);
       svg.classList.toggle('touching', !ok && x + y >= 600);
 
-      result(ok ? t('Now they can see each other.', 'עכשיו הם רואים זה את זה.') : x + y >= 600 ? t('The circles touch. Still no match.', 'המעגלים נוגעים. עדיין אין התאמה.') : t('Too far apart.', 'רחוקים מדי.'),
+      result(ok ? t('Now they can see each other.', 'עכשיו הם רואים אחד את השני.') : x + y >= 600 ? t('The circles touch. Still no match.', 'המעגלים נוגעים. עדיין אין התאמה.') : t('Too far apart.', 'רחוקים מדי.'),
         ok ? t('Each one is inside the other’s circle. Drop either slider below 600 and the match is gone.', 'כל אחד נמצא בתוך המעגל של השני. הורידו צד אחד מתחת ל־600 וההתאמה תיעלם.')
           : Math.max(x, y) >= 600 ? t('The ' + (x < 600 ? 'bakery' : 'studio') + ' still has to search wider. One side can’t decide for both.', (x < 600 ? 'המאפייה עדיין צריכה' : 'הסטודיו עדיין צריך') + ' לחפש רחוק יותר. צד אחד לא יכול להחליט בשביל שניהם.')
             : t('Try widening just one search. Would you want someone else to choose how far you travel?', 'נסו להרחיב רק מעגל אחד. הייתם רוצים שמישהו אחר יחליט כמה רחוק תיסעו?'));
