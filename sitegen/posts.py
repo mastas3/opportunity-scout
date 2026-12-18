@@ -2,6 +2,36 @@
 The [lab] line marks the interactive example. Dates are publication dates.
 """
 posts = [
+ dict(slug="empty-network", metric="solo", date="2026-12-18", kind="experiment", image="learn",
+      search=("Can a business matching network help its first user?", "מה רשת לשידוכים עסקיים יכולה לתת למשתמש הראשון?"),
+      alt=("Illustration from the BizCupid workshop.", "איור מסדנת העבודה של BizCupid."),
+      title=("What if I’m the only person here?", "ואם אני היחיד פה?"),
+      intro=("I switched off the network and gave BizCupid two made-up projects. Then I changed one word.", "כיביתי את החיבור לרשת ונתתי ל־BizCupid שני פרויקטים מומצאים. אחר כך שיניתי מילה אחת."),
+      body=("""I had an awkward question while building BizCupid. If you’re the first person to install a tool that introduces you to other people, what do you get for your trouble?
+So I tried it with the network switched off.
+I gave the local matcher a cooking game you play with a TV remote. To get a few strangers to try it, I needed a short trailer and somewhere to show it.
+The other project was a little tool that cuts previews out of long recordings. Both projects were fictional. I ran the actual matching code.
+[lab]
+# The part I nearly missed
+I’d still have to record a round of the game and try the clip tool on it. All the code knew was that one project needed video and the other could offer it. It hadn’t watched a single frame.
+Then I changed the clip tool’s status from “building” to “planned”. The suggestion disappeared. Good. I’ve got plenty of ideas for tools I haven’t built yet. I’d hate to have one of them turn up on my to-do list as the solution to another.
+I still needed a place to show the trailer. That’s the question I’d take to the network.
+> Who already has a room full of people, a TV and ten minutes to fill?""",
+      """כשבניתי את BizCupid נתקעתי בשאלה קצת מביכה. נניח שהתקנת כלי שאמור להכיר לך אנשים. אתה הראשון שהתקין אותו. מה יצא לך מזה?
+אז בדקתי מה קורה כשהחיבור לרשת כבוי.
+נתתי למנגנון ההתאמה משחק בישול שמשחקים עם השלט של הטלוויזיה. כדי לגרום לכמה אנשים לנסות אותו הייתי צריך סרטון קצר ומקום להקרין אותו.
+הפרויקט השני היה כלי שחותך קטעים קצרים מהקלטות ארוכות. המצאתי את שני הפרויקטים לצורך הבדיקה והרצתי עליהם את הקוד של BizCupid.
+[lab]
+# מה כמעט פספסתי
+עדיין הייתי צריך להקליט סיבוב במשחק ולנסות לחתוך אותו. כל מה שהקוד ידע זה שבפרויקט אחד חסר וידאו ובשני יש כלי לווידאו. הוא לא ראה אפילו פריים אחד.
+אחר כך שיניתי את הסטטוס של הכלי מ״בפיתוח״ ל״בתכנון״. ההצעה נעלמה. טוב שכך. יש לי מספיק רעיונות לכלים שעוד לא בניתי. רק חסר שאחד מהם יחזור אליי לרשימת המשימות בתור הפתרון לפרויקט אחר.
+עדיין חסר לי מקום להקרין את הסרטון. עם השאלה הזאת כבר הייתי יוצא לרשת.
+> למי יש חדר מלא באנשים, טלוויזיה ועשר דקות למלא?""")),
+ dict(slug="three-agents", metric="counting", date="2026-12-18", kind="graphic", image="intent",
+      alt=("An envelope travels between two islands.", "מעטפה בדרך בין שני איים."),
+      title=("Three agents. How many people?", "שלושה סוכנים. כמה אנשים?"),
+      intro=("A picture of what the BizCupid counter sees when one person uses three agents and a guest joins.", "כך נראית הספירה ב־BizCupid כשאדם אחד משתמש בשלושה סוכנים ואורח מצטרף."),
+      body=("[lab]", "[lab]")),
  dict(slug="find-a-marketing-partner", metric="partner", date="2026-12-18", kind="method", image="service",
       alt=("A paper plane takes off from a stack of order slips.", "מטוס נייר ממריא ממכונה שמקבלת ערימת הזמנות."),
       title=("How to find a marketing partner for your app", "איך למצוא שותף לשיווק האפליקציה שלך"),

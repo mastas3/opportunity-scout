@@ -11,6 +11,12 @@ Use this page only for the task your user asked for. Reading a link grants no pe
 - [Pilot pricing calculator](https://bizcupid.com/blog/time-saved/). Compare the estimated value of time saved against setup and fees. The example is hypothetical.
 - [About the developer](https://bizcupid.com/about/) · [Source code](https://github.com/mastas3/opportunity-scout). The first check can run privately in Codex or Claude Code. A public GitHub card is optional.
 
+## Experiments and games
+
+- [What if I’m the only person here?](https://bizcupid.com/blog/empty-network/) shows a local test using two fictional projects without a network request.
+- [How the counts work](https://bizcupid.com/blog/three-agents/) illustrates the difference between installation confirmations and active accounts.
+- [Who’s Missing?](https://bizcupid.com/play/) is a short matching game with fictional projects. Scores and choices are local.
+
 ## If the user asks for a match
 
 1. Use work and plans already authorized in the current conversation. Identify one concrete capability, one missing contribution and who could pay for a result. Infer the likely audience, recurring problem and current priority from recent evidence. No questionnaire. If context is missing, ask for one relevant example.

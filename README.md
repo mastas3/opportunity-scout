@@ -109,11 +109,19 @@ The public site sends fixed counter increments to Google Cloud Firestore. [The s
 
 Each legacy action counts at most once per page load. Link activations are counted every time, including keyboard, modified and middle clicks but not right clicks. Each one records only a fixed code such as `linkabcdefghijkl`, `lcardb`, `lofferautomation` or `lextrac`, never the address, query, fragment or link text. Opting out turns them off along with everything else, and counting never delays navigation. A prompt copy does not establish installation or payment. Preview traffic, reloads, blocking and synthetic requests can affect totals. [Database rules](analytics/firestore.rules) restrict increments and prohibit anonymous reads. The collector runs only on the production origin.
 
+## Who’s Missing?
+
+[Play in English](https://bizcupid.com/play/) · [למשחק בעברית](https://bizcupid.com/he/play/)
+
+Three fictional projects, three introductions. A good match earns two points, or one after a clue. A challenge link contains a shuffle seed. Copying the challenge includes your score in the text. The counters record a game start, completion or challenge copy at most once per page load. They never record choices, scores or seeds. Sound is optional and the preference stays in this browser.
+
 ## Website and blog
 
 [English blog](https://bizcupid.com/blog/) · [עברית](https://bizcupid.com/he/blog/)
 
 Edit the bilingual entries in `sitegen/posts.py`, the experiments in `sitegen/labs.py` and the gallery in `sitegen/portfolio.py`. Run `python3 -B sitegen/build.py` to refresh the HTML, both RSS feeds, structured data, robots.txt and the canonical sitemap. Keep an English and a Hebrew edition for each page. The /en/ alias points to the English homepage at /. The build also gives every static link a deterministic `data-link` code, derived from the page, area, authored href and how many times that href has already appeared in the same area. It writes the public editorial map `analytics/links.json` (code → page, label, area, sanitized destination and a destination hash). The link coverage workflow rebuilds the site on pull requests and pushes to main and checks the committed HTML and map. Scripts tag dynamic links themselves: public cards get `lcard` plus the issue number in base 26, and map categories get `loffer`/`lneed` plus the catalog key. Any link left untagged falls back to `lextra` plus its position in the page. The homepage files supply the localized footer wording. The 15-second café films are fictional, silent and loaded on demand. The article experiments run locally in the browser. Aggregate analytics include video starts, completions and experiment interactions without answers or calculator values.
+
+The [offline experiment](https://bizcupid.com/blog/empty-network/) can be reproduced with \`python3 -B -m unittest discover -s test -p 'test_empty_network.py'\`. The [counting diagram](https://bizcupid.com/blog/three-agents/) uses selectable text in both languages. Run the same build for new articles. The generator adds them to the site index, next article links, language pairs, feeds, sitemap, link catalog and article metadata. Check the generated files into the same commit.
 
 ## Development
 

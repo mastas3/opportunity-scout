@@ -24,4 +24,5 @@ jobs:
           python3 -B -m unittest discover -s test -p 'test_*link*.py'
           python3 -B -m unittest discover -s test -p 'test_pages.py'
           python3 -B -m unittest discover -s test -p 'test_discovery.py'
-          node --test test/metrics.test.mjs test/*link*.test.mjs
+          python3 -B -m unittest discover -s test -p 'test_empty_network.py'
+          node --test test/game.test.mjs test/metrics.test.mjs test/*link*.test.mjs

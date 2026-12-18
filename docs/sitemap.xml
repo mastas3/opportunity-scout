@@ -10,6 +10,9 @@
     <loc>https://bizcupid.com/blog/</loc>
   </url>
   <url>
+    <loc>https://bizcupid.com/blog/empty-network/</loc>
+  </url>
+  <url>
     <loc>https://bizcupid.com/blog/falafel-remote/</loc>
   </url>
   <url>
@@ -20,6 +23,9 @@
   </url>
   <url>
     <loc>https://bizcupid.com/blog/sound-of-a-cut/</loc>
+  </url>
+  <url>
+    <loc>https://bizcupid.com/blog/three-agents/</loc>
   </url>
   <url>
     <loc>https://bizcupid.com/blog/time-saved/</loc>
@@ -40,6 +46,9 @@
     <loc>https://bizcupid.com/he/blog/</loc>
   </url>
   <url>
+    <loc>https://bizcupid.com/he/blog/empty-network/</loc>
+  </url>
+  <url>
     <loc>https://bizcupid.com/he/blog/falafel-remote/</loc>
   </url>
   <url>
@@ -52,6 +61,9 @@
     <loc>https://bizcupid.com/he/blog/sound-of-a-cut/</loc>
   </url>
   <url>
+    <loc>https://bizcupid.com/he/blog/three-agents/</loc>
+  </url>
+  <url>
     <loc>https://bizcupid.com/he/blog/time-saved/</loc>
   </url>
   <url>
@@ -59,5 +71,11 @@
   </url>
   <url>
     <loc>https://bizcupid.com/he/gap/</loc>
+  </url>
+  <url>
+    <loc>https://bizcupid.com/he/play/</loc>
+  </url>
+  <url>
+    <loc>https://bizcupid.com/play/</loc>
   </url>
 </urlset>

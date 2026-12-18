@@ -42,7 +42,11 @@ def metadata(html, origin):
         page.update({'@type': 'ProfilePage', 'mainEntity': author})
     elif path == '/'+local+'blog/':
         page['@type'] = 'CollectionPage'
-    elif '<article class="story">' in html:
+    elif path == '/'+local+'play/':
+        page['mainEntity'] = {'@type': 'Game', 'name': match(r'<h1>([^<]+)</h1>'),
+                              'inLanguage': lang, 'description': description,
+                              'isAccessibleForFree': True, 'url': canonical}
+    elif '<article class="story' in html:
         page.update({'@type': 'BlogPosting', 'headline': match(r'<h1>([^<]+)</h1>'),
                      'author': author, 'datePublished': match(r'<time datetime="([^"]+)">'),
                      'mainEntityOfPage': canonical})

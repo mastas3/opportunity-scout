@@ -23,6 +23,7 @@ import xml.etree.ElementTree as ET
 
 from discovery import publish_index
 from labs import lab
+from play import play_page
 from portfolio import featured, human_design, more
 from posts import posts
 
@@ -33,7 +34,7 @@ origin = 'https://bizcupid.com/'
 github = 'https://github.com/mastas3/'
 repo = github + 'opportunity-scout/'
 footer_pattern = r'<footer class="studio"(?: id="projects")?>.*?</footer>'
-versions = {'metrics': '5', 'scout': '94', 'orbit': '2'}
+versions = {'metrics': '6', 'scout': '94', 'orbit': '2'}
 landmarks = ('header', 'nav', 'main', 'footer', 'aside', 'article')
 generated = r'\s+data-link="link[a-p]{12}"'
 catalog = {}
@@ -258,6 +259,12 @@ def build(he):
             html = html.replace('<a class="language"',link+'\n      <a class="language"')
         save(page,html)
 
+    play_base = '../../' if he else '../'
+    brand_html = re.sub('href="[^"]+"', 'href="../"', brandmark)
+    brand_html = re.sub('src="[^"]+"', f'src="{play_base}pair.svg"', brand_html)
+    save(docs/locale/'play'/'index.html',
+         play_page(he, footer(source, play_base, '../', lang), brand_html, origin))
+
     def article(post, base, local):
         sections = []
         for line in pick(post['body']).splitlines():
@@ -267,10 +274,14 @@ def build(he):
                 tag = {'# ':'h2','> ':'blockquote'}.get(line[:2], 'p')
                 sections.append('<'+tag+'>'+escape(line if tag=='p' else line[2:])+'</'+tag+'>')
         links = {
+            'solo': [(repo+'blob/main/test/test_empty_network.py',t('Reproduce the three runs','לקוד של שלוש ההרצות')),
+                     (local+'play/',t('Play Who’s Missing?','למשחק מי חסר פה?'))],
+            'counting': [(local+'#community',t('See the live network','לרשת בזמן אמת')),
+                         (repo+'blob/main/docs/scout.js',t('See the counting code','לקוד הספירה'))],
             'partner': [
                 (local+'#start',t('Try BizCupid with your coding agent','לנסות את BizCupid עם סוכן הקוד')),
                 ('../time-saved/',t('Check the price of a pilot','לבדיקת מחיר הפיילוט'))],
-            'ranking': [('../find-a-marketing-partner/',t('Find a marketing partner','איך למצוא שותף לשיווק')), (repo+'blob/main/test/test_context.py',t('Reproduce the test','הקוד של הניסוי'))],
+            'ranking': [(local+'play/',t('Play Who’s Missing?','למשחק מי חסר פה?')), ('../find-a-marketing-partner/',t('Find a marketing partner','איך למצוא שותף לשיווק')), (repo+'blob/main/test/test_context.py',t('Reproduce the test','הקוד של הניסוי'))],
             'remote': [('https://falafel-rush.netlify.app/?tv=1',t('Play Falafel Rush','לשחק בפלאפל בלחץ'))],
             'sound': [(github+'short-film-sfx','Short Film SFX')]+[
               (base+'blog/lab/'+v+'.json', t('Score ','מתכון ')+v.upper()) for v in ('a','b')],
@@ -280,7 +291,7 @@ def build(he):
         links = ''.join(f'<a href="{url}">{label}</a>' for url,label in links[post['metric']])
         return '\n'.join(sections) + f'\n<div class="sources">{links}</div>'
 
-    kinds = {'experiment':t("Experiment","ניסוי"),'method':t("Method","שיטה"),'app':t("App","אפליקציה")}
+    kinds = {'graphic':t("Infographic","אינפוגרפיקה"),'experiment':t("Experiment","ניסוי"),'method':t("Method","שיטה"),'app':t("App","אפליקציה")}
     rss = ET.Element("rss",version="2.0")
     channel = ET.SubElement(rss,"channel")
     for k,v in [('title',title+' · '+brand),('link',origin+locale+'blog/'),('description',intro),('language',lang)]:
@@ -305,11 +316,13 @@ def build(he):
                 ET.SubElement(item,k).text=v
             nxt = posts[i%len(posts)]
             next_title = escape(pick(nxt['title']))
-            content = f'''<article class="story">
+            cover = '' if post['kind']=='graphic' else (
+                f'<img class="print" src="{base}{art}" alt="{escape(pick(post["alt"]))}" width="1120" height="747">')
+            content = f'''<article class="story{'' if cover else ' graphic'}">
   <div class="article-head">
     <div><div class="kicker">{kinds[post["kind"]]} · {byline} · <time datetime="{post["date"]}">{post["date"]}</time></div>
     <h1>{escape(page_title)}</h1></div>
-    <img class="print" src="{base}{art}" alt="{escape(pick(post["alt"]))}" width="1120" height="747">
+{cover}
   </div>
   <div class="prose">
 {article(post,base,local)}
@@ -343,8 +356,8 @@ def build(he):
   <meta property="og:title" content="{escape(page_title)}">
   <meta property="og:image" content="{origin}{art}">
   <meta property="og:url" content="{origin}{route}">
-  <link rel="stylesheet" href="{base}scout.css?v=94">
-  <link rel="stylesheet" href="{base}blog/notes.css?v=1">
+  <link rel="stylesheet" href="{base}scout.css?v=95">
+  <link rel="stylesheet" href="{base}blog/notes.css?v=2">
   <script defer src="{base}metrics.js?v={versions["metrics"]}"></script>
   <script defer src="{base}blog/notes.js?v=2"></script>
 </head>

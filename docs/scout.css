@@ -314,3 +314,6 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
   .orbit-trail{animation:orbit-trail 7s linear 1}
   @keyframes orbit-trail{to{stroke-dashoffset:-1710}}
 }
+
+.film-info .play-link{font-weight:780;color:var(--teal);text-underline-offset:4px}
+.film-info .play-link:hover{color:var(--burnt-ink)}

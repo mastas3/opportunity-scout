@@ -1,8 +1,9 @@
 // Every link activation, plus one increment per summary action per page load. No user ID, session key, raw URL or free text.
 ;(() => {
-  const pages = {'/':'home','/en/':'home','/he/':'home','/gap/':'gap','/he/gap/':'gap','/about/':'about','/he/about/':'about'}
+  const pages = {'/play/':'play','/he/play/':'play','/':'home','/en/':'home','/he/':'home','/gap/':'gap','/he/gap/':'gap','/about/':'about','/he/about/':'about'}
   const notes = {'':'blog','one-label/':'ranking','falafel-remote/':'remote',
-    'sound-of-a-cut/':'sound','two-agents/':'handoff','time-saved/':'pricing','find-a-marketing-partner/':'partner'}
+    'sound-of-a-cut/':'sound','two-agents/':'handoff','time-saved/':'pricing','find-a-marketing-partner/':'partner',
+    'empty-network/':'solo','three-agents/':'counting'}
   for (const [path,code] of Object.entries(notes)) {
     pages['/blog/'+path] = pages['/he/blog/'+path] = code
   }
@@ -59,7 +60,7 @@
     return 'other'
   }
   const prefix = [page,lang,source(),innerWidth < 790 ? 'small' : 'wide'].join('_')
-  const events = new Set('view engaged half end plan build grow setup guest followup invite share card brief resume hello contact start guide about handbook learn intent film playa repo language firstcopy blog explore watch watched falafel sfx village character pardes portrait service graph prophecy fieldnotes radar'.split(' '))
+  const events = new Set('view engaged half end plan build grow setup guest followup invite share card brief resume hello contact start guide about handbook learn intent film playa repo language firstcopy blog explore watch watched falafel sfx village character pardes portrait service graph prophecy fieldnotes radar playstart playfinish challenge'.split(' '))
   const seen = new Set()
   const base = 'projects/bizcupid-metrics-74a6/databases/(default)/documents'
   function count(action) {
