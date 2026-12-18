@@ -1,0 +1,26 @@
+name: Link analytics coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check every published page and link
+        run: |
+          python3 -B sitegen/build.py
+          git diff --exit-code --stat -- docs analytics/links.json
+          test -z "$(git ls-files --others --exclude-standard -- docs analytics/links.json)"
+          python3 -B -m unittest discover -s test -p 'test_*link*.py'
+          python3 -B -m unittest discover -s test -p 'test_pages.py'
+          node --test test/metrics.test.mjs test/*link*.test.mjs

@@ -75,6 +75,8 @@
         put(paths,'path',{d,stroke:'#fff9dd','stroke-width':4,'stroke-dasharray':'8 44',class:'pulse'})
         put(nodes,'circle',{cx:fromX,cy:fromY,r:8,fill:color,stroke:ink,'stroke-width':3})
         const group = put(nodes,'a',{transform:'translate('+x+' '+y+')',href:'#public-board',class:'skill-orbit'})
+        if (Object.hasOwn(catalog,category) && /^[a-z]{1,24}$/.test(category))
+          group.setAttribute('data-link',(i?'lneed':'loffer')+category)
         group.addEventListener('click',event => {
           event.preventDefault()
           const panel = document.getElementById('public-board')

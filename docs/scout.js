@@ -110,6 +110,11 @@ function showCards(catalog, cards) {
     const row = document.createElement('div')
     const link = document.createElement('a')
     link.href = issues+id
+    if (Number.isSafeInteger(id) && id > 0 && id < 1e9) {
+      let tag = '', n = id
+      do { tag = String.fromCharCode(97 + n % 26) + tag; n = Math.floor(n / 26) } while (n > 0)
+      link.setAttribute('data-link','lcard'+tag)
+    }
     const labels=[]
     if (card.offer) labels.push(localize('מציעים ','Offering ')+catalog[card.offer][he?1:0])
     if (card.need) labels.push(localize('מחפשים ','Seeking ')+catalog[card.need][he?1:0])

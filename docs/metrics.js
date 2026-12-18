@@ -1,4 +1,4 @@
-// One increment per action per page load. No user ID, session key, raw URL or free text.
+// Every link activation, plus one increment per summary action per page load. No user ID, session key, raw URL or free text.
 ;(() => {
   const pages = {'/':'home','/en/':'home','/he/':'home','/gap/':'gap','/he/gap/':'gap','/about/':'about','/he/about/':'about'}
   const notes = {'':'blog','one-label/':'ranking','falafel-remote/':'remote',
@@ -6,9 +6,11 @@
   for (const [path,code] of Object.entries(notes)) {
     pages['/blog/'+path] = pages['/he/blog/'+path] = code
   }
-  const page = pages[location.pathname]
+  // Unknown/new pages use the fixed code 'otherpage' for link activations only; legacy counters stay off there.
+  const known = pages[location.pathname.replace(/\/index\.html$/,'/')]
+  const page = known || 'otherpage'
   const lang = document.documentElement.lang
-  if (!page || location.origin !== 'https://bizcupid.com' || !['en','he'].includes(lang)) return
+  if (location.origin !== 'https://bizcupid.com' || !['en','he'].includes(lang)) return
   const status = document.getElementById('counts-choice')
   const off = navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1'
   const key = 'bizcupid-counts-off'
@@ -57,9 +59,13 @@
   const seen = new Set()
   const base = 'projects/bizcupid-metrics-74a6/databases/(default)/documents'
   function count(action) {
-    if (!enabled || !events.has(action) || seen.has(action)) return
+    if (!known || !enabled || !events.has(action) || seen.has(action)) return
     try { if (localStorage.getItem(key)) return } catch { return }
     seen.add(action)
+    send(action)
+    if (['guest','setup'].includes(action)) count('firstcopy')
+  }
+  function send(action) {
     const now = new Date()
     const day = [now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate()].join('-')
     const document = base + '/days/' + day + '/counts/' + prefix + '_' + action
@@ -68,9 +74,32 @@
       method:'POST', body:JSON.stringify({writes:[{transform}]}), keepalive:true,
       credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
     }).catch(() => {})
-    if (['guest','setup'].includes(action)) count('firstcopy')
   }
   window.bizCount = count
+  // Per-link activations: every activation counts (not once per page). The tag is a fixed
+  // data-link code or the link's DOM ordinal; nothing is read from href, text or the URL.
+  const linkTag = /^(link[a-p]{12}|lcard[a-z]{1,8}|l(?:offer|need)[a-z]{1,24}|lextra[a-z]{1,6})$/
+  const xlink = 'http://www.w3.org/1999/xlink'
+  const hasHref = el => el.hasAttribute('href') || !!el.hasAttributeNS?.(xlink,'href')
+  const base26 = n => { let s = ''; do { s = String.fromCharCode(97 + n % 26) + s; n = Math.floor(n / 26) } while (n > 0); return s }
+  function countLink(e) {
+    try {
+      if (e.type === 'click' ? e.button !== 0 : e.button !== 1) return
+      if (!enabled) return
+      try { if (localStorage.getItem(key)) return } catch { return }
+      const link = typeof e.target?.closest === 'function' ? e.target.closest('a, area') : null
+      if (!link || !hasHref(link)) return
+      let action = link.getAttribute('data-link')
+      if (!action || !linkTag.test(action)) {
+        const ordinal = Array.prototype.filter.call(document.querySelectorAll('a, area'),hasHref).indexOf(link)
+        if (ordinal < 0 || ordinal > 26 ** 6 - 1) return
+        action = 'lextra' + base26(ordinal)
+      }
+      if (linkTag.test(action)) send(action)
+    } catch {}
+  }
+  document.addEventListener('click',countLink,{capture:true,passive:true})
+  document.addEventListener('auxclick',countLink,{capture:true,passive:true})
   const visit = () => {
     if (document.visibilityState !== 'visible') return
     count('view')

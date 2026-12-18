@@ -1,23 +1,194 @@
-"""Rebuild the public blog, feeds and shared gallery with Python 3.9+."""
+"""Rebuild the public blog, feeds and shared gallery with Python 3.9+.
+
+Every saved HTML page also gets a stable data-link="link" + 12 letters [a-p]
+on each <a>/<area> with an href (generated link codes are recomputed on every
+build). The data-link attribute is reserved for the generator.
+The code is sha256("{page}|{area}|{href}|{occurrence}") truncated to 12 hex digits and mapped 0-9a-f -> a-p, where page is the public directory
+path ('/', '/he/gap/', ...), area is the innermost enclosing header, nav,
+main, footer, aside or article ('body' if none), href is the attribute value
+as authored and occurrence counts earlier links with the same page, area and
+href. analytics/links.json maps each code to editorial metadata only:
+{"area", "destination", "label", "page", "target"}. destination drops queries,
+userinfo and non-route fragments. The target hash distinguishes different
+editorial destinations even when they share a sanitized display address.
+"""
+from hashlib import sha256
 from html import escape
+from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
+from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from labs import lab
 from portfolio import featured, human_design, more
 from posts import posts
 
-docs = Path(__file__).resolve().parents[1] / 'docs'
+root_dir = Path(__file__).resolve().parents[1]
+docs = root_dir / 'docs'
+links_file = root_dir / 'analytics' / 'links.json'
 origin = 'https://bizcupid.com/'
 github = 'https://github.com/mastas3/'
 repo = github + 'opportunity-scout/'
 footer_pattern = r'<footer class="studio"(?: id="projects")?>.*?</footer>'
+versions = {'metrics': '4', 'scout': '94', 'orbit': '2'}
+landmarks = ('header', 'nav', 'main', 'footer', 'aside', 'article')
+generated = r'\s+data-link="link[a-p]{12}"'
+catalog = {}
+
+
+def link_action(page, area, href, occurrence):
+    digest = sha256(f'{page}|{area}|{href}|{occurrence}'.encode('utf-8')).hexdigest()[:12]
+    return 'link' + digest.translate(str.maketrans('0123456789abcdef', 'abcdefghijklmnop'))
+
+
+def public_path(path):
+    rel = path.relative_to(docs).as_posix()
+    if rel == 'index.html' or rel.endswith('/index.html'):
+        rel = rel[:-len('index.html')]
+    return '/' + rel
+
+
+def destination(href, page):
+    try:
+        parts = urlsplit(urljoin(origin.rstrip('/') + page, href.strip()))
+        port = parts.port
+    except ValueError:
+        return ''
+    if parts.scheme not in ('http', 'https'):
+        return parts.scheme + ':' if parts.scheme else ''
+    host = (parts.hostname or '') + (f':{port}' if port else '')
+    fragment = '#' + parts.fragment if re.fullmatch(r'/?[A-Za-z][\w-]*', parts.fragment) else ''
+    target = parts.path or '/'
+    if host != urlsplit(origin).hostname:
+        target = f'{parts.scheme}://{host}{target}'
+    return target + fragment
+
+
+class LinkTagger(HTMLParser):
+    """Find public links, insert missing data-link codes, keep other bytes."""
+
+    def __init__(self, markup, page):
+        super().__init__(convert_charrefs=True)
+        self.markup, self.page = markup, page
+        self.starts = [0] + [m.end() for m in re.finditer('\n', markup)]
+        self.stack, self.seen, self.inserts, self.links = [], {}, [], []
+        self.current, self.inert = None, 0
+        self.feed(markup)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.start(tag, attrs, True)
+
+    def handle_startendtag(self, tag, attrs):
+        self.start(tag, attrs, False)
+
+    def start(self, tag, attrs, opens):
+        values = dict(attrs)
+        if opens and tag in landmarks:
+            self.stack.append(tag)
+        if tag == 'img' and self.current and values.get('alt'):
+            self.current['alt'].append(values['alt'])
+        if opens and tag in ('textarea', 'template'):
+            self.inert += 1
+        if tag not in ('a', 'area') or values.get('href') is None or self.inert:
+            return
+        href = values['href']
+        area = self.stack[-1] if self.stack else 'body'
+        occurrence = self.seen.get((area, href), 0)
+        self.seen[(area, href)] = occurrence + 1
+        if 'data-link' in values:
+            raise ValueError(f'reserved data-link attribute on {self.page}. Remove it and rebuild.')
+        action = link_action(self.page, area, href, occurrence)
+        raw = self.get_starttag_text()
+        line, column = self.getpos()
+        offset = self.starts[line - 1] + column
+        if self.markup[offset:offset + len(raw)] != raw:
+            raise ValueError(f'cannot locate link markup on {self.page}: {raw}')
+        end = offset + len(raw) - (2 if not opens and raw.endswith('/>') else 1)
+        self.inserts.append((end, f' data-link="{action}"'))
+        link = {'action': action, 'area': area, 'href': href, 'text': [], 'alt': [],
+                'names': [values.get('aria-label'), values.get('title')]}
+        self.links.append(link)
+        if opens and tag == 'a':
+            self.current = link
+
+    def handle_endtag(self, tag):
+        if tag == 'a':
+            self.current = None
+        if tag in ('textarea', 'template') and self.inert:
+            self.inert -= 1
+        if tag in self.stack:
+            del self.stack[len(self.stack) - 1 - self.stack[::-1].index(tag):]
+
+    def handle_data(self, data):
+        if self.current:
+            self.current['text'].append(data)
+
+    def output(self):
+        html = self.markup
+        for end, attribute in sorted(self.inserts, reverse=True):
+            html = html[:end] + attribute + html[end:]
+        return html
+
+
+def link_label(link):
+    aria, title = link['names']
+    for name in (aria, ' '.join(link['text']), title, ' '.join(link['alt'])):
+        name = ' '.join((name or '').split())
+        if name:
+            return name[:80].rstrip()
+    return ''
+
+
+def finish(html, path):
+    page = public_path(path)
+    # Drop generator-owned codes so every build recomputes them (idempotent, never stale).
+    html = re.sub(generated, '', html)
+    html = re.sub(r'(src="[^"]*?\b(scout|orbit)\.js\?v=)\d+',
+                  lambda m: m.group(1) + versions[m.group(2)], html)
+    # One tracker even for standalone pages added outside the blog templates.
+    loader = r"""<script\b[^>]*\bsrc=["'](?:[./]*)metrics\.js(?:\?v=\d+)?["'][^>]*>\s*</script>"""
+    script = f'<script defer src="{"../" * (page.count("/") - 1)}metrics.js?v={versions["metrics"]}"></script>'
+    html, count = re.subn(loader, script, html, flags=re.I)
+    if count > 1:
+        raise ValueError(f'duplicate metrics script on {page}')
+    if count == 0:
+        closing = re.search(r'</head\s*>|</body\s*>', html, re.I)
+        pos = closing.start() if closing else len(html)
+        html = html[:pos] + '  ' + script + '\n' + html[pos:]
+    tagger = LinkTagger(html, page)
+    used = set()
+    for link in tagger.links:
+        action = link['action']
+        if action in used:
+            raise ValueError(f'duplicate data-link {action} on {page}')
+        used.add(action)
+        absolute = urljoin(origin.rstrip('/') + page, link['href'].strip())
+        target = sha256(absolute.encode('utf-8')).hexdigest()[:16]
+        entry = {'target': target, 'area': link['area'], 'destination': destination(link['href'], page),
+                 'label': link_label(link), 'page': page}
+        if catalog.setdefault(action, entry) != entry:
+            raise ValueError(f'data-link collision {action}: {catalog[action]} vs {entry}')
+    return tagger.output()
 
 
 def save(path, body):
     path.parent.mkdir(exist_ok=True, parents=True)
     path.write_text(body.rstrip() + '\n', encoding="utf-8")
+
+
+def save_links():
+    catalog.clear()
+    for path in sorted(docs.rglob('*.html')):
+        html = path.read_text(encoding='utf-8')
+        tagged = finish(html, path)
+        if tagged != html:
+            path.write_text(tagged, encoding='utf-8')
+    links_file.parent.mkdir(exist_ok=True, parents=True)
+    text = json.dumps(catalog, ensure_ascii=False, indent=2, sort_keys=True)
+    links_file.write_text(text + '\n', encoding='utf-8')
 
 
 def footer(source, base, local, lang):
@@ -73,8 +244,8 @@ def build(he):
     title = t("Things I tried","דברים שניסיתי")
     intro = t("Small experiments with agents, games and film.","ניסויים קטנים עם סוכנים, משחקים וקולנוע.")
     root = (docs / locale / "index.html").read_text()
-    source = re.search(footer_pattern, root, re.S).group()
-    brandmark = re.search('<a class="brand".*?</a>',root).group()
+    source = re.sub(generated, '', re.search(footer_pattern, root, re.S).group())
+    brandmark = re.sub(generated, '', re.search('<a class="brand".*?</a>',root).group())
     for route in [locale, locale+'gap/', locale+'about/'] + ([] if he else ['en/']):
         base = '../'*route.count('/')
         local = base+locale
@@ -168,7 +339,7 @@ def build(he):
   <meta property="og:url" content="{origin}{route}">
   <link rel="stylesheet" href="{base}scout.css?v=94">
   <link rel="stylesheet" href="{base}blog/notes.css?v=1">
-  <script defer src="{base}metrics.js?v=3"></script>
+  <script defer src="{base}metrics.js?v={versions["metrics"]}"></script>
   <script defer src="{base}blog/notes.js?v=1"></script>
 </head>
 <body>
@@ -188,3 +359,4 @@ def build(he):
 if __name__ == '__main__':
     build(False)
     build(True)
+    save_links()
