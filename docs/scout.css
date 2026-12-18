@@ -188,7 +188,7 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
   .intro summary{font-size:14px}
 }
 
-/* Four small prints from the studio */
+/* Studio portfolio */
 .studio{display:block;background:var(--teal-deep);color:#fff6dc;padding:clamp(26px,4vw,56px) 0 20px;margin-top:8px}
 .studio a,.studio .work,.studio .guide{color:inherit}
 .studio a:hover,.studio .work:hover,.studio .guide:hover,.studio summary:hover{color:#ffbf80}
@@ -205,8 +205,17 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
 .prints a:is(:hover,:focus-visible) img{transform:translateY(-4px)}
 .prints strong{display:flex;align-items:baseline;gap:6px;justify-content:space-between;font-size:clamp(16px,1.44vw,21px);line-height:1.18;margin-top:14px}
 .prints strong::after{content:"↗";font:1em/1 var(--body);color:#ffb57e;transform:scaleX(var(--dx))}
-.prints small{display:block;margin-top:6px;font-size:1em;color:#cfdfd8;line-height:1.38;text-wrap:pretty}
-.studio-end{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;border-top:1px solid #648587;margin-top:32px;padding-top:14px;color:#dae7de;font-size:.94em}
+.hd-collection{margin-top:clamp(24px,3vw,38px)}
+.hd-collection h3{display:flex;align-items:center;gap:16px;font:550 clamp(21px,2vw,28px)/1.2 var(--headline);margin-bottom:16px}
+.hd-collection h3::after{content:"";height:1px;background:#648587;flex:1}
+.compact a{display:flex;align-items:center;gap:12px}
+.compact img{width:clamp(56px,5.7vw,80px);aspect-ratio:1;flex:none;border-radius:50%}
+.compact strong{margin:0;font-size:clamp(16px,1.25vw,19px);justify-content:flex-start}
+.workshop{border-block-start:1px solid #648587;margin-top:26px;padding-top:6px}
+.workshop summary{width:100%;justify-content:space-between;text-decoration:none;font-size:1.04em;color:#ffbf88}
+.workshop summary::after{margin-inline-end:5px}
+.workshop .prints{padding-block:12px}
+.studio-end{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;border-top:1px solid #648587;margin-top:6px;padding-top:14px;color:#dae7de;font-size:.94em}
 .studio-end p{margin-inline-end:auto}
 .studio-end details{flex-basis:100%;max-width:76ch}
 .studio-end summary{font-weight:600;text-decoration:underline}
@@ -227,9 +236,14 @@ noscript{display:block;color:var(--muted);font-size:.9em;margin-top:10px}
 @media(max-width:500px){
   .studio .footer-links{gap:0 15px}
   .studio .work{font-size:1em;padding:6px 14px;gap:6px}
-  .prints strong{margin-top:10px}
+  .prints:not(.compact) strong{margin-top:10px}
+  .compact a{gap:8px}
+  .compact img{width:clamp(35px,11vw,48px)}
+  .compact strong{font-size:15px}
+  .hd-collection h3{margin-bottom:12px}
+  .hd-collection .compact{row-gap:12px}
+  .workshop{margin-top:18px}
   .prints strong::after{display:none}
-  .prints small{font-size:.95em}
 }
 @media(prefers-reduced-motion:reduce){.prints img{transition:none}.prints a:is(:hover,:focus-visible) img{transform:none}}
 

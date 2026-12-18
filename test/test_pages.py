@@ -31,6 +31,22 @@ class Links(HTMLParser):
 class PageTests(unittest.TestCase):
     def test_local_links_and_unique_ids(self):
         for page in DOCS.rglob('index.html'):
+            markup = page.read_text(encoding='utf8')
+            footer = markup.split('<footer class="studio" id="projects">')[1].split('</footer>')[0]
+            visible, extra = footer.split('<details class="workshop">')
+            self.assertEqual(visible.count('loading="lazy"'), 8)
+            self.assertEqual(extra.count('loading="lazy"'), 7)
+            he = page.relative_to(DOCS).parts[0] == 'he'
+            locale = 'he' if he else 'en'
+            for url in [
+                'https://pardes.studio/', 'https://pardes.studio/#/portrait',
+                'https://bodygraph-taupe.vercel.app/', 'https://2027prophecy.com/',
+                'https://2027prophecy.com/radar/',
+                'https://hd20270215.netlify.app/' + ('he/' if he else ''),
+                f'https://stasmaksin.netlify.app/{locale}/',
+                f'https://stasmaksin.netlify.app/{locale}/learn/',
+            ]:
+                self.assertIn(f'href="{url}"', visible, page)
             links = Links(page)
             self.assertEqual(len(links.ids), len(set(links.ids)), page)
             for link in links.refs:
@@ -59,7 +75,6 @@ class PageTests(unittest.TestCase):
                 self.assertIn('class="lab"', page)
                 self.assertIn('media-src \'self\'', page)
                 self.assertEqual(page.count('id="counts-toggle"'), 1)
-                self.assertEqual(page.count('loading="lazy"'), 8)
                 self.assertNotIn('autoplay', page)
 
     def test_generated_files_are_current(self):

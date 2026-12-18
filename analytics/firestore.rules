@@ -7,7 +7,7 @@ service cloud.firestore {
     match /days/{day}/counts/{bucket} {
       function valid() {
         return day == today()
-          && bucket.matches('^(home|gap|about|blog|ranking|remote|sound|handoff|pricing)_(en|he)_(direct|facebook|github|search|social|invite|internal|other)_(small|wide)_(view|engaged|half|end|plan|build|grow|setup|guest|followup|invite|share|card|brief|resume|hello|contact|start|guide|about|handbook|learn|intent|film|playa|repo|language|firstcopy|blog|explore|watch|watched|falafel|sfx|village|character)$')
+          && bucket.matches('^(home|gap|about|blog|ranking|remote|sound|handoff|pricing)_(en|he)_(direct|facebook|github|search|social|invite|internal|other)_(small|wide)_(view|engaged|half|end|plan|build|grow|setup|guest|followup|invite|share|card|brief|resume|hello|contact|start|guide|about|handbook|learn|intent|film|playa|repo|language|firstcopy|blog|explore|watch|watched|falafel|sfx|village|character|pardes|portrait|service|graph|prophecy|fieldnotes|radar)$')
           && request.resource.data.keys().hasOnly(['n'])
           && request.resource.data.n is int;
       }

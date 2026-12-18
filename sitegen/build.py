@@ -5,14 +5,14 @@ import re
 import xml.etree.ElementTree as ET
 
 from labs import lab
-from portfolio import projects
+from portfolio import featured, human_design, more
 from posts import posts
 
 docs = Path(__file__).resolve().parents[1] / 'docs'
 origin = 'https://bizcupid.com/'
 github = 'https://github.com/mastas3/'
 repo = github + 'opportunity-scout/'
-footer_pattern = r'<footer class="studio">.*?</footer>'
+footer_pattern = r'<footer class="studio"(?: id="projects")?>.*?</footer>'
 
 
 def save(path, body):
@@ -26,15 +26,38 @@ def footer(source, base, local, lang):
     tail = source.split('<div class="studio-end">')[1]
     for name, target in [('who', 'about/'), ('guide', 'gap/#gap'), ('work', 'gap/#start')]:
         head = re.sub('(<a class="'+name+'"[^>]+href=")[^"]+', r'\g<1>'+local+target, head)
-    links = []
-    for key, url, title, rtl, caption, rtlcaption in projects:
-        label = rtl if h else title
-        hint = rtlcaption if h else caption
-        links.append(f'''        <a data-count="{key}" href="{url.format(lang=lang)}" title="{escape(hint)}">
-          <img loading="lazy" src="{base}more/{key}.webp" width="640" height="427" alt="">
+    head = head.replace('<footer class="studio">', '<footer class="studio" id="projects">')
+
+    def prints(items, width=640, height=427):
+        links = []
+        for key, url, title, rtl, caption, rtlcaption in items:
+            label = rtl if h else title
+            hint = rtlcaption if h else caption
+            target = url.format(lang=lang, locale='he/' if h else '')
+            links.append(f'''        <a data-count="{key}" href="{escape(target)}" title="{escape(hint)}">
+          <img loading="lazy" decoding="async" src="{base}more/{key}.webp" width="{width}" height="{height}" alt="">
           <strong><bdi>{escape(label)}</bdi></strong>
         </a>''')
-    return head+'<div class="prints">\n'+'\n'.join(links)+'\n      </div>\n      <div class="studio-end">'+tail
+        return '\n'.join(links)
+
+    hd_title = 'עיצוב אנושי' if h else 'Human Design'
+    summary = 'כלים ליוצרים ומשחקים' if h else 'Creative tools and games'
+    return head + f'''<div class="prints">
+{prints(featured)}
+      </div>
+      <section class="hd-collection" aria-labelledby="hd-title">
+        <h3 id="hd-title">{hd_title}</h3>
+        <div class="prints compact">
+{prints(human_design, 256, 171)}
+        </div>
+      </section>
+      <details class="workshop">
+        <summary>{summary}</summary>
+        <div class="prints">
+{prints(more)}
+        </div>
+      </details>
+      <div class="studio-end">''' + tail
 
 
 def build(he):
@@ -143,9 +166,9 @@ def build(he):
   <meta property="og:title" content="{escape(page_title)}">
   <meta property="og:image" content="{origin}{art}">
   <meta property="og:url" content="{origin}{route}">
-  <link rel="stylesheet" href="{base}scout.css?v=93">
+  <link rel="stylesheet" href="{base}scout.css?v=94">
   <link rel="stylesheet" href="{base}blog/notes.css?v=1">
-  <script defer src="{base}metrics.js?v=2"></script>
+  <script defer src="{base}metrics.js?v=3"></script>
   <script defer src="{base}blog/notes.js?v=1"></script>
 </head>
 <body>

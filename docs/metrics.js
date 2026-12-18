@@ -53,7 +53,7 @@
     return 'other'
   }
   const prefix = [page,lang,source(),innerWidth < 790 ? 'small' : 'wide'].join('_')
-  const events = new Set('view engaged half end plan build grow setup guest followup invite share card brief resume hello contact start guide about handbook learn intent film playa repo language firstcopy blog explore watch watched falafel sfx village character'.split(' '))
+  const events = new Set('view engaged half end plan build grow setup guest followup invite share card brief resume hello contact start guide about handbook learn intent film playa repo language firstcopy blog explore watch watched falafel sfx village character pardes portrait service graph prophecy fieldnotes radar'.split(' '))
   const seen = new Set()
   const base = 'projects/bizcupid-metrics-74a6/databases/(default)/documents'
   function count(action) {

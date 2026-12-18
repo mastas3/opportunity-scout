@@ -47,7 +47,7 @@ test('every entry has the same localized gallery and privacy control',()=>{
     const about=html.match(/class="who" data-count="about" href="([^"]+)"/)[1]
     assert.equal(new URL(about,'https://bizcupid.com/'+page).pathname,page.startsWith('he/')?'/he/about/':'/about/')
     assert.equal(html.match(/id="counts-toggle"/g).length,1)
-    for(const item of ['learn','film','intent','playa','falafel','sfx','village','character']){
+    for(const item of ['learn','film','intent','playa','falafel','sfx','village','character','pardes','portrait','service','graph','prophecy','fieldnotes','radar']){
       assert.ok(html.includes('more/'+item+'.webp'))
       assert.ok(readFileSync(new URL('../docs/more/'+item+'.webp',import.meta.url)).length>0)
     }
@@ -67,4 +67,20 @@ test('article views use fixed codes and do not expose lab input or search terms'
   }
   const unknown = visit({location:new URL('https://bizcupid.com/he/blog/private/')})
   assert.equal(unknown.calls.length,0)
+})
+
+test('featured products and the Human Design row use anonymous, allowlisted click counters',()=>{
+  const {calls,count} = visit()
+  const rules=read('analytics/firestore.rules')
+  const keys=['pardes','portrait','service','graph','prophecy','fieldnotes','radar']
+  for (const key of keys){
+    count(key)
+    count(key)
+    assert.ok(rules.includes('|'+key+'|') || rules.includes('|'+key+')'))
+  }
+  assert.equal(calls.length,keys.length+1)
+  assert.doesNotMatch(JSON.stringify(calls),/pardes\.studio|#\/portrait|2027prophecy|netlify|\.vercel/)
+  for (const [idx,key] of keys.entries()) {
+    assert.ok(JSON.parse(calls[idx+1].init.body).writes[0].transform.document.endsWith('_'+key))
+  }
 })
