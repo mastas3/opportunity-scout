@@ -85,6 +85,93 @@ test('featured products and the Human Design row use anonymous, allowlisted clic
   }
 })
 
+const labs = {'who-connects-us':'bridge','600-metres':'radius','did-the-agent-forget':'memory','accidental-invention':'invent'}
+const page = (lang,referrer='') => ({documentElement:{lang},referrer,visibilityState:'visible',
+  getElementById(){},addEventListener(){},removeEventListener(){}})
+const buckets = calls => calls.map(c=>JSON.parse(c.init.body).writes[0].transform.document.split('/').pop())
+const pageRule = () => {
+  const found = [...read('analytics/firestore.rules').matchAll(/\.matches\('([^']+)'\)/g)].map(m=>new RegExp(m[1]))
+  assert.equal(found.length,2)
+  return found
+}
+
+test('lab views and shares use fixed page codes in both languages without leaking slug, query or pair',()=>{
+  for (const [slug,code] of Object.entries(labs)) {
+    for (const lang of ['en','he']) {
+      for (const tail of ['','index.html']) {
+        const prefix = lang==='he' ? '/he' : ''
+        const {calls,count} = visit({innerWidth:1280,document:page(lang),
+          location:new URL('https://bizcupid.com'+prefix+'/blog/'+slug+'/'+tail+'?q=PRIVATE&utm_medium=SECRET#pair=moon.dog')})
+        count('share')
+        count('share')
+        count('moon')
+        count('pair')
+        assert.deepEqual(buckets(calls),['view','share'].map(e=>code+'_'+lang+'_direct_wide_'+e),slug+lang+tail)
+        assert.doesNotMatch(JSON.stringify(calls),/PRIVATE|SECRET|moon|dog|pair|blog|metres|forget|connects|accidental/)
+        for (const {url,init} of calls) {
+          assert.equal(url,'https://firestore.googleapis.com/v1/projects/bizcupid-metrics-74a6/databases/(default)/documents:commit')
+          assert.equal(init.credentials,'omit')
+          assert.equal(init.referrerPolicy,'no-referrer')
+          assert.equal(init.redirect,'error')
+          assert.deepEqual(Object.keys(JSON.parse(init.body).writes[0].transform),['document','fieldTransforms'])
+        }
+      }
+    }
+  }
+})
+
+test('shared invent pairs arrive as ordinary visits and never as an invite source',()=>{
+  const {calls} = visit({document:page('en','https://www.facebook.com/PRIVATE'),
+    location:new URL('https://bizcupid.com/blog/accidental-invention/#pair=nurses.kitchens')})
+  assert.deepEqual(buckets(calls),['invent_en_facebook_small_view'])
+  assert.doesNotMatch(JSON.stringify(calls),/nurses|kitchens|PRIVATE/)
+})
+
+test('near miss lab paths and other origins send no counters',()=>{
+  for (const href of ['https://bizcupid.com/blog/who-connects-us','https://bizcupid.com/en/blog/600-metres/',
+    'https://bizcupid.com/blog/did-the-agent-forget/extra/','https://bizcupid.com/he/blog/Accidental-Invention/',
+    'https://bizcupid.com/blog/accidental-invention.html','https://bizcupid.com/blog/600-metres/x/index.html',
+    'https://www.bizcupid.com/blog/who-connects-us/','http://bizcupid.com/blog/600-metres/']) {
+    const {calls,count} = visit({document:page('en'),location:new URL(href)})
+    count?.('share')
+    assert.equal(calls.length,0,href)
+  }
+})
+
+test('lab privacy preferences suppress views and shares',()=>{
+  for (const opts of [{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{navigator:{webdriver:true}},
+    {window:{doNotTrack:'1'}},{localStorage:{getItem(){return '1'}}},{localStorage:{getItem(){throw Error()}}}]) {
+    const {calls,count} = visit({document:page('he'),location:new URL('https://bizcupid.com/he/blog/600-metres/'),...opts})
+    count?.('share')
+    assert.equal(calls.length,0,JSON.stringify(opts))
+  }
+})
+
+test('rules accept lab page codes with the unchanged event list only',()=>{
+  const [links,pages] = pageRule()
+  const src = read('docs/metrics.js')
+  const events = src.match(/const events = new Set\('([a-z ]+)'\.split/)[1].split(' ')
+  assert.equal(events.length,46)
+  const ruleEvents = pages.source.split(')_(')[4].replace(/\)\$$/,'').split('|').filter(x=>/^[a-z]+$/.test(x))
+  assert.deepEqual([...ruleEvents].sort(),[...events].sort())
+  for (const code of Object.values(labs)) {
+    assert.ok(!events.includes(code))
+    for (const lang of ['en','he']) {
+      for (const action of ['view','share','engaged','half','end','lextraa','linkabcdefghijkl']) {
+        assert.ok(pages.test(code+'_'+lang+'_invite_small_'+action),code+action)
+      }
+      for (const bad of ['pair','moon','nurses','view_x','SECRET','']) {
+        assert.ok(!pages.test(code+'_'+lang+'_direct_wide_'+bad),code+bad)
+        assert.ok(!links.test(code+'_'+lang+'_direct_wide_'+bad),code+bad)
+      }
+      assert.ok(!pages.test(code+'x_'+lang+'_direct_wide_view'))
+      assert.ok(!pages.test(code+'_fr_direct_wide_view'))
+    }
+  }
+  for (const code of ['inventx','bridges','who-connects-us','600-metres']) assert.ok(!pages.test(code+'_en_direct_wide_view'),code)
+  for (const [slug,code] of Object.entries(labs)) assert.ok(src.includes("'"+slug+"/':'"+code+"'"),slug)
+})
+
 test('guide visits distinguish Reddit, search and AI referrals using fixed codes only',()=>{
   const url='https://bizcupid.com/blog/find-a-marketing-partner/'
   for(const [tag,referrer,expected] of [

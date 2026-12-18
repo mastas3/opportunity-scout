@@ -3,7 +3,8 @@
   const pages = {'/play/':'play','/he/play/':'play','/':'home','/en/':'home','/he/':'home','/gap/':'gap','/he/gap/':'gap','/about/':'about','/he/about/':'about'}
   const notes = {'':'blog','one-label/':'ranking','falafel-remote/':'remote',
     'sound-of-a-cut/':'sound','two-agents/':'handoff','time-saved/':'pricing','find-a-marketing-partner/':'partner',
-    'empty-network/':'solo','three-agents/':'counting'}
+    'empty-network/':'solo','three-agents/':'counting',
+    'who-connects-us/':'bridge','600-metres/':'radius','did-the-agent-forget/':'memory','accidental-invention/':'invent'}
   for (const [path,code] of Object.entries(notes)) {
     pages['/blog/'+path] = pages['/he/blog/'+path] = code
   }

@@ -13,6 +13,13 @@
     "page": "/he/blog/falafel-remote/",
     "target": "2b79b3bf1d9fa407"
   },
+  "linkaaknlnlanlfd": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/he/blog/600-metres/",
+    "target": "962619abd387ce03"
+  },
   "linkaanepgiopban": {
     "area": "main",
     "destination": "/he/blog/find-a-marketing-partner/",
@@ -48,6 +55,13 @@
     "page": "/about/",
     "target": "cdbf446107cd55a3"
   },
+  "linkabkpdpjmflji": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/blog/600-metres/",
+    "target": "ff6be41109efa072"
+  },
   "linkablablkhhpee": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/",
@@ -76,12 +90,33 @@
     "page": "/blog/two-agents/",
     "target": "ed225fa46b35a99f"
   },
+  "linkacigpicmhogk": {
+    "area": "nav",
+    "destination": "/blog/did-the-agent-forget/",
+    "label": "03 Memory",
+    "page": "/blog/accidental-invention/",
+    "target": "1ed15e6948fb5991"
+  },
   "linkacpmndfcggal": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/",
     "label": "Field Notes",
     "page": "/blog/sound-of-a-cut/",
     "target": "011990acc298db25"
+  },
+  "linkadelpolcmimp": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "cdbf446107cd55a3"
+  },
+  "linkadgbnhpcbgcn": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/he/blog/who-connects-us/",
+    "target": "ff6be41109efa072"
   },
   "linkadifjgcmdbbl": {
     "area": "article",
@@ -96,6 +131,13 @@
     "label": "סטס",
     "page": "/he/blog/find-a-marketing-partner/",
     "target": "ef8b17ff6a148af2"
+  },
+  "linkadlfhpemddbb": {
+    "area": "nav",
+    "destination": "/he/blog/600-metres/",
+    "label": "הניסוי הבא 600 מטר ביניהם. למה אין התאמה?",
+    "page": "/he/blog/who-connects-us/",
+    "target": "9e8fa1485a1756fd"
   },
   "linkadnokdhbmobn": {
     "area": "footer",
@@ -118,12 +160,26 @@
     "page": "/he/blog/find-a-marketing-partner/",
     "target": "3fa7e45d24220bb6"
   },
+  "linkaeabpbjabdna": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/blog/600-metres/",
+    "target": "962619abd387ce03"
+  },
   "linkaejiojkmoobi": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/he/learn/",
     "label": "שיעורי AI אישיים",
     "page": "/he/blog/two-agents/",
     "target": "c33673d3ed9e582b"
+  },
+  "linkaepamdmjndeb": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "מפה בתלת־ממד",
+    "page": "/he/blog/who-connects-us/",
+    "target": "243c9437e4f4a9e1"
   },
   "linkaffianigkgck": {
     "area": "footer",
@@ -132,6 +188,13 @@
     "page": "/he/blog/time-saved/",
     "target": "3fa7e45d24220bb6"
   },
+  "linkafioaaeiffdm": {
+    "area": "header",
+    "destination": "/",
+    "label": "BizCupid",
+    "page": "/blog/who-connects-us/",
+    "target": "7a9c524c3356920b"
+  },
   "linkaflknlhjimpa": {
     "area": "footer",
     "destination": "/he/gap/#gap",
@@ -139,12 +202,40 @@
     "page": "/he/blog/empty-network/",
     "target": "ed9e884e015aca1b"
   },
+  "linkagfhlihfijad": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "7515a996888d9369"
+  },
   "linkagodpjklnlpb": {
     "area": "footer",
     "destination": "https://playa-the-space-between.netlify.app/",
     "label": "The Space Between",
     "page": "/he/blog/one-label/",
     "target": "847f56a60fe5bc27"
+  },
+  "linkahbifjigcnhn": {
+    "area": "nav",
+    "destination": "/blog/",
+    "label": "Blog",
+    "page": "/blog/who-connects-us/",
+    "target": "ed225fa46b35a99f"
+  },
+  "linkahgamkbmcoln": {
+    "area": "nav",
+    "destination": "/blog/accidental-invention/",
+    "label": "English",
+    "page": "/he/blog/accidental-invention/",
+    "target": "753211ba540f3b85"
+  },
+  "linkahgelcjdcadf": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/he/blog/600-metres/",
+    "target": "7515a996888d9369"
   },
   "linkahhbanjefooi": {
     "area": "main",
@@ -216,6 +307,13 @@
     "page": "/blog/sound-of-a-cut/",
     "target": "b2ee1f1524b20ca3"
   },
+  "linkakcohjaghhmg": {
+    "area": "article",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "5aa768608d2182de"
+  },
   "linkakcpfkcciomg": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -237,6 +335,27 @@
     "page": "/en/",
     "target": "787fe31c101c1bc1"
   },
+  "linkaldelgmjjnng": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "מדריך דמויות",
+    "page": "/he/blog/600-metres/",
+    "target": "9e24dd37b7e344ad"
+  },
+  "linkaldjhhahbggn": {
+    "area": "nav",
+    "destination": "/he/blog/accidental-invention/",
+    "label": "הניסוי הבא להמציא משהו במקרה",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "3535244ce61ea743"
+  },
+  "linkalidbjmdlogm": {
+    "area": "footer",
+    "destination": "/gap/#gap",
+    "label": "How GAP works",
+    "page": "/blog/who-connects-us/",
+    "target": "88f22365970ac087"
+  },
   "linkalidgbfhbmhl": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -250,6 +369,27 @@
     "label": "Short Film Director",
     "page": "/he/blog/falafel-remote/",
     "target": "81b4454c88c00708"
+  },
+  "linkalligkhmdilm": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/he/blog/who-connects-us/",
+    "target": "cdbf446107cd55a3"
+  },
+  "linkalmeeaanjkjo": {
+    "area": "article",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/accidental-invention/",
+    "target": "ef8b17ff6a148af2"
+  },
+  "linkalojgipbmplh": {
+    "area": "article",
+    "destination": "/he/#start",
+    "label": "לנסות את BizCupid עם סוכן הקוד",
+    "page": "/he/blog/600-metres/",
+    "target": "6c026fa4e9fe1ee1"
   },
   "linkalpnnebpbalk": {
     "area": "footer",
@@ -286,12 +426,26 @@
     "page": "/blog/time-saved/",
     "target": "0616fc40159b1122"
   },
+  "linkanpmgminfdkd": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/blog/accidental-invention/",
+    "target": "847f56a60fe5bc27"
+  },
   "linkaobnopepojki": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/",
     "label": "Field Notes",
     "page": "/blog/find-a-marketing-partner/",
     "target": "011990acc298db25"
+  },
+  "linkaofeddcglocc": {
+    "area": "nav",
+    "destination": "/he/blog/600-metres/",
+    "label": "02 טווח",
+    "page": "/he/blog/who-connects-us/",
+    "target": "9e8fa1485a1756fd"
   },
   "linkaofpjpkgfkob": {
     "area": "footer",
@@ -320,6 +474,13 @@
     "label": "Falafel Rush",
     "page": "/blog/",
     "target": "3fa7e45d24220bb6"
+  },
+  "linkapigdhocdihh": {
+    "area": "nav",
+    "destination": "/he/blog/600-metres/",
+    "label": "02 טווח",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "9e8fa1485a1756fd"
   },
   "linkapkghdcgoaab": {
     "area": "footer",
@@ -426,6 +587,13 @@
     "page": "/blog/one-label/",
     "target": "7a9c524c3356920b"
   },
+  "linkbdphbgjcmfgf": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/he/blog/who-connects-us/",
+    "target": "7515a996888d9369"
+  },
   "linkbeefmaagieko": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -489,6 +657,13 @@
     "page": "/blog/find-a-marketing-partner/",
     "target": "46b2213428ea2745"
   },
+  "linkbhofjjdgaebj": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/blog/accidental-invention/",
+    "target": "7515a996888d9369"
+  },
   "linkbicmkkgjcccl": {
     "area": "footer",
     "destination": "https://2027prophecy.com/radar/",
@@ -509,6 +684,13 @@
     "label": "מפה בתלת־ממד",
     "page": "/he/blog/falafel-remote/",
     "target": "243c9437e4f4a9e1"
+  },
+  "linkbimoanbjakbn": {
+    "area": "nav",
+    "destination": "/blog/600-metres/",
+    "label": "English",
+    "page": "/he/blog/600-metres/",
+    "target": "d2664f117230060d"
   },
   "linkbippmebfghel": {
     "area": "main",
@@ -573,6 +755,20 @@
     "page": "/blog/find-a-marketing-partner/",
     "target": "e04b01e57df7189f"
   },
+  "linkblcpbedijicn": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/",
+    "label": "Custom automation",
+    "page": "/blog/accidental-invention/",
+    "target": "b2ee1f1524b20ca3"
+  },
+  "linkbldabkcakmjc": {
+    "area": "footer",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/who-connects-us/",
+    "target": "5aa768608d2182de"
+  },
   "linkblgcadnbgcoe": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/en/learn/",
@@ -586,6 +782,20 @@
     "label": "Portable Intention",
     "page": "/he/blog/two-agents/",
     "target": "7515a996888d9369"
+  },
+  "linkbmhjkijkcnjc": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "ספגטי קוסמי",
+    "page": "/he/blog/600-metres/",
+    "target": "cfa60c8effe874ec"
+  },
+  "linkbmlmdkbdghno": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/he/blog/accidental-invention/",
+    "target": "962619abd387ce03"
   },
   "linkbncphfnbejmm": {
     "area": "footer",
@@ -608,12 +818,26 @@
     "page": "/",
     "target": "7a9c524c3356920b"
   },
+  "linkbnpgcambcdgp": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "מפה בתלת־ממד",
+    "page": "/he/blog/600-metres/",
+    "target": "243c9437e4f4a9e1"
+  },
   "linkboknfnejgfbe": {
     "area": "header",
     "destination": "/",
     "label": "BizCupid",
     "page": "/blog/falafel-remote/",
     "target": "7a9c524c3356920b"
+  },
+  "linkbolpladnnhpn": {
+    "area": "article",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/600-metres/",
+    "target": "ef8b17ff6a148af2"
   },
   "linkbonhjbboeanc": {
     "area": "footer",
@@ -622,12 +846,26 @@
     "page": "/he/blog/time-saved/",
     "target": "962619abd387ce03"
   },
+  "linkbpceopgfplio": {
+    "area": "nav",
+    "destination": "/he/blog/",
+    "label": "בלוג",
+    "page": "/he/blog/accidental-invention/",
+    "target": "077fc5d6e6539a58"
+  },
   "linkbpgfpfjmkbaf": {
     "area": "footer",
     "destination": "https://2027prophecy.com/radar/",
     "label": "ספגטי קוסמי",
     "page": "/he/blog/",
     "target": "cfa60c8effe874ec"
+  },
+  "linkbpgjnhjffblj": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "3D Bodygraph",
+    "page": "/blog/who-connects-us/",
+    "target": "243c9437e4f4a9e1"
   },
   "linkbpohhmblenae": {
     "area": "footer",
@@ -636,12 +874,47 @@
     "page": "/blog/one-label/",
     "target": "962619abd387ce03"
   },
+  "linkbpplihjpokdd": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/blog/who-connects-us/",
+    "target": "81b4454c88c00708"
+  },
+  "linkcabfjjjccage": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/learn/",
+    "label": "שיעורי AI אישיים",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "c33673d3ed9e582b"
+  },
+  "linkcanihbbiaooc": {
+    "area": "main",
+    "destination": "/blog/who-connects-us/",
+    "label": "01 Who holds the group together? Play",
+    "page": "/blog/",
+    "target": "ecaba9fadb3ca2f2"
+  },
+  "linkcbfiongkfobd": {
+    "area": "header",
+    "destination": "/",
+    "label": "BizCupid",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "7a9c524c3356920b"
+  },
   "linkccfmemeckpnj": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-sfx",
     "label": "Short Film SFX",
     "page": "/he/blog/time-saved/",
     "target": "255d0fecfbc256e1"
+  },
+  "linkccigkgepdphb": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/",
+    "label": "אוטומציה לעסקים",
+    "page": "/he/blog/accidental-invention/",
+    "target": "ef6dd4728c136221"
   },
   "linkccmloebnbnea": {
     "area": "nav",
@@ -656,6 +929,13 @@
     "label": "BizCupid",
     "page": "/blog/find-a-marketing-partner/",
     "target": "7a9c524c3356920b"
+  },
+  "linkcdepjcenelnd": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "Name portraits",
+    "page": "/blog/600-metres/",
+    "target": "46b2213428ea2745"
   },
   "linkcdgbaegllpji": {
     "area": "footer",
@@ -699,6 +979,13 @@
     "page": "/he/blog/falafel-remote/",
     "target": "ed9e884e015aca1b"
   },
+  "linkceimlajioagf": {
+    "area": "nav",
+    "destination": "/blog/accidental-invention/",
+    "label": "Next experiment Invent something by accident",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "753211ba540f3b85"
+  },
   "linkcellfcgimblh": {
     "area": "footer",
     "destination": "https://bodygraph-taupe.vercel.app/",
@@ -712,6 +999,20 @@
     "label": "Portable Intention",
     "page": "/he/play/",
     "target": "7515a996888d9369"
+  },
+  "linkcffaeicnlmdc": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "ff6be41109efa072"
+  },
+  "linkcfgfnonjamko": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/",
+    "label": "אוטומציה לעסקים",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "ef6dd4728c136221"
   },
   "linkcfhefccjemdg": {
     "area": "header",
@@ -727,12 +1028,33 @@
     "page": "/he/blog/",
     "target": "ed225fa46b35a99f"
   },
+  "linkcgenbloikkle": {
+    "area": "article",
+    "destination": "/#start",
+    "label": "Try BizCupid with your coding agent",
+    "page": "/blog/600-metres/",
+    "target": "b91f471978f4dfb0"
+  },
+  "linkcgkefmabpphl": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "Character Bible",
+    "page": "/blog/who-connects-us/",
+    "target": "9e24dd37b7e344ad"
+  },
   "linkcgnfmccehajm": {
     "area": "article",
     "destination": "/he/blog/find-a-marketing-partner/",
     "label": "איך למצוא שותף לשיווק",
     "page": "/he/blog/one-label/",
     "target": "e04b01e57df7189f"
+  },
+  "linkcgpjlmpjmbol": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "Name portraits",
+    "page": "/blog/accidental-invention/",
+    "target": "46b2213428ea2745"
   },
   "linkchcidbmhbmdo": {
     "area": "main",
@@ -776,6 +1098,13 @@
     "page": "/about/",
     "target": "88f22365970ac087"
   },
+  "linkcipofdidpdfi": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/blog/accidental-invention/",
+    "target": "962619abd387ce03"
+  },
   "linkcjdmochillmf": {
     "area": "aside",
     "destination": "/blog/find-a-marketing-partner/",
@@ -789,6 +1118,13 @@
     "label": "I changed one label. A different person came first.",
     "page": "/blog/find-a-marketing-partner/",
     "target": "152149f3e2710a51"
+  },
+  "linkcjjajchbhjak": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/he/blog/who-connects-us/",
+    "target": "847f56a60fe5bc27"
   },
   "linkckekjeooaanm": {
     "area": "article",
@@ -817,6 +1153,13 @@
     "label": "Experiment What just hit the floor?",
     "page": "/blog/",
     "target": "013d73db211c6558"
+  },
+  "linkcmoclppdndmc": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/learn/",
+    "label": "1:1 AI lessons",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "0616fc40159b1122"
   },
   "linkcncnfdedplno": {
     "area": "footer",
@@ -902,6 +1245,13 @@
     "page": "/he/blog/sound-of-a-cut/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkdabgbehneeol": {
+    "area": "main",
+    "destination": "/blog/accidental-invention/",
+    "label": "04 Invent something by accident Play",
+    "page": "/blog/",
+    "target": "753211ba540f3b85"
+  },
   "linkdaiofigccnhm": {
     "area": "header",
     "destination": "/he/",
@@ -929,6 +1279,20 @@
     "label": "Blog",
     "page": "/blog/falafel-remote/",
     "target": "ed225fa46b35a99f"
+  },
+  "linkdbooknjpklhe": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/he/",
+    "label": "רשימות מהשטח",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "b4ead564b78c7031"
+  },
+  "linkdcdoepmaogbg": {
+    "area": "footer",
+    "destination": "/he/gap/#start",
+    "label": "לעבוד איתי דרך GAP ←",
+    "page": "/he/blog/600-metres/",
+    "target": "fedcd29fca433464"
   },
   "linkdchcdmbfbdfb": {
     "area": "footer",
@@ -958,6 +1322,13 @@
     "page": "/he/blog/find-a-marketing-partner/",
     "target": "cdbf446107cd55a3"
   },
+  "linkddfghkcbbcmp": {
+    "area": "nav",
+    "destination": "/blog/",
+    "label": "Blog",
+    "page": "/blog/accidental-invention/",
+    "target": "ed225fa46b35a99f"
+  },
   "linkddhefdibcaie": {
     "area": "footer",
     "destination": "https://hidden-village-tycoon.netlify.app/",
@@ -971,6 +1342,13 @@
     "label": "Work with me via GAP →",
     "page": "/gap/",
     "target": "c5281192765f7e7f"
+  },
+  "linkdeacjenhbkdp": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/blog/who-connects-us/",
+    "target": "ff6be41109efa072"
   },
   "linkdegnpjmjjpml": {
     "area": "main",
@@ -992,6 +1370,13 @@
     "label": "דיוקן לפי שם",
     "page": "/he/blog/three-agents/",
     "target": "46b2213428ea2745"
+  },
+  "linkdgealkmjfael": {
+    "area": "nav",
+    "destination": "/blog/who-connects-us/",
+    "label": "Next experiment Who holds the group together?",
+    "page": "/blog/accidental-invention/",
+    "target": "ecaba9fadb3ca2f2"
   },
   "linkdghonecihnjg": {
     "area": "footer",
@@ -1056,6 +1441,20 @@
     "page": "/blog/one-label/",
     "target": "5aa768608d2182de"
   },
+  "linkdipcaddifpin": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/he/blog/accidental-invention/",
+    "target": "cdbf446107cd55a3"
+  },
+  "linkdjbcfelkkmnm": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "פלאפל בלחץ",
+    "page": "/he/blog/600-metres/",
+    "target": "3fa7e45d24220bb6"
+  },
   "linkdjgblofjcmnc": {
     "area": "main",
     "destination": "/he/blog/empty-network/",
@@ -1083,6 +1482,13 @@
     "label": "חוזרים לעבודה",
     "page": "/he/gap/",
     "target": "f1bd3ae895fc4eca"
+  },
+  "linkdkdidinodnln": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/he/blog/600-metres/",
+    "target": "64e3a4996b7aed9c"
   },
   "linkdklkmlalbibf": {
     "area": "footer",
@@ -1175,6 +1581,13 @@
     "page": "/blog/",
     "target": "255d0fecfbc256e1"
   },
+  "linkdomhonfkkjik": {
+    "area": "nav",
+    "destination": "/he/blog/did-the-agent-forget/",
+    "label": "עברית",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "6ba7c53eb263d42f"
+  },
   "linkdomiapjfcmgb": {
     "area": "footer",
     "destination": "https://pardes.studio/#/portrait",
@@ -1188,6 +1601,13 @@
     "label": "דיוקן לפי שם",
     "page": "/he/blog/falafel-remote/",
     "target": "46b2213428ea2745"
+  },
+  "linkdphglhnknmfb": {
+    "area": "main",
+    "destination": "/he/blog/accidental-invention/",
+    "label": "04 להמציא משהו במקרה לשחק",
+    "page": "/he/blog/",
+    "target": "3535244ce61ea743"
   },
   "linkdpkmdbdbgamf": {
     "area": "footer",
@@ -1259,6 +1679,13 @@
     "page": "/blog/one-label/",
     "target": "b118d1dcd552c353"
   },
+  "linkebhoblgfdcdj": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "Falafel Rush",
+    "page": "/blog/600-metres/",
+    "target": "3fa7e45d24220bb6"
+  },
   "linkebodghcbmfoi": {
     "area": "footer",
     "destination": "https://github.com/mastas3/opportunity-scout",
@@ -1279,6 +1706,20 @@
     "label": "רשימות מהשטח",
     "page": "/he/blog/three-agents/",
     "target": "b4ead564b78c7031"
+  },
+  "linkecjeccigiogc": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "Radar · Hebrew",
+    "page": "/blog/who-connects-us/",
+    "target": "cfa60c8effe874ec"
+  },
+  "linkeclhngfkepgd": {
+    "area": "nav",
+    "destination": "/he/blog/accidental-invention/",
+    "label": "04 המצאה",
+    "page": "/he/blog/600-metres/",
+    "target": "3535244ce61ea743"
   },
   "linkedbhidnhfgac": {
     "area": "nav",
@@ -1308,12 +1749,54 @@
     "page": "/he/blog/three-agents/",
     "target": "fedcd29fca433464"
   },
+  "linkeebnjdincmko": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "3D Bodygraph",
+    "page": "/blog/accidental-invention/",
+    "target": "243c9437e4f4a9e1"
+  },
+  "linkeecnikbhfieg": {
+    "area": "article",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "איך למצוא שותף לשיווק",
+    "page": "/he/blog/accidental-invention/",
+    "target": "e04b01e57df7189f"
+  },
+  "linkeedicebpkepb": {
+    "area": "nav",
+    "destination": "/blog/did-the-agent-forget/",
+    "label": "Next experiment Did the agent forget?",
+    "page": "/blog/600-metres/",
+    "target": "1ed15e6948fb5991"
+  },
   "linkeefiafhagpbe": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/he/",
     "label": "רשימות מהשטח",
     "page": "/he/blog/empty-network/",
     "target": "b4ead564b78c7031"
+  },
+  "linkefdcpleahnjb": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "דיוקן לפי שם",
+    "page": "/he/blog/who-connects-us/",
+    "target": "46b2213428ea2745"
+  },
+  "linkefjhgblmpifm": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "255d0fecfbc256e1"
+  },
+  "linkefjnbapcaibo": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/he/blog/accidental-invention/",
+    "target": "7515a996888d9369"
   },
   "linkegefhpngmlke": {
     "area": "footer",
@@ -1371,6 +1854,13 @@
     "page": "/he/blog/two-agents/",
     "target": "b4ead564b78c7031"
   },
+  "linkehhfomepldpa": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "ff6be41109efa072"
+  },
   "linkehidpjdnmjne": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/he/",
@@ -1391,6 +1881,13 @@
     "label": "2027 Prophecy",
     "page": "/blog/sound-of-a-cut/",
     "target": "cdbf446107cd55a3"
+  },
+  "linkehkpecgakjjc": {
+    "area": "nav",
+    "destination": "/blog/600-metres/",
+    "label": "Next experiment 600 metres apart. Why no match?",
+    "page": "/blog/who-connects-us/",
+    "target": "d2664f117230060d"
   },
   "linkehokdpmjpkfk": {
     "area": "footer",
@@ -1433,6 +1930,13 @@
     "label": "English",
     "page": "/he/blog/two-agents/",
     "target": "f5cae8d482a7d840"
+  },
+  "linkeigfenlijicf": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/learn/",
+    "label": "1:1 AI lessons",
+    "page": "/blog/who-connects-us/",
+    "target": "0616fc40159b1122"
   },
   "linkeiioiingbika": {
     "area": "footer",
@@ -1497,6 +2001,13 @@
     "page": "/he/blog/time-saved/",
     "target": "847f56a60fe5bc27"
   },
+  "linkellcpnfclope": {
+    "area": "nav",
+    "destination": "/blog/did-the-agent-forget/",
+    "label": "03 Memory",
+    "page": "/blog/who-connects-us/",
+    "target": "1ed15e6948fb5991"
+  },
   "linkemhfkffjanfi": {
     "area": "footer",
     "destination": "https://2027prophecy.com/",
@@ -1546,12 +2057,26 @@
     "page": "/he/blog/time-saved/",
     "target": "9012afd80d339e4a"
   },
+  "linkeokdaanilepl": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/blog/who-connects-us/",
+    "target": "962619abd387ce03"
+  },
   "linkeokgbfoeaddg": {
     "area": "footer",
     "destination": "/gap/#gap",
     "label": "How GAP works",
     "page": "/blog/one-label/",
     "target": "88f22365970ac087"
+  },
+  "linkepblefgpoglm": {
+    "area": "nav",
+    "destination": "/blog/did-the-agent-forget/",
+    "label": "English",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "1ed15e6948fb5991"
   },
   "linkeplpdfkfjfoh": {
     "area": "footer",
@@ -1567,12 +2092,33 @@
     "page": "/blog/three-agents/",
     "target": "ed225fa46b35a99f"
   },
+  "linkepnfppbddfmm": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/blog/who-connects-us/",
+    "target": "64e3a4996b7aed9c"
+  },
+  "linkfamlgmplboah": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/he/",
+    "label": "רשימות מהשטח",
+    "page": "/he/blog/accidental-invention/",
+    "target": "b4ead564b78c7031"
+  },
   "linkfanfjehpddjk": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-sfx",
     "label": "Short Film SFX",
     "page": "/",
     "target": "255d0fecfbc256e1"
+  },
+  "linkfbkcppegehkm": {
+    "area": "header",
+    "destination": "/he/",
+    "label": "BizCupid",
+    "page": "/he/blog/accidental-invention/",
+    "target": "7c5b7ec97b99695d"
   },
   "linkfbnempnpmleo": {
     "area": "main",
@@ -1587,6 +2133,13 @@
     "label": "Stas",
     "page": "/blog/time-saved/",
     "target": "5aa768608d2182de"
+  },
+  "linkfcjiokijefkb": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "דיוקן לפי שם",
+    "page": "/he/blog/accidental-invention/",
+    "target": "46b2213428ea2745"
   },
   "linkfckenhimpill": {
     "area": "footer",
@@ -1629,6 +2182,20 @@
     "label": "Stas",
     "page": "/blog/empty-network/",
     "target": "5aa768608d2182de"
+  },
+  "linkfehbfgdocipi": {
+    "area": "footer",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "ef8b17ff6a148af2"
+  },
+  "linkfemjjonbhdlm": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/",
+    "label": "Custom automation",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "b2ee1f1524b20ca3"
   },
   "linkffbpecnahlgm": {
     "area": "footer",
@@ -1700,6 +2267,13 @@
     "page": "/he/blog/empty-network/",
     "target": "243c9437e4f4a9e1"
   },
+  "linkfhhaipkpnkpn": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "3D Bodygraph",
+    "page": "/blog/600-metres/",
+    "target": "243c9437e4f4a9e1"
+  },
   "linkfhhmdmcifdac": {
     "area": "footer",
     "destination": "https://pardes.studio/",
@@ -1714,12 +2288,26 @@
     "page": "/gap/",
     "target": "fc24e0f1b603b5dc"
   },
+  "linkfieglpcihlfk": {
+    "area": "header",
+    "destination": "/",
+    "label": "BizCupid",
+    "page": "/blog/600-metres/",
+    "target": "7a9c524c3356920b"
+  },
   "linkfiippakeiboi": {
     "area": "footer",
     "destination": "/he/gap/#start",
     "label": "לעבוד איתי דרך GAP ←",
     "page": "/he/blog/find-a-marketing-partner/",
     "target": "fedcd29fca433464"
+  },
+  "linkfjgdloejoila": {
+    "area": "nav",
+    "destination": "/he/blog/who-connects-us/",
+    "label": "01 גשר",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "43a77cfb5a1ba524"
   },
   "linkfjgjphdbaknp": {
     "area": "footer",
@@ -1734,6 +2322,13 @@
     "label": "Try GAP",
     "page": "/blog/two-agents/",
     "target": "1683c3decdd17a40"
+  },
+  "linkfjlampaemfon": {
+    "area": "nav",
+    "destination": "/blog/600-metres/",
+    "label": "02 Radius",
+    "page": "/blog/accidental-invention/",
+    "target": "d2664f117230060d"
   },
   "linkfjohbjdkjkap": {
     "area": "footer",
@@ -1777,12 +2372,33 @@
     "page": "/he/blog/empty-network/",
     "target": "7c5b7ec97b99695d"
   },
+  "linkfklfbajffjca": {
+    "area": "footer",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/accidental-invention/",
+    "target": "5aa768608d2182de"
+  },
+  "linkflcillenjpbn": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "Falafel Rush",
+    "page": "/blog/accidental-invention/",
+    "target": "3fa7e45d24220bb6"
+  },
   "linkfldifmnlngec": {
     "area": "header",
     "destination": "/",
     "label": "BizCupid",
     "page": "/blog/two-agents/",
     "target": "7a9c524c3356920b"
+  },
+  "linkfloogocomipo": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "Falafel Rush",
+    "page": "/blog/who-connects-us/",
+    "target": "3fa7e45d24220bb6"
   },
   "linkfmepcdihmdec": {
     "area": "footer",
@@ -1811,6 +2427,20 @@
     "label": "אודות",
     "page": "/he/blog/",
     "target": "ef8b17ff6a148af2"
+  },
+  "linkfoelhokjoeml": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/blog/accidental-invention/",
+    "target": "81b4454c88c00708"
+  },
+  "linkfogmkkmmhmmc": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/",
+    "label": "אוטומציה לעסקים",
+    "page": "/he/blog/600-metres/",
+    "target": "ef6dd4728c136221"
   },
   "linkfoimncgaolfl": {
     "area": "article",
@@ -1861,12 +2491,26 @@
     "page": "/blog/one-label/",
     "target": "efec5be2f88fa1a5"
   },
+  "linkgabbdhfkbkki": {
+    "area": "footer",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/600-metres/",
+    "target": "5aa768608d2182de"
+  },
   "linkgaeilnefmnho": {
     "area": "footer",
     "destination": "https://pardes.studio/#/portrait",
     "label": "Name portraits",
     "page": "/blog/two-agents/",
     "target": "46b2213428ea2745"
+  },
+  "linkgaglddcbicdf": {
+    "area": "nav",
+    "destination": "/blog/did-the-agent-forget/",
+    "label": "03 Memory",
+    "page": "/blog/600-metres/",
+    "target": "1ed15e6948fb5991"
   },
   "linkgahdhjifbkoi": {
     "area": "footer",
@@ -1916,6 +2560,13 @@
     "label": "1:1 AI lessons",
     "page": "/blog/three-agents/",
     "target": "0616fc40159b1122"
+  },
+  "linkgbngjnacpbho": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "מפה בתלת־ממד",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "243c9437e4f4a9e1"
   },
   "linkgbpfdmoknlfa": {
     "area": "aside",
@@ -1987,6 +2638,20 @@
     "page": "/blog/empty-network/",
     "target": "88f22365970ac087"
   },
+  "linkgflojnpphdnj": {
+    "area": "main",
+    "destination": "/he/blog/who-connects-us/",
+    "label": "01 מי מחזיק את הקבוצה? לשחק",
+    "page": "/he/blog/",
+    "target": "43a77cfb5a1ba524"
+  },
+  "linkgfoagklelnpc": {
+    "area": "footer",
+    "destination": "/he/gap/#gap",
+    "label": "איך GAP עובד",
+    "page": "/he/blog/who-connects-us/",
+    "target": "ed9e884e015aca1b"
+  },
   "linkggcalfpnople": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/he/learn/",
@@ -2057,12 +2722,54 @@
     "page": "/gap/",
     "target": "ed225fa46b35a99f"
   },
+  "linkginldaladdpj": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "ספגטי קוסמי",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "cfa60c8effe874ec"
+  },
   "linkgjclcadaaoph": {
     "area": "footer",
     "destination": "/he/about/",
     "label": "סטס",
     "page": "/he/gap/",
     "target": "ef8b17ff6a148af2"
+  },
+  "linkgjehcdecfcgo": {
+    "area": "nav",
+    "destination": "/he/blog/",
+    "label": "בלוג",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "077fc5d6e6539a58"
+  },
+  "linkgjfjnbbmghcf": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "Character Bible",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "9e24dd37b7e344ad"
+  },
+  "linkgjmcimeflnbf": {
+    "area": "nav",
+    "destination": "/he/blog/accidental-invention/",
+    "label": "04 המצאה",
+    "page": "/he/blog/who-connects-us/",
+    "target": "3535244ce61ea743"
+  },
+  "linkgjocpjplpfpc": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/",
+    "label": "Field Notes",
+    "page": "/blog/who-connects-us/",
+    "target": "011990acc298db25"
+  },
+  "linkgjpfdjgbgcaa": {
+    "area": "nav",
+    "destination": "/blog/who-connects-us/",
+    "label": "01 Bridge",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "ecaba9fadb3ca2f2"
   },
   "linkgkiofgplaock": {
     "area": "footer",
@@ -2085,6 +2792,13 @@
     "page": "/play/",
     "target": "7a9c524c3356920b"
   },
+  "linkgmhjafcjmldf": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/he/blog/who-connects-us/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linkgmhmgcdphnac": {
     "area": "footer",
     "destination": "https://pardes.studio/",
@@ -2098,6 +2812,13 @@
     "label": "לנסות את GAP",
     "page": "/he/blog/two-agents/",
     "target": "fc24e0f1b603b5dc"
+  },
+  "linkgmnbfpepmhmb": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/blog/who-connects-us/",
+    "target": "847f56a60fe5bc27"
   },
   "linkgncifhbiogla": {
     "area": "footer",
@@ -2134,12 +2855,33 @@
     "page": "/blog/three-agents/",
     "target": "962619abd387ce03"
   },
+  "linkgoohejamlnal": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/he/",
+    "label": "רשימות מהשטח",
+    "page": "/he/blog/600-metres/",
+    "target": "b4ead564b78c7031"
+  },
+  "linkgpbfnnijdgfi": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/learn/",
+    "label": "1:1 AI lessons",
+    "page": "/blog/accidental-invention/",
+    "target": "0616fc40159b1122"
+  },
   "linkgpeiagaclgld": {
     "area": "footer",
     "destination": "https://github.com/mastas3/nano-banana-character-bible",
     "label": "Character Bible",
     "page": "/blog/two-agents/",
     "target": "9e24dd37b7e344ad"
+  },
+  "linkgplblllkkfoj": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/blog/who-connects-us/",
+    "target": "7515a996888d9369"
   },
   "linkhacibjilchnj": {
     "area": "footer",
@@ -2190,6 +2932,13 @@
     "page": "/he/blog/time-saved/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkhbfoochimpho": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "ספגטי קוסמי",
+    "page": "/he/blog/accidental-invention/",
+    "target": "cfa60c8effe874ec"
+  },
   "linkhbjchjkhkohe": {
     "area": "footer",
     "destination": "/gap/#start",
@@ -2204,12 +2953,26 @@
     "page": "/he/blog/sound-of-a-cut/",
     "target": "f60660d05265e95f"
   },
+  "linkhbnifdfcijdd": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/he/blog/accidental-invention/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linkhboggndhihnn": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-sfx",
     "label": "Short Film SFX",
     "page": "/he/blog/two-agents/",
     "target": "255d0fecfbc256e1"
+  },
+  "linkhcdmikncjjcf": {
+    "area": "footer",
+    "destination": "/gap/#start",
+    "label": "Work with me via GAP →",
+    "page": "/blog/600-metres/",
+    "target": "c5281192765f7e7f"
   },
   "linkhceedlijekcf": {
     "area": "main",
@@ -2224,6 +2987,13 @@
     "label": "איך GAP עובד",
     "page": "/he/about/",
     "target": "ed9e884e015aca1b"
+  },
+  "linkhebnhgglnjbp": {
+    "area": "nav",
+    "destination": "/blog/who-connects-us/",
+    "label": "01 Bridge",
+    "page": "/blog/accidental-invention/",
+    "target": "ecaba9fadb3ca2f2"
   },
   "linkhecbgdipeifl": {
     "area": "footer",
@@ -2288,6 +3058,13 @@
     "page": "/blog/sound-of-a-cut/",
     "target": "7a9c524c3356920b"
   },
+  "linkhgjdkehekfno": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/learn/",
+    "label": "שיעורי AI אישיים",
+    "page": "/he/blog/600-metres/",
+    "target": "c33673d3ed9e582b"
+  },
   "linkhhbodndlehgl": {
     "area": "footer",
     "destination": "https://pardes.studio/",
@@ -2344,12 +3121,26 @@
     "page": "/he/blog/find-a-marketing-partner/",
     "target": "cfa60c8effe874ec"
   },
+  "linkhihcnllegedi": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/learn/",
+    "label": "1:1 AI lessons",
+    "page": "/blog/600-metres/",
+    "target": "0616fc40159b1122"
+  },
   "linkhiikdpphmlgc": {
     "area": "footer",
     "destination": "https://github.com/mastas3/opportunity-scout",
     "label": "GitHub ↗",
     "page": "/he/blog/two-agents/",
     "target": "962619abd387ce03"
+  },
+  "linkhijdimbmnkjl": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/learn/",
+    "label": "שיעורי AI אישיים",
+    "page": "/he/blog/who-connects-us/",
+    "target": "c33673d3ed9e582b"
   },
   "linkhilbmolkedjl": {
     "area": "footer",
@@ -2378,6 +3169,13 @@
     "label": "Portable Intention",
     "page": "/blog/time-saved/",
     "target": "7515a996888d9369"
+  },
+  "linkhkkghciibnog": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "ספגטי קוסמי",
+    "page": "/he/blog/who-connects-us/",
+    "target": "cfa60c8effe874ec"
   },
   "linkhlabopddpjlh": {
     "area": "footer",
@@ -2421,12 +3219,26 @@
     "page": "/blog/sound-of-a-cut/",
     "target": "ff6be41109efa072"
   },
+  "linkhmihmmmjgjaa": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/blog/accidental-invention/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linkhmkndccgbmab": {
     "area": "main",
     "destination": "/#install",
     "label": "Already installed",
     "page": "/",
     "target": "a4ddc0cf6f8e3528"
+  },
+  "linkhmmgiplfmdji": {
+    "area": "nav",
+    "destination": "/he/blog/did-the-agent-forget/",
+    "label": "03 זיכרון",
+    "page": "/he/blog/600-metres/",
+    "target": "6ba7c53eb263d42f"
   },
   "linkhmojpllminai": {
     "area": "article",
@@ -2441,6 +3253,13 @@
     "label": "Short Film Director",
     "page": "/he/about/",
     "target": "81b4454c88c00708"
+  },
+  "linkhnaegagippmp": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/he/",
+    "label": "רשימות מהשטח",
+    "page": "/he/blog/who-connects-us/",
+    "target": "b4ead564b78c7031"
   },
   "linkhnjpbpjpjpei": {
     "area": "footer",
@@ -2512,12 +3331,26 @@
     "page": "/blog/",
     "target": "7515a996888d9369"
   },
+  "linkhpfkpfgdgnbh": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linkhphjadjcggkj": {
     "area": "footer",
     "destination": "/he/about/",
     "label": "סטס",
     "page": "/he/play/",
     "target": "ef8b17ff6a148af2"
+  },
+  "linkhpjncgglmogj": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/learn/",
+    "label": "שיעורי AI אישיים",
+    "page": "/he/blog/accidental-invention/",
+    "target": "c33673d3ed9e582b"
   },
   "linkhpolhipeogdn": {
     "area": "footer",
@@ -2546,6 +3379,34 @@
     "label": "בלוג",
     "page": "/he/gap/",
     "target": "077fc5d6e6539a58"
+  },
+  "linkiaoilogiadmk": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/he/blog/accidental-invention/",
+    "target": "255d0fecfbc256e1"
+  },
+  "linkibagfjngmffj": {
+    "area": "footer",
+    "destination": "/he/gap/#gap",
+    "label": "איך GAP עובד",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "ed9e884e015aca1b"
+  },
+  "linkibdefihhngkm": {
+    "area": "nav",
+    "destination": "/blog/who-connects-us/",
+    "label": "English",
+    "page": "/he/blog/who-connects-us/",
+    "target": "ecaba9fadb3ca2f2"
+  },
+  "linkibgddpiogglg": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/",
+    "label": "Field Notes",
+    "page": "/blog/accidental-invention/",
+    "target": "011990acc298db25"
   },
   "linkibkangdncjff": {
     "area": "footer",
@@ -2624,6 +3485,13 @@
     "page": "/en/",
     "target": "46b2213428ea2745"
   },
+  "linkielpmigebddi": {
+    "area": "article",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/accidental-invention/",
+    "target": "5aa768608d2182de"
+  },
   "linkifbcingadehk": {
     "area": "article",
     "destination": "/blog/find-a-marketing-partner/",
@@ -2665,6 +3533,13 @@
     "label": "Invite someone",
     "page": "/",
     "target": "896fc0dac8e10b32"
+  },
+  "linkiheohhbibglf": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/blog/600-metres/",
+    "target": "81b4454c88c00708"
   },
   "linkihfekgnljann": {
     "area": "footer",
@@ -2736,12 +3611,26 @@
     "page": "/he/gap/",
     "target": "ed9e884e015aca1b"
   },
+  "linkijffmmeccndp": {
+    "area": "article",
+    "destination": "/play/",
+    "label": "Play Who’s Missing?",
+    "page": "/blog/who-connects-us/",
+    "target": "dac19ec47d18006f"
+  },
   "linkijjkbecpdjbb": {
     "area": "nav",
     "destination": "/gap/#gap",
     "label": "GAP",
     "page": "/gap/",
     "target": "88f22365970ac087"
+  },
+  "linkijkpihegndaa": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "Character Bible",
+    "page": "/blog/accidental-invention/",
+    "target": "9e24dd37b7e344ad"
   },
   "linkijoamhldhofe": {
     "area": "nav",
@@ -2792,6 +3681,13 @@
     "page": "/blog/",
     "target": "011990acc298db25"
   },
+  "linkilockjggjiap": {
+    "area": "header",
+    "destination": "/he/",
+    "label": "BizCupid",
+    "page": "/he/blog/who-connects-us/",
+    "target": "7c5b7ec97b99695d"
+  },
   "linkilopggdaaddb": {
     "area": "footer",
     "destination": "https://pardes.studio/",
@@ -2812,6 +3708,13 @@
     "label": "GAP",
     "page": "/he/about/",
     "target": "fc24e0f1b603b5dc"
+  },
+  "linkimbkfkpmpjnn": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "Character Bible",
+    "page": "/blog/600-metres/",
+    "target": "9e24dd37b7e344ad"
   },
   "linkimcnljhdehak": {
     "area": "footer",
@@ -2862,12 +3765,26 @@
     "page": "/blog/falafel-remote/",
     "target": "5aa768608d2182de"
   },
+  "linkipojjpmejcnd": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/he/blog/600-metres/",
+    "target": "cdbf446107cd55a3"
+  },
   "linkjaangdiblodo": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/he/",
     "label": "רשימות מהשטח",
     "page": "/he/about/",
     "target": "b4ead564b78c7031"
+  },
+  "linkjaccoebmlgmh": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "81b4454c88c00708"
   },
   "linkjbccggelgkbj": {
     "area": "footer",
@@ -2882,6 +3799,13 @@
     "label": "GitHub ↗",
     "page": "/he/blog/sound-of-a-cut/",
     "target": "962619abd387ce03"
+  },
+  "linkjbmogbdpbhoc": {
+    "area": "nav",
+    "destination": "/he/blog/who-connects-us/",
+    "label": "הניסוי הבא מי מחזיק את הקבוצה?",
+    "page": "/he/blog/accidental-invention/",
+    "target": "43a77cfb5a1ba524"
   },
   "linkjbnkeojdjomm": {
     "area": "footer",
@@ -2932,6 +3856,13 @@
     "page": "/he/blog/three-agents/",
     "target": "243c9437e4f4a9e1"
   },
+  "linkjcnnkjefcjic": {
+    "area": "article",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "Find a marketing partner",
+    "page": "/blog/accidental-invention/",
+    "target": "9160b8f21521bb35"
+  },
   "linkjdcbkeaclpme": {
     "area": "footer",
     "destination": "/about/",
@@ -2960,6 +3891,13 @@
     "page": "/he/play/",
     "target": "3fa7e45d24220bb6"
   },
+  "linkjdkkagadhnhb": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "962619abd387ce03"
+  },
   "linkjeboegbeojdm": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/",
@@ -2980,6 +3918,13 @@
     "label": "Custom automation",
     "page": "/blog/falafel-remote/",
     "target": "b2ee1f1524b20ca3"
+  },
+  "linkjegfgdpbpajb": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/blog/who-connects-us/",
+    "target": "255d0fecfbc256e1"
   },
   "linkjfbhfloifljm": {
     "area": "nav",
@@ -3023,6 +3968,20 @@
     "page": "/he/blog/two-agents/",
     "target": "077fc5d6e6539a58"
   },
+  "linkjhalhipoekmj": {
+    "area": "footer",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/accidental-invention/",
+    "target": "ef8b17ff6a148af2"
+  },
+  "linkjhbnflijfpnk": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "Radar · Hebrew",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "cfa60c8effe874ec"
+  },
   "linkjheflakjcano": {
     "area": "footer",
     "destination": "https://2027prophecy.com/radar/",
@@ -3058,12 +4017,33 @@
     "page": "/play/",
     "target": "0616fc40159b1122"
   },
+  "linkjiahekhopojb": {
+    "area": "header",
+    "destination": "/",
+    "label": "BizCupid",
+    "page": "/blog/accidental-invention/",
+    "target": "7a9c524c3356920b"
+  },
   "linkjidclkgmmflp": {
     "area": "nav",
     "destination": "/he/blog/",
     "label": "בלוג",
     "page": "/he/",
     "target": "077fc5d6e6539a58"
+  },
+  "linkjiedgdglhfbp": {
+    "area": "article",
+    "destination": "/blog/two-agents/",
+    "label": "What should my agent tell yours?",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "f5cae8d482a7d840"
+  },
+  "linkjihlphnjnkee": {
+    "area": "footer",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "5aa768608d2182de"
   },
   "linkjimbmhbhoacc": {
     "area": "footer",
@@ -3086,6 +4066,13 @@
     "page": "/he/blog/empty-network/",
     "target": "46b2213428ea2745"
   },
+  "linkjlcpminnnooh": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/he/blog/600-metres/",
+    "target": "847f56a60fe5bc27"
+  },
   "linkjlpjaekmkapf": {
     "area": "nav",
     "destination": "/he/",
@@ -3106,6 +4093,13 @@
     "label": "GitHub ↗",
     "page": "/he/gap/",
     "target": "962619abd387ce03"
+  },
+  "linkjmgpecckefjl": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "מדריך דמויות",
+    "page": "/he/blog/who-connects-us/",
+    "target": "9e24dd37b7e344ad"
   },
   "linkjmicfcbaffde": {
     "area": "footer",
@@ -3135,6 +4129,13 @@
     "page": "/blog/falafel-remote/",
     "target": "ff6be41109efa072"
   },
+  "linkjncifnkhejjj": {
+    "area": "nav",
+    "destination": "/blog/accidental-invention/",
+    "label": "04 Invent",
+    "page": "/blog/who-connects-us/",
+    "target": "753211ba540f3b85"
+  },
   "linkjnhjfeglmjdc": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-sfx",
@@ -3149,12 +4150,26 @@
     "page": "/blog/three-agents/",
     "target": "81b4454c88c00708"
   },
+  "linkjnjkegahhemf": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/he/blog/accidental-invention/",
+    "target": "81b4454c88c00708"
+  },
   "linkjnkimccblnln": {
     "area": "footer",
     "destination": "/he/gap/#gap",
     "label": "איך GAP עובד",
     "page": "/he/blog/three-agents/",
     "target": "ed9e884e015aca1b"
+  },
+  "linkjnlcmbaibpcc": {
+    "area": "footer",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/who-connects-us/",
+    "target": "ef8b17ff6a148af2"
   },
   "linkjnnnbfchnkbj": {
     "area": "footer",
@@ -3240,6 +4255,13 @@
     "page": "/play/",
     "target": "46b2213428ea2745"
   },
+  "linkkbalhehhfkhp": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "7515a996888d9369"
+  },
   "linkkbbpgnhoaheh": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/en/learn/",
@@ -3267,6 +4289,13 @@
     "label": "Short Film Director",
     "page": "/he/play/",
     "target": "81b4454c88c00708"
+  },
+  "linkkbhomkjfhooh": {
+    "area": "nav",
+    "destination": "/blog/",
+    "label": "Blog",
+    "page": "/blog/600-metres/",
+    "target": "ed225fa46b35a99f"
   },
   "linkkbiakbmfmjjn": {
     "area": "footer",
@@ -3303,6 +4332,13 @@
     "page": "/blog/falafel-remote/",
     "target": "81b4454c88c00708"
   },
+  "linkkcccdnnajnce": {
+    "area": "article",
+    "destination": "/he/blog/two-agents/",
+    "label": "מה הסוכן שלי אמור לספר לשלך?",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "f60660d05265e95f"
+  },
   "linkkcjoboeaomeh": {
     "area": "footer",
     "destination": "https://bodygraph-taupe.vercel.app/",
@@ -3338,6 +4374,13 @@
     "page": "/he/about/",
     "target": "7c5b7ec97b99695d"
   },
+  "linkkedggmmmecdb": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/",
+    "label": "Field Notes",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "011990acc298db25"
+  },
   "linkkeemffakncgc": {
     "area": "footer",
     "destination": "https://bodygraph-taupe.vercel.app/",
@@ -3359,6 +4402,13 @@
     "page": "/gap/",
     "target": "9e24dd37b7e344ad"
   },
+  "linkkepgfifckogd": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/blog/600-metres/",
+    "target": "847f56a60fe5bc27"
+  },
   "linkkfdkplffigpc": {
     "area": "main",
     "destination": "https://github.com/mastas3/opportunity-scout/issues/1",
@@ -3372,6 +4422,20 @@
     "label": "2027 Prophecy",
     "page": "/he/blog/sound-of-a-cut/",
     "target": "cdbf446107cd55a3"
+  },
+  "linkkfhmlinihkha": {
+    "area": "footer",
+    "destination": "/gap/#start",
+    "label": "Work with me via GAP →",
+    "page": "/blog/who-connects-us/",
+    "target": "c5281192765f7e7f"
+  },
+  "linkkflhokeciggc": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/blog/accidental-invention/",
+    "target": "ff6be41109efa072"
   },
   "linkkgbllamegcae": {
     "area": "article",
@@ -3394,6 +4458,13 @@
     "page": "/he/blog/falafel-remote/",
     "target": "3fa7e45d24220bb6"
   },
+  "linkkgkmcdlpdigl": {
+    "area": "main",
+    "destination": "/he/blog/600-metres/",
+    "label": "02 600 מטר ביניהם. למה אין התאמה? לשחק",
+    "page": "/he/blog/",
+    "target": "9e8fa1485a1756fd"
+  },
   "linkkgmogkhkhghd": {
     "area": "footer",
     "destination": "https://2027prophecy.com/",
@@ -3414,6 +4485,13 @@
     "label": "Short Film Director",
     "page": "/he/blog/two-agents/",
     "target": "81b4454c88c00708"
+  },
+  "linkkgohjdgcncpe": {
+    "area": "header",
+    "destination": "/he/",
+    "label": "BizCupid",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "7c5b7ec97b99695d"
   },
   "linkkhafpgaiokfp": {
     "area": "main",
@@ -3457,12 +4535,26 @@
     "page": "/blog/empty-network/",
     "target": "c5281192765f7e7f"
   },
+  "linkkijobphpecef": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/",
+    "label": "Custom automation",
+    "page": "/blog/who-connects-us/",
+    "target": "b2ee1f1524b20ca3"
+  },
   "linkkjaknndamaig": {
     "area": "footer",
     "destination": "https://github.com/mastas3/opportunity-scout",
     "label": "GitHub ↗",
     "page": "/en/",
     "target": "962619abd387ce03"
+  },
+  "linkkjdfpeoggolh": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "פלאפל בלחץ",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "3fa7e45d24220bb6"
   },
   "linkkjfekpcphfec": {
     "area": "footer",
@@ -3499,12 +4591,26 @@
     "page": "/blog/falafel-remote/",
     "target": "962619abd387ce03"
   },
+  "linkkldjfpkelmco": {
+    "area": "footer",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/600-metres/",
+    "target": "ef8b17ff6a148af2"
+  },
   "linkklijhopaoabe": {
     "area": "main",
     "destination": "/he/about/",
     "label": "סטס",
     "page": "/he/blog/",
     "target": "ef8b17ff6a148af2"
+  },
+  "linkkljahmfglibf": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "3D Bodygraph",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "243c9437e4f4a9e1"
   },
   "linkklloglfiiibi": {
     "area": "footer",
@@ -3562,6 +4668,13 @@
     "page": "/he/",
     "target": "3fa7e45d24220bb6"
   },
+  "linkknlcogpphbif": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/blog/600-metres/",
+    "target": "7515a996888d9369"
+  },
   "linkkoaddjegnfpn": {
     "area": "footer",
     "destination": "https://bodygraph-taupe.vercel.app/",
@@ -3583,6 +4696,13 @@
     "page": "/gap/",
     "target": "255d0fecfbc256e1"
   },
+  "linkkojoadjanjhl": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "פלאפל בלחץ",
+    "page": "/he/blog/accidental-invention/",
+    "target": "3fa7e45d24220bb6"
+  },
   "linkkomenmneeglj": {
     "area": "footer",
     "destination": "https://falafel-rush.netlify.app/",
@@ -3596,6 +4716,13 @@
     "label": "GitHub ↗",
     "page": "/blog/two-agents/",
     "target": "962619abd387ce03"
+  },
+  "linkkpbgafgdibof": {
+    "area": "footer",
+    "destination": "/he/gap/#gap",
+    "label": "איך GAP עובד",
+    "page": "/he/blog/600-metres/",
+    "target": "ed9e884e015aca1b"
   },
   "linkkpenpljfkpdf": {
     "area": "footer",
@@ -3632,12 +4759,26 @@
     "page": "/blog/",
     "target": "5aa768608d2182de"
   },
+  "linklabpjfpfibgb": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/he/blog/accidental-invention/",
+    "target": "847f56a60fe5bc27"
+  },
   "linklaomiogdaeep": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/en/learn/",
     "label": "1:1 AI lessons",
     "page": "/gap/",
     "target": "0616fc40159b1122"
+  },
+  "linklbhpeoapmnod": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/",
+    "label": "Field Notes",
+    "page": "/blog/600-metres/",
+    "target": "011990acc298db25"
   },
   "linklbioigehlbfp": {
     "area": "footer",
@@ -3680,6 +4821,13 @@
     "label": "Portable Intention",
     "page": "/he/blog/falafel-remote/",
     "target": "7515a996888d9369"
+  },
+  "linklclfboceipjb": {
+    "area": "nav",
+    "destination": "/blog/600-metres/",
+    "label": "02 Radius",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "d2664f117230060d"
   },
   "linkldbbfgkedlka": {
     "area": "footer",
@@ -3729,6 +4877,13 @@
     "label": "Custom automation",
     "page": "/blog/two-agents/",
     "target": "b2ee1f1524b20ca3"
+  },
+  "linklfcdakpbgdga": {
+    "area": "nav",
+    "destination": "/blog/accidental-invention/",
+    "label": "04 Invent",
+    "page": "/blog/600-metres/",
+    "target": "753211ba540f3b85"
   },
   "linklffaldfhplol": {
     "area": "footer",
@@ -3786,6 +4941,20 @@
     "page": "/",
     "target": "cdbf446107cd55a3"
   },
+  "linklhomahobikhe": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/he/blog/who-connects-us/",
+    "target": "255d0fecfbc256e1"
+  },
+  "linklhpijhkehopg": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "962619abd387ce03"
+  },
   "linklhpmaokpokme": {
     "area": "footer",
     "destination": "https://playa-the-space-between.netlify.app/",
@@ -3842,6 +5011,13 @@
     "page": "/he/blog/sound-of-a-cut/",
     "target": "fedcd29fca433464"
   },
+  "linklllbbmjggdmo": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "847f56a60fe5bc27"
+  },
   "linkllnofccifhla": {
     "area": "footer",
     "destination": "https://pardes.studio/#/portrait",
@@ -3855,6 +5031,13 @@
     "label": "1:1 AI lessons",
     "page": "/blog/sound-of-a-cut/",
     "target": "0616fc40159b1122"
+  },
+  "linklmegggapnbnp": {
+    "area": "footer",
+    "destination": "/gap/#gap",
+    "label": "How GAP works",
+    "page": "/blog/accidental-invention/",
+    "target": "88f22365970ac087"
   },
   "linklmhogfjfmcjk": {
     "area": "footer",
@@ -3883,6 +5066,13 @@
     "label": "2027 Prophecy",
     "page": "/he/blog/two-agents/",
     "target": "cdbf446107cd55a3"
+  },
+  "linklnjabknmniib": {
+    "area": "footer",
+    "destination": "/he/gap/#start",
+    "label": "לעבוד איתי דרך GAP ←",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "fedcd29fca433464"
   },
   "linklobjcabkplkn": {
     "area": "footer",
@@ -3918,6 +5108,20 @@
     "label": "How GAP works",
     "page": "/blog/find-a-marketing-partner/",
     "target": "88f22365970ac087"
+  },
+  "linklphbcbpafjho": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "דיוקן לפי שם",
+    "page": "/he/blog/600-metres/",
+    "target": "46b2213428ea2745"
+  },
+  "linklpngbdijgbak": {
+    "area": "nav",
+    "destination": "/he/blog/who-connects-us/",
+    "label": "01 גשר",
+    "page": "/he/blog/accidental-invention/",
+    "target": "43a77cfb5a1ba524"
   },
   "linkmaafccfgeipg": {
     "area": "aside",
@@ -3961,6 +5165,20 @@
     "page": "/blog/two-agents/",
     "target": "cdbf446107cd55a3"
   },
+  "linkmbiogfidfhha": {
+    "area": "footer",
+    "destination": "/gap/#start",
+    "label": "Work with me via GAP →",
+    "page": "/blog/accidental-invention/",
+    "target": "c5281192765f7e7f"
+  },
+  "linkmbpgblifhbpj": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "cdbf446107cd55a3"
+  },
   "linkmcchbkmdnjmk": {
     "area": "footer",
     "destination": "/he/gap/#start",
@@ -3974,6 +5192,20 @@
     "label": "Character Bible",
     "page": "/en/",
     "target": "9e24dd37b7e344ad"
+  },
+  "linkmcedeoeaefdo": {
+    "area": "header",
+    "destination": "/he/",
+    "label": "BizCupid",
+    "page": "/he/blog/600-metres/",
+    "target": "7c5b7ec97b99695d"
+  },
+  "linkmcejbnphfgjk": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/he/blog/600-metres/",
+    "target": "255d0fecfbc256e1"
   },
   "linkmcinmogcdnda": {
     "area": "footer",
@@ -3995,6 +5227,20 @@
     "label": "3D Bodygraph",
     "page": "/play/",
     "target": "243c9437e4f4a9e1"
+  },
+  "linkmcpcogdejbgh": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "64e3a4996b7aed9c"
+  },
+  "linkmdfncadilfjk": {
+    "area": "footer",
+    "destination": "/he/gap/#start",
+    "label": "לעבוד איתי דרך GAP ←",
+    "page": "/he/blog/who-connects-us/",
+    "target": "fedcd29fca433464"
   },
   "linkmdfoohhfpmpc": {
     "area": "footer",
@@ -4045,6 +5291,13 @@
     "page": "/blog/one-label/",
     "target": "0616fc40159b1122"
   },
+  "linkmefkmbogbeca": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/",
+    "label": "Custom automation",
+    "page": "/blog/600-metres/",
+    "target": "b2ee1f1524b20ca3"
+  },
   "linkmejplhpfaoik": {
     "area": "footer",
     "destination": "/gap/#start",
@@ -4066,6 +5319,13 @@
     "page": "/blog/three-agents/",
     "target": "960569e26daaa2fd"
   },
+  "linkmfhjmlhagdni": {
+    "area": "main",
+    "destination": "/blog/did-the-agent-forget/",
+    "label": "03 Did the agent forget? Play",
+    "page": "/blog/",
+    "target": "1ed15e6948fb5991"
+  },
   "linkmfhkopnnhboo": {
     "area": "footer",
     "destination": "https://pardes.studio/",
@@ -4080,6 +5340,13 @@
     "page": "/",
     "target": "64e3a4996b7aed9c"
   },
+  "linkmflokeibegia": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "מדריך דמויות",
+    "page": "/he/blog/accidental-invention/",
+    "target": "9e24dd37b7e344ad"
+  },
   "linkmfmhahilbfli": {
     "area": "nav",
     "destination": "/he/about/",
@@ -4087,12 +5354,33 @@
     "page": "/about/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkmgcpenlkgejo": {
+    "area": "nav",
+    "destination": "/he/blog/did-the-agent-forget/",
+    "label": "הניסוי הבא הסוכן שכח?",
+    "page": "/he/blog/600-metres/",
+    "target": "6ba7c53eb263d42f"
+  },
+  "linkmgddbmeobcgh": {
+    "area": "footer",
+    "destination": "/gap/#start",
+    "label": "Work with me via GAP →",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "c5281192765f7e7f"
+  },
   "linkmggdljhiemhi": {
     "area": "main",
     "destination": "/blog/find-a-marketing-partner/",
     "label": "Try this with a real project",
     "page": "/play/",
     "target": "9160b8f21521bb35"
+  },
+  "linkmggjhifhfbkg": {
+    "area": "article",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "ef8b17ff6a148af2"
   },
   "linkmglfbljpafmk": {
     "area": "footer",
@@ -4129,6 +5417,20 @@
     "page": "/he/about/",
     "target": "5aa768608d2182de"
   },
+  "linkmibemfepbofo": {
+    "area": "main",
+    "destination": "/he/blog/did-the-agent-forget/",
+    "label": "03 הסוכן שכח? לשחק",
+    "page": "/he/blog/",
+    "target": "6ba7c53eb263d42f"
+  },
+  "linkmidjllkllgeo": {
+    "area": "footer",
+    "destination": "/he/gap/#start",
+    "label": "לעבוד איתי דרך GAP ←",
+    "page": "/he/blog/accidental-invention/",
+    "target": "fedcd29fca433464"
+  },
   "linkmifakmakejja": {
     "area": "footer",
     "destination": "https://playa-the-space-between.netlify.app/",
@@ -4142,6 +5444,13 @@
     "label": "Short Film Director",
     "page": "/he/",
     "target": "81b4454c88c00708"
+  },
+  "linkmimooofohbej": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/blog/600-metres/",
+    "target": "cdbf446107cd55a3"
   },
   "linkmjaampmgpbdf": {
     "area": "article",
@@ -4171,6 +5480,20 @@
     "page": "/blog/two-agents/",
     "target": "847f56a60fe5bc27"
   },
+  "linkmkhfciblagnp": {
+    "area": "article",
+    "destination": "/he/play/",
+    "label": "למשחק מי חסר פה?",
+    "page": "/he/blog/who-connects-us/",
+    "target": "c9f997e55981939a"
+  },
+  "linkmlkghnghgajg": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "847f56a60fe5bc27"
+  },
   "linkmlknnhgchndh": {
     "area": "footer",
     "destination": "https://pardes.studio/#/portrait",
@@ -4178,12 +5501,26 @@
     "page": "/blog/empty-network/",
     "target": "46b2213428ea2745"
   },
+  "linkmlngoahimcgh": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/blog/600-metres/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linkmlnlnahppcfi": {
     "area": "footer",
     "destination": "https://hidden-village-tycoon.netlify.app/",
     "label": "Hidden Village Tycoon",
     "page": "/he/blog/empty-network/",
     "target": "ff6be41109efa072"
+  },
+  "linkmloaoogjgejj": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "מפה בתלת־ממד",
+    "page": "/he/blog/accidental-invention/",
+    "target": "243c9437e4f4a9e1"
   },
   "linkmmfdgmgciihc": {
     "area": "footer",
@@ -4199,6 +5536,34 @@
     "page": "/he/blog/time-saved/",
     "target": "b4ead564b78c7031"
   },
+  "linkmmoebjcnidib": {
+    "area": "nav",
+    "destination": "/he/blog/",
+    "label": "בלוג",
+    "page": "/he/blog/who-connects-us/",
+    "target": "077fc5d6e6539a58"
+  },
+  "linkmnfpennmnajm": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "Falafel Rush",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "3fa7e45d24220bb6"
+  },
+  "linkmnjophpfdgfc": {
+    "area": "nav",
+    "destination": "/blog/",
+    "label": "Blog",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "ed225fa46b35a99f"
+  },
+  "linkmnncagnkjmhl": {
+    "area": "nav",
+    "destination": "/he/blog/600-metres/",
+    "label": "02 טווח",
+    "page": "/he/blog/accidental-invention/",
+    "target": "9e8fa1485a1756fd"
+  },
   "linkmoneenabbggi": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/en/",
@@ -4212,6 +5577,20 @@
     "label": "אפליקציה אפשר להגיש 38 מנות עם שלט של טלוויזיה?",
     "page": "/he/blog/",
     "target": "2d02d90658a6e043"
+  },
+  "linkmpamikipocdc": {
+    "area": "nav",
+    "destination": "/blog/accidental-invention/",
+    "label": "04 Invent",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "753211ba540f3b85"
+  },
+  "linkmpenmekfmgfo": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/he/blog/accidental-invention/",
+    "target": "ff6be41109efa072"
   },
   "linkmplncohnfloj": {
     "area": "footer",
@@ -4227,12 +5606,26 @@
     "page": "/he/blog/three-agents/",
     "target": "9e24dd37b7e344ad"
   },
+  "linknalgijfnbfhh": {
+    "area": "nav",
+    "destination": "/he/blog/did-the-agent-forget/",
+    "label": "03 זיכרון",
+    "page": "/he/blog/who-connects-us/",
+    "target": "6ba7c53eb263d42f"
+  },
   "linknappcgklkclj": {
     "area": "footer",
     "destination": "https://bodygraph-taupe.vercel.app/",
     "label": "מפה בתלת־ממד",
     "page": "/he/gap/",
     "target": "243c9437e4f4a9e1"
+  },
+  "linknbbghckfdhip": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/blog/600-metres/",
+    "target": "255d0fecfbc256e1"
   },
   "linknbbkgjnhapdb": {
     "area": "footer",
@@ -4297,6 +5690,13 @@
     "page": "/he/blog/three-agents/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkndhlaikfgipa": {
+    "area": "article",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/who-connects-us/",
+    "target": "5aa768608d2182de"
+  },
   "linkndmdaedplbfd": {
     "area": "aside",
     "destination": "/blog/two-agents/",
@@ -4330,6 +5730,13 @@
     "destination": "/gap/#gap",
     "label": "How GAP works",
     "page": "/blog/time-saved/",
+    "target": "88f22365970ac087"
+  },
+  "linkneohcipkkeln": {
+    "area": "footer",
+    "destination": "/gap/#gap",
+    "label": "How GAP works",
+    "page": "/blog/did-the-agent-forget/",
     "target": "88f22365970ac087"
   },
   "linknfcojdpbodnn": {
@@ -4387,6 +5794,20 @@
     "label": "3D Bodygraph",
     "page": "/blog/find-a-marketing-partner/",
     "target": "243c9437e4f4a9e1"
+  },
+  "linknienfobahnne": {
+    "area": "nav",
+    "destination": "/he/blog/accidental-invention/",
+    "label": "04 המצאה",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "3535244ce61ea743"
+  },
+  "linknindknmfcnnj": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/he/blog/who-connects-us/",
+    "target": "962619abd387ce03"
   },
   "linknjfadcaeolja": {
     "area": "footer",
@@ -4486,6 +5907,20 @@
     "page": "/en/",
     "target": "1bc2a789154715e1"
   },
+  "linknnimodjonhho": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/he/blog/who-connects-us/",
+    "target": "81b4454c88c00708"
+  },
+  "linknnlhdphlhmao": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "Radar · Hebrew",
+    "page": "/blog/accidental-invention/",
+    "target": "cfa60c8effe874ec"
+  },
   "linknnlnibddnigd": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/he/",
@@ -4542,6 +5977,13 @@
     "page": "/blog/find-a-marketing-partner/",
     "target": "cdbf446107cd55a3"
   },
+  "linkocmcfncjdcmo": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "מדריך דמויות",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "9e24dd37b7e344ad"
+  },
   "linkocmchgmgneln": {
     "area": "footer",
     "destination": "https://2027prophecy.com/",
@@ -4555,6 +5997,20 @@
     "label": "לתגובה בכרטיס שלי",
     "page": "/he/gap/",
     "target": "1308a1675b09c7bf"
+  },
+  "linkodenplpcaajp": {
+    "area": "nav",
+    "destination": "/he/blog/accidental-invention/",
+    "label": "עברית",
+    "page": "/blog/accidental-invention/",
+    "target": "3535244ce61ea743"
+  },
+  "linkodfnfahblkad": {
+    "area": "nav",
+    "destination": "/blog/600-metres/",
+    "label": "02 Radius",
+    "page": "/blog/who-connects-us/",
+    "target": "d2664f117230060d"
   },
   "linkodfodedffmka": {
     "area": "nav",
@@ -4689,6 +6145,13 @@
     "page": "/en/",
     "target": "5aa768608d2182de"
   },
+  "linkoikjlphfclcl": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/blog/accidental-invention/",
+    "target": "cdbf446107cd55a3"
+  },
   "linkoimjpalaaiha": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-director",
@@ -4710,6 +6173,13 @@
     "page": "/blog/find-a-marketing-partner/",
     "target": "0616fc40159b1122"
   },
+  "linkojefjldfohnn": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "Radar · Hebrew",
+    "page": "/blog/600-metres/",
+    "target": "cfa60c8effe874ec"
+  },
   "linkojeflndgpleo": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/he/",
@@ -4730,6 +6200,13 @@
     "label": "Falafel Rush",
     "page": "/blog/find-a-marketing-partner/",
     "target": "3fa7e45d24220bb6"
+  },
+  "linkojppgmndpmbf": {
+    "area": "nav",
+    "destination": "/he/blog/600-metres/",
+    "label": "עברית",
+    "page": "/blog/600-metres/",
+    "target": "9e8fa1485a1756fd"
   },
   "linkokaeninbbigk": {
     "area": "footer",
@@ -4773,12 +6250,40 @@
     "page": "/blog/",
     "target": "9160b8f21521bb35"
   },
+  "linkollbpledookk": {
+    "area": "footer",
+    "destination": "/gap/#gap",
+    "label": "How GAP works",
+    "page": "/blog/600-metres/",
+    "target": "88f22365970ac087"
+  },
+  "linkomdbpifhkffe": {
+    "area": "nav",
+    "destination": "/he/blog/who-connects-us/",
+    "label": "01 גשר",
+    "page": "/he/blog/600-metres/",
+    "target": "43a77cfb5a1ba524"
+  },
+  "linkooamogeabbal": {
+    "area": "footer",
+    "destination": "/he/gap/#gap",
+    "label": "איך GAP עובד",
+    "page": "/he/blog/accidental-invention/",
+    "target": "ed9e884e015aca1b"
+  },
   "linkookigcpfpmhl": {
     "area": "main",
     "destination": "/gap/#draft",
     "label": "Draft privately",
     "page": "/gap/",
     "target": "9ee7f93bb50ffa69"
+  },
+  "linkoolmcfkdflhh": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/blog/accidental-invention/",
+    "target": "255d0fecfbc256e1"
   },
   "linkopcmcibpppcp": {
     "area": "footer",
@@ -4808,6 +6313,13 @@
     "page": "/en/",
     "target": "0ac06e9bbc8e9689"
   },
+  "linkopocgokbimdd": {
+    "area": "nav",
+    "destination": "/he/blog/",
+    "label": "בלוג",
+    "page": "/he/blog/600-metres/",
+    "target": "077fc5d6e6539a58"
+  },
   "linkopoocilkeebo": {
     "area": "footer",
     "destination": "https://2027prophecy.com/radar/",
@@ -4836,12 +6348,40 @@
     "page": "/blog/one-label/",
     "target": "847f56a60fe5bc27"
   },
+  "linkpbdihoapbjid": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/he/blog/600-metres/",
+    "target": "ff6be41109efa072"
+  },
   "linkpbdpojebplcf": {
     "area": "article",
     "destination": "https://github.com/mastas3/short-film-sfx",
     "label": "Short Film SFX",
     "page": "/blog/sound-of-a-cut/",
     "target": "255d0fecfbc256e1"
+  },
+  "linkpbgdmpoclcfd": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/blog/who-connects-us/",
+    "target": "cdbf446107cd55a3"
+  },
+  "linkpbhohalhjaac": {
+    "area": "nav",
+    "destination": "/he/blog/who-connects-us/",
+    "label": "עברית",
+    "page": "/blog/who-connects-us/",
+    "target": "43a77cfb5a1ba524"
+  },
+  "linkpbikbmlfigod": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "Name portraits",
+    "page": "/blog/who-connects-us/",
+    "target": "46b2213428ea2745"
   },
   "linkpbkpnlbnlepm": {
     "area": "nav",
@@ -4857,6 +6397,13 @@
     "page": "/he/play/",
     "target": "dac19ec47d18006f"
   },
+  "linkpdggajhklljh": {
+    "area": "article",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/600-metres/",
+    "target": "5aa768608d2182de"
+  },
   "linkpdhnobijhkmj": {
     "area": "article",
     "destination": "/about/",
@@ -4870,6 +6417,13 @@
     "label": "3D Bodygraph",
     "page": "/blog/three-agents/",
     "target": "243c9437e4f4a9e1"
+  },
+  "linkpekbkpbdkofb": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "255d0fecfbc256e1"
   },
   "linkpencoalfpldp": {
     "area": "footer",
@@ -4892,6 +6446,27 @@
     "page": "/he/blog/one-label/",
     "target": "9e24dd37b7e344ad"
   },
+  "linkpfjfpobccmng": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/he/blog/600-metres/",
+    "target": "81b4454c88c00708"
+  },
+  "linkpfmfcbpebhbd": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "81b4454c88c00708"
+  },
+  "linkpfndpgkjioim": {
+    "area": "article",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/who-connects-us/",
+    "target": "ef8b17ff6a148af2"
+  },
   "linkpfohnojhhfgd": {
     "area": "main",
     "destination": "/he/gap/#hello",
@@ -4905,6 +6480,13 @@
     "label": "Three agents. How many people?",
     "page": "/blog/empty-network/",
     "target": "b0f622643660639c"
+  },
+  "linkpgbjmmcnggef": {
+    "area": "main",
+    "destination": "/blog/600-metres/",
+    "label": "02 600 metres apart. Why no match? Play",
+    "page": "/blog/",
+    "target": "d2664f117230060d"
   },
   "linkpgdoimkoapjp": {
     "area": "footer",
@@ -4933,6 +6515,20 @@
     "label": "BizCupid",
     "page": "/he/blog/one-label/",
     "target": "7c5b7ec97b99695d"
+  },
+  "linkpihlblnmiagh": {
+    "area": "nav",
+    "destination": "/blog/who-connects-us/",
+    "label": "01 Bridge",
+    "page": "/blog/600-metres/",
+    "target": "ecaba9fadb3ca2f2"
+  },
+  "linkpikhegjblfel": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "פלאפל בלחץ",
+    "page": "/he/blog/who-connects-us/",
+    "target": "3fa7e45d24220bb6"
   },
   "linkpikknbjegfhi": {
     "area": "footer",
@@ -4969,12 +6565,26 @@
     "page": "/he/about/",
     "target": "ef6dd4728c136221"
   },
+  "linkpjjgfgcpcmep": {
+    "area": "nav",
+    "destination": "/he/blog/did-the-agent-forget/",
+    "label": "03 זיכרון",
+    "page": "/he/blog/accidental-invention/",
+    "target": "6ba7c53eb263d42f"
+  },
   "linkpjlbgidhlbpl": {
     "area": "footer",
     "destination": "/gap/#start",
     "label": "Work with me via GAP →",
     "page": "/blog/find-a-marketing-partner/",
     "target": "c5281192765f7e7f"
+  },
+  "linkpjnfbbppflid": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "Name portraits",
+    "page": "/blog/did-the-agent-forget/",
+    "target": "46b2213428ea2745"
   },
   "linkpkbhanicmjcg": {
     "area": "main",
@@ -5017,6 +6627,13 @@
     "label": "Stas",
     "page": "/blog/time-saved/",
     "target": "5aa768608d2182de"
+  },
+  "linkpmoembgaghch": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "דיוקן לפי שם",
+    "page": "/he/blog/did-the-agent-forget/",
+    "target": "46b2213428ea2745"
   },
   "linkpngacgjhanpp": {
     "area": "main",
@@ -5094,5 +6711,12 @@
     "label": "איך לבדוק שותפות",
     "page": "/he/blog/time-saved/",
     "target": "e04b01e57df7189f"
+  },
+  "linkpponccgojjlp": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/",
+    "label": "אוטומציה לעסקים",
+    "page": "/he/blog/who-connects-us/",
+    "target": "ef6dd4728c136221"
   }
 }

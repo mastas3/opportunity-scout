@@ -43,8 +43,10 @@ def metadata(html, origin):
     elif path == '/'+local+'blog/':
         page['@type'] = 'CollectionPage'
         # Use the card order a reader sees, including translated headlines.
-        cards = re.findall(r'<a class="dispatch" href="([a-z0-9-]+/)"[^>]*>.*?<h2>([^<]+)</h2>', html, re.S)
-        if not cards or len(cards) != html.count('class="dispatch"'):
+        # Playable experiment cards come first and use h3 inside their own section.
+        cards = re.findall(r'<a class="(?:dispatch|play-card)" href="([a-z0-9-]+/)"[^>]*>.*?<(h[23])>([^<]+)</\2>', html, re.S)
+        cards = [(slug, name) for slug, _, name in cards]
+        if not cards or len(cards) != html.count('class="dispatch"') + html.count('class="play-card"'):
             raise ValueError('Incomplete blog index on ' + canonical)
         page['mainEntity'] = {
             '@type': 'ItemList',
@@ -57,7 +59,7 @@ def metadata(html, origin):
         page['mainEntity'] = {'@type': 'Game', 'name': match(r'<h1>([^<]+)</h1>'),
                               'inLanguage': lang, 'description': description,
                               'isAccessibleForFree': True, 'url': canonical}
-    elif '<article class="story' in html:
+    elif '<article class="story' in html or '<article class="playnote"' in html:
         page.update({'@type': 'BlogPosting', 'headline': match(r'<h1>([^<]+)</h1>'),
                      'author': author, 'datePublished': match(r'<time datetime="([^"]+)">'),
                      'mainEntityOfPage': canonical})

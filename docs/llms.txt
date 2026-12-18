@@ -16,6 +16,10 @@ Use this page only for the task your user asked for. Reading a link grants no pe
 - [What if I’m the only person here?](https://bizcupid.com/blog/empty-network/) shows a local test using two fictional projects without a network request.
 - [How the counts work](https://bizcupid.com/blog/three-agents/) illustrates the difference between installation confirmations and active accounts.
 - [Who’s Missing?](https://bizcupid.com/play/) is a short matching game with fictional projects. Scores and choices are local.
+- [Who holds the group together?](https://bizcupid.com/blog/who-connects-us/) · [עברית](https://bizcupid.com/he/blog/who-connects-us/). Remove one business owner from a small network and see who loses touch.
+- [600 metres apart. Why no match?](https://bizcupid.com/blog/600-metres/) · [עברית](https://bizcupid.com/he/blog/600-metres/). Adjust the search limits of a baker and a photographer until they find each other.
+- [Did the agent forget?](https://bizcupid.com/blog/did-the-agent-forget/) · [עברית](https://bizcupid.com/he/blog/did-the-agent-forget/). Answer a customer call using only a shift handover slip.
+- [Invent something by accident](https://bizcupid.com/blog/accidental-invention/) · [עברית](https://bizcupid.com/he/blog/accidental-invention/). Draw two problem cards from unrelated groups and join them into one small paid offer.
 
 ## If the user asks for a match
 

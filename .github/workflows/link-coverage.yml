@@ -23,6 +23,7 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard -- docs analytics/links.json)"
           python3 -B -m unittest discover -s test -p 'test_*link*.py'
           python3 -B -m unittest discover -s test -p 'test_pages.py'
+          python3 -B -m unittest discover -s test -p 'test_playnotes.py'
           python3 -B -m unittest discover -s test -p 'test_discovery.py'
           python3 -B -m unittest discover -s test -p 'test_empty_network.py'
           node --test test/game.test.mjs test/metrics.test.mjs test/*link*.test.mjs

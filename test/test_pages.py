@@ -72,7 +72,12 @@ class PageTests(unittest.TestCase):
                 self.assertTrue(path.startswith(prefix + 'blog/'))
                 page = (DOCS / path / 'index.html').read_text(encoding='utf8')
                 self.assertIn('rel="canonical" href="' + url + '"', page)
-                self.assertIn('class="lab"', page)
+                if '<article class="playnote"' in page:
+                    # Playable experiments carry a game mount and share row in place of a lab block.
+                    self.assertEqual(page.count('<div id="workbench" data-game="'), 1)
+                    self.assertEqual(page.count('id="share-status"'), 1)
+                else:
+                    self.assertIn('class="lab"', page)
                 self.assertIn('media-src \'self\'', page)
                 self.assertEqual(page.count('id="counts-toggle"'), 1)
                 self.assertNotIn('autoplay', page)

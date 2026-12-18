@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 from discovery import publish_index
 from labs import lab
 from play import play_page
+import playnotes
 from portfolio import featured, human_design, more
 from posts import posts
 
@@ -34,7 +35,7 @@ origin = 'https://bizcupid.com/'
 github = 'https://github.com/mastas3/'
 repo = github + 'opportunity-scout/'
 footer_pattern = r'<footer class="studio"(?: id="projects")?>.*?</footer>'
-versions = {'metrics': '6', 'scout': '94', 'orbit': '2'}
+versions = {'metrics': '7', 'scout': '94', 'orbit': '2'}
 landmarks = ('header', 'nav', 'main', 'footer', 'aside', 'article')
 generated = r'\s+data-link="link[a-p]{12}"'
 catalog = {}
@@ -310,6 +311,18 @@ def build(he):
     channel = ET.SubElement(rss,"channel")
     for k,v in [('title',title+' · '+brand),('link',origin+locale+'blog/'),('description',intro),('language',lang)]:
         ET.SubElement(channel,k).text=v
+    # The four playable experiments come first in the feed and on the index.
+    for game in playnotes.games:
+        route = locale+'blog/'+game['slug']+'/'
+        base = '../'*route.count('/')
+        brandlink = re.sub('href="[^"]+"',f'href="{base+locale}"',brandmark)
+        brandlink = re.sub('src="[^"]+"',f'src="{base}pair.svg"',brandlink)
+        save(docs/route/'index.html', playnotes.page(
+            game, he, origin, brandlink, footer(source,base,base+locale,lang), versions['metrics'], blog, title))
+        item = ET.SubElement(channel,'item')
+        for k,v in [('title',pick(game['title'])),('link',origin+route),('guid',origin+route),
+                    ('description',pick(game['description']))]:
+            ET.SubElement(item,k).text=v
     for i, post in enumerate([None]+posts):
         suffix = 'blog/' + (post['slug']+'/' if post else '')
         route = locale+suffix
@@ -324,6 +337,7 @@ def build(he):
         brandlink = re.sub('src="[^"]+"',f'src="{base}pair.svg"',brandlink)
         byline = f'<a class="author" data-count="about" href="{local}about/">{brand}</a>'
         nav = f'<a href="{local}blog/">{blog}</a>' if post else f'<a data-count="about" href="{local}about/">{t("About","אודות")}</a>'
+        shelf_css = f'\n  <link rel="stylesheet" href="{base}blog/playnote.css?v={playnotes.assets["playnote"]}">'
         if post:
             item = ET.SubElement(channel,'item')
             for k,v in [('title',page_title),('link',origin+route),('guid',origin+route),('description',description)]:
@@ -353,6 +367,7 @@ def build(he):
   <div><span class="kicker">{kinds[entry["kind"]]}</span><h2>{escape(pick(entry["title"]))}</h2>{excerpt}</div>
 </a>''')
             content = f'''<div class="mast"><h1>{title}</h1><span>{t("A blog by","בלוג מאת")} {byline}</span></div>
+{playnotes.shelf(he, base)}
 <div class="dispatches">'''+'\n'.join(cards)+'</div>\n<a class="feed" href="feed.xml">RSS</a>'
         html = f'''<!doctype html>
 <html lang="{lang}" dir="{direction}">
@@ -371,7 +386,7 @@ def build(he):
   <meta property="og:image" content="{origin}{art}">
   <meta property="og:url" content="{origin}{route}">
   <link rel="stylesheet" href="{base}scout.css?v=95">
-  <link rel="stylesheet" href="{base}blog/notes.css?v=2">
+  <link rel="stylesheet" href="{base}blog/notes.css?v=2">{'' if post else shelf_css}
   <script defer src="{base}metrics.js?v={versions["metrics"]}"></script>
   <script defer src="{base}blog/notes.js?v=2"></script>
 </head>
