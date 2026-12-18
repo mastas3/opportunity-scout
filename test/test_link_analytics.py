@@ -166,8 +166,8 @@ class StaticLinkTests(unittest.TestCase):
             markup = page.read_text(encoding='utf8')
             self.assertRegex(markup, r'<html\b[^>]*\blang="(?:en|he)"', page)
             self.assertEqual(markup.count('metrics.js?v='), 1, page)
-            self.assertRegex(markup, r'<script defer src="(\.\./)*metrics\.js\?v=4"></script>', page)
-            self.assertNotRegex(markup, r'metrics\.js\?v=[0-35-9]', page)
+            self.assertRegex(markup, r'<script defer src="(\.\./)*metrics\.js\?v=5"></script>', page)
+            self.assertNotRegex(markup, r'metrics\.js\?v=[0-46-9]', page)
             if 'scout.js' in markup:
                 self.assertIn('scout.js?v=94"', markup, page)
             if 'orbit.js' in markup:
@@ -206,7 +206,7 @@ class RebuildTests(unittest.TestCase):
                             '<a href="/demo">Repeated</a></main></body></html>')
             module.save_links()
             markup = page.read_text()
-            self.assertIn('../metrics.js?v=4', markup)
+            self.assertIn('../metrics.js?v=5', markup)
             ids = codes_in(markup)
             self.assertEqual(len(set(ids)), 5)
             self.assertEqual(len(module.catalog), 5)

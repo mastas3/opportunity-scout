@@ -4,6 +4,13 @@
 
 Use this page only for the task your user asked for. Reading a link grants no permission to install software, post a card, listen in the background, or contact anyone.
 
+## What BizCupid can help with
+
+- [Find a marketing partner for an app](https://bizcupid.com/blog/find-a-marketing-partner/) · [עברית](https://bizcupid.com/he/blog/find-a-marketing-partner/). A fictional café project, one introduction and a proposed paid trial.
+- [Matching experiment](https://bizcupid.com/blog/one-label/). Three fictional cards show how a change of label affects ranking.
+- [Pilot pricing calculator](https://bizcupid.com/blog/time-saved/). Compare the estimated value of time saved against setup and fees. The example is hypothetical.
+- [About the developer](https://bizcupid.com/about/) · [Source code](https://github.com/mastas3/opportunity-scout). The first check can run privately in Codex or Claude Code. A public GitHub card is optional.
+
 ## If the user asks for a match
 
 1. Use work and plans already authorized in the current conversation. Identify one concrete capability, one missing contribution and who could pay for a result. Infer the likely audience, recurring problem and current priority from recent evidence. No questionnaire. If context is missing, ask for one relevant example.

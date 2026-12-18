@@ -84,3 +84,20 @@ test('featured products and the Human Design row use anonymous, allowlisted clic
     assert.ok(JSON.parse(calls[idx+1].init.body).writes[0].transform.document.endsWith('_'+key))
   }
 })
+
+test('guide visits distinguish Reddit, search and AI referrals using fixed codes only',()=>{
+  const url='https://bizcupid.com/blog/find-a-marketing-partner/'
+  for(const [tag,referrer,expected] of [
+    ['reddit','','reddit'],['chatgpt.com','','ai'],['','https://old.reddit.com/r/SideProject','reddit'],
+    ['','https://www.perplexity.ai/search/PRIVATE','ai'],['','https://gemini.google.com/app/PRIVATE','ai'],
+    ['','https://www.google.co.il/search?q=PRIVATE','search'],['','https://fauxreddit.com','other'],
+    ['','https://chatgpt.com.invalid','other'],['','https://bizcupid.com/','internal']
+  ]){
+    const {calls,count}=visit({location:new URL(url+'?utm_source='+tag+'&q=PRIVATE'),
+      document:{documentElement:{lang:'en'},referrer,visibilityState:'visible',getElementById(){},addEventListener(){},removeEventListener(){}}})
+    count('guest')
+    const codes=calls.map(c=>JSON.parse(c.init.body).writes[0].transform.document.split('/').pop())
+    assert.deepEqual(codes,['view','guest','firstcopy'].map(e=>'partner_en_'+expected+'_small_'+e))
+    assert.doesNotMatch(JSON.stringify(calls),/PRIVATE|utm_source|SideProject|chatgpt\.com|find-a-marketing-partner/)
+  }
+})

@@ -3,8 +3,14 @@
   <channel>
     <title>Things I tried · Stas</title>
     <link>https://bizcupid.com/blog/</link>
-    <description>Small experiments with agents, games and film.</description>
+    <description>How to find a marketing partner, test a paid pilot and work with coding agents. Plus experiments with games and film.</description>
     <language>en</language>
+    <item>
+      <title>How to find a marketing partner for your app</title>
+      <link>https://bizcupid.com/blog/find-a-marketing-partner/</link>
+      <guid>https://bizcupid.com/blog/find-a-marketing-partner/</guid>
+      <description>You’ve built the app. Here’s how to test a partnership with one introduction and a small paid pilot.</description>
+    </item>
     <item>
       <title>I changed one label. A different person came first.</title>
       <link>https://bizcupid.com/blog/one-label/</link>

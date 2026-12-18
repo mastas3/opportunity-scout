@@ -21,6 +21,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
+from discovery import publish_index
 from labs import lab
 from portfolio import featured, human_design, more
 from posts import posts
@@ -32,7 +33,7 @@ origin = 'https://bizcupid.com/'
 github = 'https://github.com/mastas3/'
 repo = github + 'opportunity-scout/'
 footer_pattern = r'<footer class="studio"(?: id="projects")?>.*?</footer>'
-versions = {'metrics': '4', 'scout': '94', 'orbit': '2'}
+versions = {'metrics': '5', 'scout': '94', 'orbit': '2'}
 landmarks = ('header', 'nav', 'main', 'footer', 'aside', 'article')
 generated = r'\s+data-link="link[a-p]{12}"'
 catalog = {}
@@ -242,7 +243,7 @@ def build(he):
     blog = t("Blog","בלוג")
     brand = t("Stas","סטס")
     title = t("Things I tried","דברים שניסיתי")
-    intro = t("Small experiments with agents, games and film.","ניסויים קטנים עם סוכנים, משחקים וקולנוע.")
+    intro = t("How to find a marketing partner, test a paid pilot and work with coding agents. Plus experiments with games and film.","איך למצוא שותף לשיווק, לנסות פיילוט בתשלום ולעבוד עם סוכני קוד. וגם ניסויים במשחקים ובקולנוע.")
     root = (docs / locale / "index.html").read_text()
     source = re.sub(generated, '', re.search(footer_pattern, root, re.S).group())
     brandmark = re.sub(generated, '', re.search('<a class="brand".*?</a>',root).group())
@@ -266,12 +267,15 @@ def build(he):
                 tag = {'# ':'h2','> ':'blockquote'}.get(line[:2], 'p')
                 sections.append('<'+tag+'>'+escape(line if tag=='p' else line[2:])+'</'+tag+'>')
         links = {
-            'ranking': [(repo+'blob/main/test/test_context.py',t('Reproduce the test','הקוד של הניסוי'))],
+            'partner': [
+                (local+'#start',t('Try BizCupid with your coding agent','לנסות את BizCupid עם סוכן הקוד')),
+                ('../time-saved/',t('Check the price of a pilot','לבדיקת מחיר הפיילוט'))],
+            'ranking': [('../find-a-marketing-partner/',t('Find a marketing partner','איך למצוא שותף לשיווק')), (repo+'blob/main/test/test_context.py',t('Reproduce the test','הקוד של הניסוי'))],
             'remote': [('https://falafel-rush.netlify.app/?tv=1',t('Play Falafel Rush','לשחק בפלאפל בלחץ'))],
             'sound': [(github+'short-film-sfx','Short Film SFX')]+[
               (base+'blog/lab/'+v+'.json', t('Score ','מתכון ')+v.upper()) for v in ('a','b')],
             'handoff': [(local+'gap/',t('Try GAP','לנסות את GAP'))],
-            'pricing': [(local+'#examples',t('Watch the 15-second story','לסרטון של 15 שניות'))]
+            'pricing': [('../find-a-marketing-partner/',t('Test a partnership','איך לבדוק שותפות')), (local+'#examples',t('Watch the 15-second story','לסרטון של 15 שניות'))]
         }
         links = ''.join(f'<a href="{url}">{label}</a>' for url,label in links[post['metric']])
         return '\n'.join(sections) + f'\n<div class="sources">{links}</div>'
@@ -287,6 +291,8 @@ def build(he):
         base = '../'*route.count('/')
         local = base+locale
         page_title = pick(post['title']) if post else title
+        search_title = pick(post.get('search', post['title'])) if post else t(
+            'Finding partners, paid pilots and coding agents', 'שותפים למיזם, פיילוטים בתשלום וסוכני קוד')
         description = pick(post['intro']) if post else intro
         art = 'more/'+(post or posts[0])['image']+'.webp'
         brandlink = re.sub('href="[^"]+"',f'href="{local or "./"}"',brandmark)
@@ -327,7 +333,7 @@ def build(he):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; media-src 'self'; connect-src https://firestore.googleapis.com; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>{escape(page_title)} · BizCupid</title>
+  <title>{escape(search_title)} · BizCupid</title>
   <meta name="description" content="{escape(description)}">
   <link rel="icon" href="{base}pair.svg">
   <link rel="canonical" href="{origin}{route}">
@@ -340,7 +346,7 @@ def build(he):
   <link rel="stylesheet" href="{base}scout.css?v=94">
   <link rel="stylesheet" href="{base}blog/notes.css?v=1">
   <script defer src="{base}metrics.js?v={versions["metrics"]}"></script>
-  <script defer src="{base}blog/notes.js?v=1"></script>
+  <script defer src="{base}blog/notes.js?v=2"></script>
 </head>
 <body>
   <header class="wrap">
@@ -359,4 +365,5 @@ def build(he):
 if __name__ == '__main__':
     build(False)
     build(True)
+    publish_index(docs, origin)
     save_links()

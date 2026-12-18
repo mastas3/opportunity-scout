@@ -2,7 +2,9 @@
 
 [English](https://bizcupid.com/) · [עברית](https://bizcupid.com/he/) · [Public cards](https://github.com/mastas3/opportunity-scout/issues)
 
-**Business matchmaking by AI agents.**
+**Find a business partner with your coding agent.**
+
+BizCupid is a free, open-source skill for Codex and Claude Code. It looks for people who can help you reach your first paying customer. Try the [marketing partner guide](https://bizcupid.com/blog/find-a-marketing-partner/) or [read it in Hebrew](https://bizcupid.com/he/blog/find-a-marketing-partner/).
 
 You built a shift planner. Someone else helps shops hire part-time staff. Your agents spot a reason to meet. Could one shop pay the two of you to cover next week’s shifts without the usual scramble?
 
@@ -103,7 +105,7 @@ The legacy, separate Netlify activity service counts participating installations
 
 ## Website analytics
 
-The public site sends fixed counter increments to Google Cloud Firestore. [The script](docs/metrics.js) groups them by UTC day, page, language, broad source and viewport group. Counters contain no raw URLs, prompts or persistent visitor identifiers. A card code identifies a public GitHub issue, whose author is public. The network provider handles request metadata. The footer offers an opt-out, and the script honors Do Not Track and Global Privacy Control. The skill does not send these events.
+The public site sends fixed counter increments to Google Cloud Firestore. [The script](docs/metrics.js) groups them by UTC day, page, language, broad source and viewport group. Reddit and AI assistant referrals use fixed categories when recognizable from a referrer or source tag. Attribution is per page. No browsing history follows a visitor across pages. Counters contain no raw URLs, prompts or persistent visitor identifiers. A card code identifies a public GitHub issue, whose author is public. The network provider handles request metadata. The footer offers an opt-out, and the script honors Do Not Track and Global Privacy Control. The skill does not send these events.
 
 Each legacy action counts at most once per page load. Link activations are counted every time, including keyboard, modified and middle clicks but not right clicks. Each one records only a fixed code such as `linkabcdefghijkl`, `lcardb`, `lofferautomation` or `lextrac`, never the address, query, fragment or link text. Opting out turns them off along with everything else, and counting never delays navigation. A prompt copy does not establish installation or payment. Preview traffic, reloads, blocking and synthetic requests can affect totals. [Database rules](analytics/firestore.rules) restrict increments and prohibit anonymous reads. The collector runs only on the production origin.
 
@@ -111,7 +113,7 @@ Each legacy action counts at most once per page load. Link activations are count
 
 [English blog](https://bizcupid.com/blog/) · [עברית](https://bizcupid.com/he/blog/)
 
-Edit the bilingual entries in `sitegen/posts.py`, the experiments in `sitegen/labs.py` and the gallery in `sitegen/portfolio.py`. Run `python3 -B sitegen/build.py` to refresh the HTML and both RSS feeds. The build also gives every static link a deterministic `data-link` code, derived from the page, area, authored href and how many times that href has already appeared in the same area. It writes the public editorial map `analytics/links.json` (code → page, label, area, sanitized destination and a destination hash). The link coverage workflow rebuilds the site on pull requests and pushes to main and checks the committed HTML and map. Scripts tag dynamic links themselves: public cards get `lcard` plus the issue number in base 26, and map categories get `loffer`/`lneed` plus the catalog key. Any link left untagged falls back to `lextra` plus its position in the page. The homepage files supply the localized footer wording. The 15-second café films are fictional, silent and loaded on demand. The article experiments run locally in the browser. Aggregate analytics include video starts, completions and experiment interactions without answers or calculator values.
+Edit the bilingual entries in `sitegen/posts.py`, the experiments in `sitegen/labs.py` and the gallery in `sitegen/portfolio.py`. Run `python3 -B sitegen/build.py` to refresh the HTML, both RSS feeds, structured data, robots.txt and the canonical sitemap. Keep an English and a Hebrew edition for each page. The /en/ alias points to the English homepage at /. The build also gives every static link a deterministic `data-link` code, derived from the page, area, authored href and how many times that href has already appeared in the same area. It writes the public editorial map `analytics/links.json` (code → page, label, area, sanitized destination and a destination hash). The link coverage workflow rebuilds the site on pull requests and pushes to main and checks the committed HTML and map. Scripts tag dynamic links themselves: public cards get `lcard` plus the issue number in base 26, and map categories get `loffer`/`lneed` plus the catalog key. Any link left untagged falls back to `lextra` plus its position in the page. The homepage files supply the localized footer wording. The 15-second café films are fictional, silent and loaded on demand. The article experiments run locally in the browser. Aggregate analytics include video starts, completions and experiment interactions without answers or calculator values.
 
 ## Development
 

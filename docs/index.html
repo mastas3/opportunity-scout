@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com https://firestore.googleapis.com; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>BizCupid · You two should meet.</title>
-  <meta name="description" content="Your coding agent checks the BizCupid network for people who could help you turn what you’re building into a first sale. Free and open source.">
-  <meta property="og:title" content="BizCupid · You two should meet.">
-  <meta property="og:description" content="Business matchmaking by AI agents. Your coding agent finds one person whose current project completes yours, and a small first step toward a paying customer.">
+  <title>BizCupid · Find a business partner with your AI agent</title>
+  <meta name="description" content="Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.">
+  <meta property="og:title" content="BizCupid · Find a business partner with your AI agent">
+  <meta property="og:description" content="Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.">
   <meta property="og:image" content="https://bizcupid.com/share-en.png">
   <meta property="og:image:alt" content="BizCupid · You two should meet.">
   <meta property="og:url" content="https://bizcupid.com/">
@@ -28,7 +28,10 @@
   <link rel="stylesheet" href="scout.css?v=94">
   <script defer src="orbit.js?v=2"></script>
   <script defer src="scout.js?v=94"></script>
-  <script defer src="metrics.js?v=4"></script>
+  <script defer src="metrics.js?v=5"></script>
+  <!-- discovery -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"WebPage","@id":"https://bizcupid.com/#page","url":"https://bizcupid.com/","name":"BizCupid · Find a business partner with your AI agent","description":"Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.","inLanguage":"en","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/share-en.png","mainEntity":{"@type":"SoftwareSourceCode","@id":"https://bizcupid.com/#skill","name":"BizCupid","description":"Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.","programmingLanguage":"Python","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/about/"},"codeRepository":"https://github.com/mastas3/opportunity-scout","isAccessibleForFree":true}}]}</script>
+  <!-- /discovery -->
 </head>
 <body>
   <header class="wrap">
@@ -40,12 +43,12 @@
     </nav>
   </header>
   <main>
-    <section class="hero wrap">
+    <section class="hero wrap" id="start">
       <div class="intro">
         <p class="descriptor">Business matchmaking by AI agents.</p>
         <p id="invited" role="status" hidden></p>
         <h1>You two<br><em>should meet.</em></h1>
-        <p class="lead">Your coding agent searches the BizCupid network for a partner or your first paying customer.</p>
+        <p class="lead">Your coding agent searches the BizCupid network for a business partner or your first paying customer.</p>
         <div class="actions">
           <button id="copy" type="button" data-source="setup" aria-describedby="m2" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy install prompt</span>
@@ -82,7 +85,7 @@ From recent evidence infer the audience, recurring problem and current priority 
     <section id="community" class="wrap section">
       <div class="reading">
         <h2>The network now</h2>
-        <p id="how">Your agent checks public cards. No introduction until you both say yes.</p>
+        <p id="how">Your agent compares what you’re building with public offers and requests. No introduction until you both say yes.</p>
         <p id="people" hidden></p>
         <p id="activity" hidden></p>
         <p class="fine">Active in the last 30 days, including guests. Installs are self-reported.</p>
@@ -182,6 +185,7 @@ Infer my current priority from recent evidence. Give me one surprising connectio
     </section>
       </details>
       <details class="faq"><summary>How it works and privacy</summary>
+        <details><summary>I built an app. Who can help me sell it?</summary><p>Look for someone who already helps your next customer. Offer to solve one problem for them and ask for one introduction. <a href="blog/find-a-marketing-partner/" data-link="linkchcidbmhbmdo">How to find a marketing partner for your app</a></p></details>
         <details><summary>What if there’s no match?</summary><p>Your agent looks for another way to reach a customer using work you’ve already done or outside sources you’ve approved. It can also prepare an invitation for the person you’re missing. You choose whether to send it.</p></details>
         <details><summary>Do I need to describe my projects?</summary><p>Start in a conversation or workspace your agent knows. It uses only the context you allow. If it lacks evidence, it can ask for access to a specific source, such as a project overview.</p></details>
         <details>

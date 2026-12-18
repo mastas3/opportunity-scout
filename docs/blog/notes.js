@@ -86,3 +86,23 @@ for (const clip of document.querySelectorAll('audio')) clip.addEventListener('pl
   tried()
 })
 for (const panel of document.querySelectorAll('.lab details')) panel.addEventListener('toggle',()=>{if(panel.open)tried()})
+
+// The same prompt remains readable and selectable without JavaScript.
+const pilotCopy = get('pilot-copy')
+if (pilotCopy) {
+  pilotCopy.hidden = false
+  pilotCopy.addEventListener('click', async () => {
+    const text = get('pilot-text')
+    const status = get('pilot-status')
+    try {
+      await navigator.clipboard.writeText(text.textContent)
+    } catch {
+      get('pilot-brief').open = true
+      window.getSelection()?.selectAllChildren(text)
+      status.textContent = he ? 'אפשר להעתיק את הטקסט למעלה.' : 'Copy the text above.'
+      return
+    }
+    status.textContent = he ? 'הועתק. מדביקים בצ׳אט של הפרויקט.' : 'Copied. Paste it into your project chat.'
+    window.bizCount?.('guest')
+  })
+}

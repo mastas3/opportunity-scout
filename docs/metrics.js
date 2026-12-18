@@ -2,7 +2,7 @@
 ;(() => {
   const pages = {'/':'home','/en/':'home','/he/':'home','/gap/':'gap','/he/gap/':'gap','/about/':'about','/he/about/':'about'}
   const notes = {'':'blog','one-label/':'ranking','falafel-remote/':'remote',
-    'sound-of-a-cut/':'sound','two-agents/':'handoff','time-saved/':'pricing'}
+    'sound-of-a-cut/':'sound','two-agents/':'handoff','time-saved/':'pricing','find-a-marketing-partner/':'partner'}
   for (const [path,code] of Object.entries(notes)) {
     pages['/blog/'+path] = pages['/he/blog/'+path] = code
   }
@@ -43,15 +43,19 @@
     if (/^#(card-|pair-|need-)/.test(location.hash)) return 'invite'
     const tag = new URLSearchParams(location.search).get('utm_source')?.toLowerCase()
     if (['facebook','fb'].includes(tag) || new URLSearchParams(location.search).has('fbclid')) return 'facebook'
+    if (['reddit','reddit.com'].includes(tag)) return 'reddit'
+    if (['chatgpt','chatgpt.com','perplexity','perplexity.ai','claude.ai','gemini.google.com'].includes(tag)) return 'ai'
     if (['github','search','social','invite'].includes(tag)) return tag
     if (!document.referrer) return 'direct'
     let host
     try { host = new URL(document.referrer).hostname } catch { return 'other' }
+    if (/(^|\.)(reddit\.com|redd\.it)$/.test(host)) return 'reddit'
+    if (/(^|\.)(chatgpt\.com|chat\.openai\.com|gemini\.google\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com|grok\.com)$/.test(host)) return 'ai'
     if (host === location.hostname) return 'internal'
     if (/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/.test(host)) return 'facebook'
     if (/(^|\.)github\.com$/.test(host)) return 'github'
     if (/(^|\.)(google\.(com|co\.il|[a-z]{2})|bing\.com|duckduckgo\.com)$/.test(host)) return 'search'
-    if (/(^|\.)(t\.co|x\.com|linkedin\.com|instagram\.com|reddit\.com|threads\.net)$/.test(host)) return 'social'
+    if (/(^|\.)(t\.co|x\.com|linkedin\.com|instagram\.com|threads\.net)$/.test(host)) return 'social'
     return 'other'
   }
   const prefix = [page,lang,source(),innerWidth < 790 ? 'small' : 'wide'].join('_')

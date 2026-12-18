@@ -3,8 +3,14 @@
   <channel>
     <title>דברים שניסיתי · סטס</title>
     <link>https://bizcupid.com/he/blog/</link>
-    <description>ניסויים קטנים עם סוכנים, משחקים וקולנוע.</description>
+    <description>איך למצוא שותף לשיווק, לנסות פיילוט בתשלום ולעבוד עם סוכני קוד. וגם ניסויים במשחקים ובקולנוע.</description>
     <language>he</language>
+    <item>
+      <title>איך למצוא שותף לשיווק האפליקציה שלך</title>
+      <link>https://bizcupid.com/he/blog/find-a-marketing-partner/</link>
+      <guid>https://bizcupid.com/he/blog/find-a-marketing-partner/</guid>
+      <description>האפליקציה עובדת. איך בודקים אם מצאתם שותף מתאים בעזרת היכרות אחת ופיילוט קטן בתשלום?</description>
+    </item>
     <item>
       <title>שיניתי תגית אחת. פתאום מישהו אחר עלה למקום הראשון.</title>
       <link>https://bizcupid.com/he/blog/one-label/</link>

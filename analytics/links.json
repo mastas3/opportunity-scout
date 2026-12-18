@@ -13,12 +13,33 @@
     "page": "/he/blog/falafel-remote/",
     "target": "2b79b3bf1d9fa407"
   },
+  "linkaanepgiopban": {
+    "area": "main",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "איך למצוא שותף לשיווק האפליקציה שלך",
+    "page": "/he/",
+    "target": "e04b01e57df7189f"
+  },
+  "linkabbjegfnloda": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "255d0fecfbc256e1"
+  },
   "linkabeljlhhkjgj": {
     "area": "footer",
     "destination": "https://github.com/mastas3/nano-banana-character-bible",
     "label": "מדריך דמויות",
     "page": "/he/gap/",
     "target": "9e24dd37b7e344ad"
+  },
+  "linkabfdaicgimoo": {
+    "area": "article",
+    "destination": "/he/blog/time-saved/",
+    "label": "לבדיקת מחיר הפיילוט",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "082c9f796959e183"
   },
   "linkabfgjblpomji": {
     "area": "footer",
@@ -27,12 +48,26 @@
     "page": "/about/",
     "target": "cdbf446107cd55a3"
   },
+  "linkabngmimjmhcc": {
+    "area": "article",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "5aa768608d2182de"
+  },
   "linkacaookeibnka": {
     "area": "nav",
     "destination": "/blog/",
     "label": "Blog",
     "page": "/blog/two-agents/",
     "target": "ed225fa46b35a99f"
+  },
+  "linkacdknjjkcelg": {
+    "area": "aside",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "How to find a marketing partner for your app",
+    "page": "/blog/time-saved/",
+    "target": "9160b8f21521bb35"
   },
   "linkacpmndfcggal": {
     "area": "footer",
@@ -48,6 +83,13 @@
     "page": "/blog/sound-of-a-cut/",
     "target": "5aa768608d2182de"
   },
+  "linkadleiplcgmjh": {
+    "area": "article",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "ef8b17ff6a148af2"
+  },
   "linkadnokdhbmobn": {
     "area": "footer",
     "destination": "https://2027prophecy.com/radar/",
@@ -61,6 +103,13 @@
     "label": "3D Bodygraph",
     "page": "/en/",
     "target": "243c9437e4f4a9e1"
+  },
+  "linkaeabfepifkfe": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "פלאפל בלחץ",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "3fa7e45d24220bb6"
   },
   "linkaejiojkmoobi": {
     "area": "footer",
@@ -104,12 +153,26 @@
     "page": "/blog/one-label/",
     "target": "64e3a4996b7aed9c"
   },
+  "linkahoafebcjbdi": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "7515a996888d9369"
+  },
   "linkahomcgbcdbgf": {
     "area": "footer",
     "destination": "https://github.com/mastas3/opportunity-scout",
     "label": "GitHub ↗",
     "page": "/gap/",
     "target": "962619abd387ce03"
+  },
+  "linkaidkamilgpdg": {
+    "area": "footer",
+    "destination": "/he/about/",
+    "label": "סטס",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "ef8b17ff6a148af2"
   },
   "linkaikohopmifeb": {
     "area": "footer",
@@ -173,6 +236,13 @@
     "label": "1:1 AI lessons",
     "page": "/blog/time-saved/",
     "target": "0616fc40159b1122"
+  },
+  "linkaobnopepojki": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/",
+    "label": "Field Notes",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "011990acc298db25"
   },
   "linkaolcajpdncki": {
     "area": "nav",
@@ -272,6 +342,13 @@
     "page": "/blog/one-label/",
     "target": "7a9c524c3356920b"
   },
+  "linkbeefmaagieko": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/portable-intention",
+    "label": "Portable Intention",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "7515a996888d9369"
+  },
   "linkbeljcmenneim": {
     "area": "article",
     "destination": "/he/about/",
@@ -313,6 +390,13 @@
     "label": "Radar · Hebrew",
     "page": "/en/",
     "target": "cfa60c8effe874ec"
+  },
+  "linkbhnhbeaegoai": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "Name portraits",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "46b2213428ea2745"
   },
   "linkbicmkkgjcccl": {
     "area": "footer",
@@ -363,6 +447,13 @@
     "page": "/he/blog/",
     "target": "962619abd387ce03"
   },
+  "linkbkfmfeoijnef": {
+    "area": "article",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "Find a marketing partner",
+    "page": "/blog/one-label/",
+    "target": "9160b8f21521bb35"
+  },
   "linkbkgjjmmojpbi": {
     "area": "footer",
     "destination": "https://2027prophecy.com/",
@@ -383,6 +474,13 @@
     "label": "Pardes.studio",
     "page": "/blog/",
     "target": "64e3a4996b7aed9c"
+  },
+  "linkbkofffiogaih": {
+    "area": "nav",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "עברית",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "e04b01e57df7189f"
   },
   "linkblgcadnbgcoe": {
     "area": "footer",
@@ -454,6 +552,13 @@
     "page": "/he/blog/sound-of-a-cut/",
     "target": "077fc5d6e6539a58"
   },
+  "linkcdenldbjddli": {
+    "area": "header",
+    "destination": "/",
+    "label": "BizCupid",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "7a9c524c3356920b"
+  },
   "linkcdgbaegllpji": {
     "area": "footer",
     "destination": "https://github.com/mastas3/nano-banana-character-bible",
@@ -517,6 +622,20 @@
     "page": "/he/blog/",
     "target": "ed225fa46b35a99f"
   },
+  "linkcgnfmccehajm": {
+    "area": "article",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "איך למצוא שותף לשיווק",
+    "page": "/he/blog/one-label/",
+    "target": "e04b01e57df7189f"
+  },
+  "linkchcidbmhbmdo": {
+    "area": "main",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "How to find a marketing partner for your app",
+    "page": "/",
+    "target": "9160b8f21521bb35"
+  },
   "linkchhfnlmalobg": {
     "area": "footer",
     "destination": "https://hidden-village-tycoon.netlify.app/",
@@ -545,12 +664,26 @@
     "page": "/about/",
     "target": "88f22365970ac087"
   },
+  "linkcjijhbdffigh": {
+    "area": "aside",
+    "destination": "/blog/one-label/",
+    "label": "I changed one label. A different person came first.",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "152149f3e2710a51"
+  },
   "linkckekjeooaanm": {
     "area": "article",
     "destination": "/blog/lab/a.json",
     "label": "Score A",
     "page": "/blog/sound-of-a-cut/",
     "target": "2011b786db585db3"
+  },
+  "linkckgneghemkje": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "מדריך דמויות",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "9e24dd37b7e344ad"
   },
   "linkcllpfoagkfba": {
     "area": "main",
@@ -629,6 +762,13 @@
     "page": "/he/blog/sound-of-a-cut/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkdaiofigccnhm": {
+    "area": "header",
+    "destination": "/he/",
+    "label": "BizCupid",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "7c5b7ec97b99695d"
+  },
   "linkdaokffnbbfbp": {
     "area": "footer",
     "destination": "https://bodygraph-taupe.vercel.app/",
@@ -663,6 +803,13 @@
     "label": "שיעורי AI אישיים",
     "page": "/he/gap/",
     "target": "c33673d3ed9e582b"
+  },
+  "linkdcmhgigpicom": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "cdbf446107cd55a3"
   },
   "linkddhefdibcaie": {
     "area": "footer",
@@ -705,6 +852,13 @@
     "label": "אוטומציה לעסקים",
     "page": "/he/gap/",
     "target": "ef6dd4728c136221"
+  },
+  "linkdheggbkkpjhe": {
+    "area": "main",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "How to find a marketing partner for your app",
+    "page": "/en/",
+    "target": "9160b8f21521bb35"
   },
   "linkdhfbpmepdhad": {
     "area": "footer",
@@ -762,6 +916,13 @@
     "page": "/gap/",
     "target": "1d760c91104d912d"
   },
+  "linkdlagkbcfpamb": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "64e3a4996b7aed9c"
+  },
   "linkdlapfalpbldp": {
     "area": "nav",
     "destination": "/he/blog/one-label/",
@@ -789,13 +950,6 @@
     "label": "שיעורי AI אישיים",
     "page": "/he/blog/falafel-remote/",
     "target": "c33673d3ed9e582b"
-  },
-  "linkdndknnobidhf": {
-    "area": "aside",
-    "destination": "/he/blog/one-label/",
-    "label": "שיניתי תגית אחת. פתאום מישהו אחר עלה למקום הראשון.",
-    "page": "/he/blog/time-saved/",
-    "target": "63efe0791da0399b"
   },
   "linkdnheaokleoda": {
     "area": "footer",
@@ -1021,6 +1175,13 @@
     "page": "/blog/time-saved/",
     "target": "3fa7e45d24220bb6"
   },
+  "linkelalaoogmfnj": {
+    "area": "article",
+    "destination": "/#start",
+    "label": "Try BizCupid with your coding agent",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "b91f471978f4dfb0"
+  },
   "linkeldilodoomkp": {
     "area": "footer",
     "destination": "https://playa-the-space-between.netlify.app/",
@@ -1132,6 +1293,13 @@
     "label": "עברית",
     "page": "/gap/",
     "target": "fc24e0f1b603b5dc"
+  },
+  "linkfiippakeiboi": {
+    "area": "footer",
+    "destination": "/he/gap/#start",
+    "label": "לעבוד איתי דרך GAP ←",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "fedcd29fca433464"
   },
   "linkfjgjphdbaknp": {
     "area": "footer",
@@ -1273,6 +1441,13 @@
     "page": "/he/gap/",
     "target": "b4ead564b78c7031"
   },
+  "linkgbjaeibpoood": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/nano-banana-character-bible",
+    "label": "Character Bible",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "9e24dd37b7e344ad"
+  },
   "linkgcfibdkionfn": {
     "area": "footer",
     "destination": "https://bodygraph-taupe.vercel.app/",
@@ -1315,6 +1490,13 @@
     "page": "/he/blog/",
     "target": "847f56a60fe5bc27"
   },
+  "linkggcalfpnople": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/learn/",
+    "label": "שיעורי AI אישיים",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "c33673d3ed9e582b"
+  },
   "linkggclifjifeho": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -1353,7 +1535,7 @@
   "linkghklgjpoefkc": {
     "area": "main",
     "destination": "/blog/one-label/",
-    "label": "Experiment I changed one label. A different person came first. Three fictional p",
+    "label": "Experiment I changed one label. A different person came first.",
     "page": "/blog/",
     "target": "152149f3e2710a51"
   },
@@ -1461,6 +1643,13 @@
     "label": "Short Film SFX",
     "page": "/blog/time-saved/",
     "target": "255d0fecfbc256e1"
+  },
+  "linkhbddfcjcghif": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "Radar · Hebrew",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "cfa60c8effe874ec"
   },
   "linkhbfajjojgibj": {
     "area": "article",
@@ -1595,6 +1784,13 @@
     "page": "/blog/time-saved/",
     "target": "b2ee1f1524b20ca3"
   },
+  "linkhidiaemnhikc": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/radar/",
+    "label": "ספגטי קוסמי",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "cfa60c8effe874ec"
+  },
   "linkhiikdpphmlgc": {
     "area": "footer",
     "destination": "https://github.com/mastas3/opportunity-scout",
@@ -1608,6 +1804,13 @@
     "label": "Custom automation",
     "page": "/about/",
     "target": "b2ee1f1524b20ca3"
+  },
+  "linkhjedaonamonp": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "81b4454c88c00708"
   },
   "linkhkcngdgnhnip": {
     "area": "footer",
@@ -1770,6 +1973,13 @@
     "page": "/blog/",
     "target": "b2ee1f1524b20ca3"
   },
+  "linkicbdfepcnebp": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-director",
+    "label": "Short Film Director",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "81b4454c88c00708"
+  },
   "linkiclhegfigcbn": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -1783,6 +1993,13 @@
     "label": "סטס",
     "page": "/he/blog/time-saved/",
     "target": "ef8b17ff6a148af2"
+  },
+  "linkidkkpebgcojl": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "962619abd387ce03"
   },
   "linkidmoemjakeci": {
     "area": "nav",
@@ -1804,6 +2021,13 @@
     "label": "Name portraits",
     "page": "/en/",
     "target": "46b2213428ea2745"
+  },
+  "linkifbcingadehk": {
+    "area": "article",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "Test a partnership",
+    "page": "/blog/time-saved/",
+    "target": "9160b8f21521bb35"
   },
   "linkifckafhhdfdo": {
     "area": "footer",
@@ -1853,6 +2077,13 @@
     "label": "What just hit the floor?",
     "page": "/blog/falafel-remote/",
     "target": "013d73db211c6558"
+  },
+  "linkiiejabcbnhkm": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/short-film-sfx",
+    "label": "Short Film SFX",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "255d0fecfbc256e1"
   },
   "linkiinaanmfmebd": {
     "area": "footer",
@@ -2029,6 +2260,13 @@
     "page": "/gap/",
     "target": "5aa768608d2182de"
   },
+  "linkjdepibapmigc": {
+    "area": "article",
+    "destination": "/he/#start",
+    "label": "לנסות את BizCupid עם סוכן הקוד",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "6c026fa4e9fe1ee1"
+  },
   "linkjeccikeegchk": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-sfx",
@@ -2084,6 +2322,13 @@
     "label": "Name portraits",
     "page": "/about/",
     "target": "46b2213428ea2745"
+  },
+  "linkjhgliapmkeen": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "847f56a60fe5bc27"
   },
   "linkjhnkbajafidc": {
     "area": "footer",
@@ -2309,6 +2554,13 @@
     "page": "/he/about/",
     "target": "243c9437e4f4a9e1"
   },
+  "linkkegngjdofllh": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "מפה בתלת־ממד",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "243c9437e4f4a9e1"
+  },
   "linkkeolhoejkoog": {
     "area": "footer",
     "destination": "https://github.com/mastas3/nano-banana-character-bible",
@@ -2329,6 +2581,13 @@
     "label": "2027 Prophecy",
     "page": "/he/blog/sound-of-a-cut/",
     "target": "cdbf446107cd55a3"
+  },
+  "linkkgaaddanflna": {
+    "area": "aside",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "איך למצוא שותף לשיווק האפליקציה שלך",
+    "page": "/he/blog/time-saved/",
+    "target": "e04b01e57df7189f"
   },
   "linkkgbllamegcae": {
     "area": "article",
@@ -2470,6 +2729,13 @@
     "page": "/he/blog/one-label/",
     "target": "ff6be41109efa072"
   },
+  "linkknfnpmmllhnb": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/",
+    "label": "Custom automation",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "b2ee1f1524b20ca3"
+  },
   "linkknhdakkifcdh": {
     "area": "footer",
     "destination": "https://falafel-rush.netlify.app/",
@@ -2561,6 +2827,13 @@
     "page": "/he/blog/falafel-remote/",
     "target": "64e3a4996b7aed9c"
   },
+  "linklbjplfmjcnad": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "ff6be41109efa072"
+  },
   "linklbmfpoigdngg": {
     "area": "footer",
     "destination": "https://hd20270215.netlify.app/he/",
@@ -2589,6 +2862,13 @@
     "page": "/he/blog/",
     "target": "ed9e884e015aca1b"
   },
+  "linkldkdilbbkbnn": {
+    "area": "aside",
+    "destination": "/he/blog/one-label/",
+    "label": "שיניתי תגית אחת. פתאום מישהו אחר עלה למקום הראשון.",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "63efe0791da0399b"
+  },
   "linkleembphkpkdd": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -2609,13 +2889,6 @@
     "label": "מדריך דמויות",
     "page": "/he/blog/sound-of-a-cut/",
     "target": "9e24dd37b7e344ad"
-  },
-  "linklekiapgfmjgi": {
-    "area": "aside",
-    "destination": "/blog/one-label/",
-    "label": "I changed one label. A different person came first.",
-    "page": "/blog/time-saved/",
-    "target": "152149f3e2710a51"
   },
   "linklelkelfbpoie": {
     "area": "footer",
@@ -2679,6 +2952,20 @@
     "label": "2027 Prophecy",
     "page": "/",
     "target": "cdbf446107cd55a3"
+  },
+  "linklhpmaokpokme": {
+    "area": "footer",
+    "destination": "https://playa-the-space-between.netlify.app/",
+    "label": "The Space Between",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "847f56a60fe5bc27"
+  },
+  "linkljkgekgidfbk": {
+    "area": "footer",
+    "destination": "https://pardes.studio/",
+    "label": "Pardes.studio",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "64e3a4996b7aed9c"
   },
   "linkljpobmmphndf": {
     "area": "footer",
@@ -2764,6 +3051,13 @@
     "page": "/he/blog/one-label/",
     "target": "152149f3e2710a51"
   },
+  "linklpgpjodcncip": {
+    "area": "footer",
+    "destination": "/gap/#gap",
+    "label": "How GAP works",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "88f22365970ac087"
+  },
   "linkmaahamldcbfo": {
     "area": "footer",
     "destination": "https://github.com/mastas3/portable-intention",
@@ -2827,6 +3121,13 @@
     "page": "/about/",
     "target": "962619abd387ce03"
   },
+  "linkmdjfkgnpgpke": {
+    "area": "main",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "שיטה איך למצוא שותף לשיווק האפליקציה שלך האפליקציה עובדת. איך בודקים אם מצאתם שו",
+    "page": "/he/blog/",
+    "target": "e04b01e57df7189f"
+  },
   "linkmdjjlgpkifbp": {
     "area": "main",
     "destination": "/gap/#hello",
@@ -2841,12 +3142,26 @@
     "page": "/he/about/",
     "target": "cdbf446107cd55a3"
   },
+  "linkmdmodcdgcmkn": {
+    "area": "footer",
+    "destination": "https://github.com/mastas3/opportunity-scout",
+    "label": "GitHub ↗",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "962619abd387ce03"
+  },
   "linkmdpijpeamihd": {
     "area": "footer",
     "destination": "https://stasmaksin.netlify.app/en/learn/",
     "label": "1:1 AI lessons",
     "page": "/blog/one-label/",
     "target": "0616fc40159b1122"
+  },
+  "linkmfabkenndcip": {
+    "area": "article",
+    "destination": "/blog/time-saved/",
+    "label": "Check the price of a pilot",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "a2e973d5be213c5f"
   },
   "linkmfhkopnnhboo": {
     "area": "footer",
@@ -2874,6 +3189,13 @@
     "destination": "https://hidden-village-tycoon.netlify.app/",
     "label": "Hidden Village Tycoon",
     "page": "/he/",
+    "target": "ff6be41109efa072"
+  },
+  "linkmgnappdipodd": {
+    "area": "footer",
+    "destination": "https://hidden-village-tycoon.netlify.app/",
+    "label": "Hidden Village Tycoon",
+    "page": "/he/blog/find-a-marketing-partner/",
     "target": "ff6be41109efa072"
   },
   "linkmhkakbioofpp": {
@@ -2953,6 +3275,13 @@
     "page": "/he/gap/",
     "target": "243c9437e4f4a9e1"
   },
+  "linknbbkgjnhapdb": {
+    "area": "footer",
+    "destination": "/he/gap/#gap",
+    "label": "איך GAP עובד",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "ed9e884e015aca1b"
+  },
   "linknbdiljbebnlp": {
     "area": "nav",
     "destination": "/blog/falafel-remote/",
@@ -2988,12 +3317,26 @@
     "page": "/he/gap/",
     "target": "81b4454c88c00708"
   },
+  "linkndacdmmghgid": {
+    "area": "nav",
+    "destination": "/blog/",
+    "label": "Blog",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "ed225fa46b35a99f"
+  },
   "linkndmdaedplbfd": {
     "area": "aside",
     "destination": "/blog/two-agents/",
     "label": "What should my agent tell yours?",
     "page": "/blog/sound-of-a-cut/",
     "target": "f5cae8d482a7d840"
+  },
+  "linkndmhgbblbcee": {
+    "area": "footer",
+    "destination": "https://hd20270215.netlify.app/he/",
+    "label": "רשימות מהשטח",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "b4ead564b78c7031"
   },
   "linkndmnphkgmbnp": {
     "area": "footer",
@@ -3057,6 +3400,13 @@
     "label": "Field Notes",
     "page": "/gap/",
     "target": "011990acc298db25"
+  },
+  "linkniefphdcbjmo": {
+    "area": "footer",
+    "destination": "https://bodygraph-taupe.vercel.app/",
+    "label": "3D Bodygraph",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "243c9437e4f4a9e1"
   },
   "linknjfadcaeolja": {
     "area": "footer",
@@ -3142,6 +3492,13 @@
     "page": "/en/",
     "target": "1bc2a789154715e1"
   },
+  "linknnlnibddnigd": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/he/",
+    "label": "אוטומציה לעסקים",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "ef6dd4728c136221"
+  },
   "linknobejmadmnpn": {
     "area": "footer",
     "destination": "/he/gap/#gap",
@@ -3173,7 +3530,7 @@
   "linkobfclmajbeni": {
     "area": "main",
     "destination": "/he/blog/one-label/",
-    "label": "ניסוי שיניתי תגית אחת. פתאום מישהו אחר עלה למקום הראשון. שלושה כרטיסים מומצאים ו",
+    "label": "ניסוי שיניתי תגית אחת. פתאום מישהו אחר עלה למקום הראשון.",
     "page": "/he/blog/",
     "target": "63efe0791da0399b"
   },
@@ -3183,6 +3540,13 @@
     "label": "מתכון A",
     "page": "/he/blog/sound-of-a-cut/",
     "target": "2011b786db585db3"
+  },
+  "linkobnfedodjjao": {
+    "area": "footer",
+    "destination": "https://2027prophecy.com/",
+    "label": "2027 Prophecy",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "cdbf446107cd55a3"
   },
   "linkocmchgmgneln": {
     "area": "footer",
@@ -3226,6 +3590,13 @@
     "page": "/blog/falafel-remote/",
     "target": "011990acc298db25"
   },
+  "linkofchdhbiooao": {
+    "area": "nav",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "English",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "9160b8f21521bb35"
+  },
   "linkofmdgonheogl": {
     "area": "footer",
     "destination": "https://github.com/mastas3/short-film-sfx",
@@ -3268,6 +3639,13 @@
     "page": "/he/blog/two-agents/",
     "target": "ef8b17ff6a148af2"
   },
+  "linkoiaeajekpggp": {
+    "area": "footer",
+    "destination": "https://pardes.studio/#/portrait",
+    "label": "דיוקן לפי שם",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "46b2213428ea2745"
+  },
   "linkoiagnjalacdn": {
     "area": "footer",
     "destination": "https://pardes.studio/",
@@ -3303,11 +3681,25 @@
     "page": "/about/",
     "target": "ed225fa46b35a99f"
   },
+  "linkojakfmfkdibc": {
+    "area": "footer",
+    "destination": "https://stasmaksin.netlify.app/en/learn/",
+    "label": "1:1 AI lessons",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "0616fc40159b1122"
+  },
   "linkojkljkdknjaa": {
     "area": "footer",
     "destination": "https://falafel-rush.netlify.app/",
     "label": "פלאפל בלחץ",
     "page": "/he/blog/one-label/",
+    "target": "3fa7e45d24220bb6"
+  },
+  "linkojkmjlggpjea": {
+    "area": "footer",
+    "destination": "https://falafel-rush.netlify.app/",
+    "label": "Falafel Rush",
+    "page": "/blog/find-a-marketing-partner/",
     "target": "3fa7e45d24220bb6"
   },
   "linkokaeninbbigk": {
@@ -3331,12 +3723,26 @@
     "page": "/he/blog/sound-of-a-cut/",
     "target": "255d0fecfbc256e1"
   },
+  "linkolepjogjejeb": {
+    "area": "nav",
+    "destination": "/he/blog/",
+    "label": "בלוג",
+    "page": "/he/blog/find-a-marketing-partner/",
+    "target": "077fc5d6e6539a58"
+  },
   "linkolhcgckdfjkd": {
     "area": "footer",
     "destination": "https://2027prophecy.com/",
     "label": "2027 Prophecy",
     "page": "/blog/falafel-remote/",
     "target": "cdbf446107cd55a3"
+  },
+  "linkollalkaakcjd": {
+    "area": "main",
+    "destination": "/blog/find-a-marketing-partner/",
+    "label": "Method How to find a marketing partner for your app You’ve built the app. Here’s",
+    "page": "/blog/",
+    "target": "9160b8f21521bb35"
   },
   "linkookigcpfpmhl": {
     "area": "main",
@@ -3450,6 +3856,13 @@
     "page": "/blog/",
     "target": "847f56a60fe5bc27"
   },
+  "linkpgkmjmbdiggd": {
+    "area": "footer",
+    "destination": "/about/",
+    "label": "Stas",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "5aa768608d2182de"
+  },
   "linkpialknjlllgo": {
     "area": "header",
     "destination": "/he/",
@@ -3477,6 +3890,13 @@
     "label": "אוטומציה לעסקים",
     "page": "/he/about/",
     "target": "ef6dd4728c136221"
+  },
+  "linkpjlbgidhlbpl": {
+    "area": "footer",
+    "destination": "/gap/#start",
+    "label": "Work with me via GAP →",
+    "page": "/blog/find-a-marketing-partner/",
+    "target": "c5281192765f7e7f"
   },
   "linkpkbhanicmjcg": {
     "area": "main",
@@ -3554,5 +3974,12 @@
     "label": "Portable Intention",
     "page": "/gap/",
     "target": "7515a996888d9369"
+  },
+  "linkppokilefmini": {
+    "area": "article",
+    "destination": "/he/blog/find-a-marketing-partner/",
+    "label": "איך לבדוק שותפות",
+    "page": "/he/blog/time-saved/",
+    "target": "e04b01e57df7189f"
   }
 }

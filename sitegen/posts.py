@@ -2,7 +2,39 @@
 The [lab] line marks the interactive example. Dates are publication dates.
 """
 posts = [
- dict(slug="one-label", metric="ranking", date="2026-12-18", kind="experiment", image="match",
+ dict(slug="find-a-marketing-partner", metric="partner", date="2026-12-18", kind="method", image="service",
+      alt=("A paper plane takes off from a stack of order slips.", "מטוס נייר ממריא ממכונה שמקבלת ערימת הזמנות."),
+      title=("How to find a marketing partner for your app", "איך למצוא שותף לשיווק האפליקציה שלך"),
+      intro=("You’ve built the app. Here’s how to test a partnership with one introduction and a small paid pilot.",
+             "האפליקציה עובדת. איך בודקים אם מצאתם שותף מתאים בעזרת היכרות אחת ופיילוט קטן בתשלום?"),
+      body=("""Start with the next customer you want to reach. Find someone who already helps that customer with the same problem. Offer to take one task off their hands in return for one introduction.
+# Where would I look first?
+Suppose I built an app for swapping shifts at cafés. I’d look for the person owners call when three people ask for Friday off. I’d ask two owners who helped set up their current schedule. I’d also look at who runs workshops for new café managers.
+A consultant who trains managers might spend every Friday untangling those swaps. I can give her a way to run the next session with less prep. She might know an owner willing to try the app. I still have to ask.
+# What would I send?
+> I built a shift planner. If you send me a sample schedule with made-up names, I’ll turn it into a working demo for your next workshop. If it helps, would you introduce me to one café manager who still handles shift swaps in a group chat?
+# How do I get my first paying customer?
+Before the trial, ask the manager how long last week’s swaps took. Offer one week of setup and support for an agreed fee. Ask who can approve it. At the end, compare the time spent and ask whether they would pay to keep using it.
+If the adviser likes the demo but nobody agrees to a trial, I’ve learned something about the partnership. I still have zero customers. This café is a fictional example.
+[lab]
+# Can a coding agent find that person?
+BizCupid is a free, open-source skill for coding agents such as Codex and Claude Code. It compares the project context you allow with public offers and requests on GitHub. A card saying “I advise cafés” is a lead. An introduction takes permission from both sides.
+If there’s no match, ask your agent for one place to look and the exact question to ask there. You can test a partnership before deciding whether you want a cofounder.""",
+      """כדי למצוא שותף לשיווק, תתחילו מהלקוח שהייתם רוצים להגיע אליו. מי כבר עוזר לו לפתור את הבעיה הזאת? חפשו דרך לחסוך לאדם הזה עבודה, ובתמורה בקשו היכרות אחת.
+# איפה הייתי מחפש?
+נניח שבניתי אפליקציה להחלפת משמרות בבתי קפה. הייתי שואל שני בעלי בתי קפה מי עזר להם לבנות את סידור העבודה, ולמי הם מתקשרים כששלושה מלצרים מבקשים חופש ביום שישי. הייתי בודק גם מי מעביר סדנאות למנהלי משמרת חדשים.
+אולי יש יועצת שמבזבזת שעות על הכנת דוגמאות לסדנה. אני יכול לחסוך לה את העבודה הזאת. אולי היא מכירה מנהל שישמח לנסות את האפליקציה. את זה צריך לברר.
+# מה הייתי כותב לה?
+> בניתי כלי להחלפת משמרות. אם תשלחי לי סידור עבודה עם שמות מומצאים, אכין לך הדגמה שאפשר להשתמש בה בסדנה הבאה. אם זה יעזור לך, תוכלי להכיר לי מנהל בית קפה שעדיין סוגר החלפות בוואטסאפ?
+# איך מגיעים ללקוח משלם ראשון?
+לפני הניסוי הייתי שואל את המנהל כמה זמן לקחו ההחלפות בשבוע שעבר. הייתי מציע שבוע של הקמה וליווי במחיר מוסכם ומברר מי יכול לאשר את התשלום. בסוף השבוע בודקים כמה זמן זה לקח הפעם ושואלים אם שווה לו לשלם כדי להמשיך.
+אם היועצת אהבה את ההדגמה ואף אחד לא הסכים לנסות, למדתי משהו על השותפות. עדיין יש לי אפס לקוחות. בית הקפה הזה הוא דוגמה דמיונית.
+[lab]
+# איך למצוא שותף לסטארטאפ בעזרת סוכן קוד?
+BizCupid הוא סקיל חינמי בקוד פתוח לסוכני קוד כמו Codex ו־Claude Code. הסוכן משווה את מה שהרשיתם לו לקרוא על הפרויקט להצעות ולבקשות פומביות ב־GitHub. אם מישהי כתבה שהיא מלווה בתי קפה, זו סיבה לשאול. היכרות דורשת הסכמה של שני הצדדים.
+אם אין התאמה ברשת, בקשו מהסוכן מקום אחד שכדאי לחפש בו ושאלה אחת ששווה לשאול שם. אפשר לנסות לעבוד יחד לפני שמחליטים אם להקים חברה משותפת.""")),
+
+ dict(slug="one-label", metric="ranking", search=("How AI business matching ranks potential partners","איך סוכן AI מדרג שותפים אפשריים למיזם"), date="2026-12-18", kind="experiment", image="match",
       alt=("A crane fits the last piece between two halves of a bridge.","מנוף מוריד את החלק האחרון בין שני חצאי גשר."),
       title=("I changed one label. A different person came first.","שיניתי תגית אחת. פתאום מישהו אחר עלה למקום הראשון."),
       intro=("Three fictional profiles, one real run of BizCupid. Try guessing who a developer should meet before you see the results.",
@@ -29,7 +61,7 @@ This was a local test of the matching helper with three fresh cards. A human or 
 > היא כתבה שהיא מלווה חמישה בתי קפה. היא הציעה לחבר אותי לאחד מהם, או שאני פשוט מניח את זה?
 מבחינתי זו שאלה הרבה יותר מעניינת מהמיקום ברשימה. הייתי רוצה שהסוכן שלי ישים לב לפער בין התיאור לתגית ויציע לי לבדוק אותו. די מביך להתחיל שיחה כשכבר ספרתי חמישה לקוחות שאף אחד לא הבטיח לי.
 זו בדיקה מקומית של הקוד עם שלושה כרטיסים חדשים. אפשר לקרוא את התיאורים ולהגיע למסקנה אחרת.""")),
- dict(slug="falafel-remote",metric="remote",date="2026-12-18",kind="app",image="falafel",
+ dict(slug="falafel-remote",metric="remote", search=("Playing Falafel Rush with a TV remote","איך משחקים בפלאפל בלחץ עם שלט של טלוויזיה"),date="2026-12-18",kind="app",image="falafel",
       alt=("A full pita at a seaside falafel stand.","מנה בפיתה בדוכן פלאפל ליד הים."),
       title=("Can you serve 38 orders with a TV remote?","אפשר להגיש 38 מנות עם שלט של טלוויזיה?"),
       intro=("A 90-second shift in Falafel Rush exposed a tiny design decision. Where does the cursor go after you pick an ingredient?",
@@ -52,7 +84,7 @@ I’d try this on an invoice screen too. If a bookkeeper enters twenty receipts 
 # בדיקה שאפשר לקחת לכל אפליקציה
 פתחו את המסך הכי עמוס במוצר שלכם, שימו את העכבר בצד ובצעו את אותה פעולה שלוש פעמים. ספרו כמה תנועות מיותרות נוספו בפעם השנייה והשלישית.
 הייתי מנסה את זה גם במסך של הנהלת חשבונות. אם מישהו מקליד עשרים קבלות מאותו ספק, למה הוא צריך למצוא אותו ברשימה עשרים פעם?""")),
- dict(slug="sound-of-a-cut",metric="sound",date="2026-12-18",kind="experiment",image="sfx",
+ dict(slug="sound-of-a-cut",metric="sound", search=("How timing changes the impact of a sound effect","איך התזמון משנה אפקט קולי בסרט"),date="2026-12-18",kind="experiment",image="sfx",
       alt=("A microphone sends waves across the sea.","גלי קול ממיקרופון הופכים לגלים בים."),
       title=("What just hit the floor?","מה נפל עכשיו על הרצפה?"),
       intro=("Two seconds of sound. One tiny edit. Listen before looking at the recipe.",
@@ -73,7 +105,7 @@ Both little score files are below. Each describes two sounds and when to play th
 בסרט הייתי בודק את זה לפני שאני משנה את התמונה. אם מזוודה נופלת והיא מרגישה ריקה, אפשר לתת לה צליל נחיתה כבד יותר ולצפות שוב. אם פתאום היא מרגישה מלאה, חסכתי עוד רינדור.
 # נסו לשנות דבר אחד
 למטה יש שני קובצי הוראות. כל אחד מתאר שני צלילים ומתי לנגן אותם. עם Short Film SFX אפשר להזיז את הצליל השני מ־0.8 ל־1.1 שניות ולהפיק שוב. עכשיו יש רגע של שקט אחרי האוושה. האם נדמה שהחפץ נפל מגובה רב יותר?""")),
- dict(slug="two-agents",metric="handoff",date="2026-12-18",kind="method",image="intent",
+ dict(slug="two-agents",metric="handoff", search=("How two coding agents share a decision with GAP","איך שני סוכני קוד משתפים החלטה דרך GAP"),date="2026-12-18",kind="method",image="intent",
       alt=("An envelope carried between two islands by a paper airplane.","מטוס נייר נושא מעטפה בין שני איים."),
       title=("What should my agent tell yours?","מה הסוכן שלי אמור לספר לשלך?"),
       intro=("I opened a third copy of a conversation in a local test. I wanted to see which parts of the first two conversations survived.",
@@ -98,7 +130,7 @@ The approvals in the test were simulated. A real invitation still needs both peo
 אחרי ששני הצדדים סיכמו על ערוץ פרטי והגדירו אותו, זה מה שהייתי מבקש מהסוכן שלי.
 > בדוק רק את הערוץ שעליו סיכמנו. תראה לי מה ההחלטה האחרונה, מה מחכה לי ומי עושה מה עכשיו. נסח לי תשובה בפרטי. לפני שליחה תראה לי למי היא מיועדת ומה בדיוק כתוב בה.
 האישורים בניסוי היו מדומים. בחיבור אמיתי עדיין צריך לוודא מי בצד השני ולהסכים על אותה שאלה. הפרוטוקול לא יכול למנוע מאדם להעתיק הערות פרטיות לאפליקציה אחרת.""")),
- dict(slug="time-saved",metric="pricing",date="2026-12-18",kind="method",image="price",
+ dict(slug="time-saved",metric="pricing", search=("How to price a paid pilot using time saved","איך לתמחר פיילוט בתשלום לפי הזמן שנחסך"),date="2026-12-18",kind="method",image="price",
       alt=("A café scale balancing an alarm clock and coins.","שעון ומטבעות על שתי כפות של מאזניים בבית קפה."),
       title=("Would you pay for 40 minutes back?","כמה הייתם משלמים כדי לקבל 40 דקות בחזרה?"),
       intro=("A café pays for software. The manager still works the same shift. Where did the money go?",
