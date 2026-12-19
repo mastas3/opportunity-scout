@@ -27,7 +27,7 @@
   <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="scout.css?v=96">
   <script defer src="orbit.js?v=2"></script>
-  <script defer src="scout.js?v=95"></script>
+  <script defer src="scout.js?v=96"></script>
   <script defer src="metrics.js?v=7"></script>
   <!-- discovery -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"WebPage","@id":"https://bizcupid.com/#page","url":"https://bizcupid.com/","name":"BizCupid · Find a business partner with your AI agent","description":"Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.","inLanguage":"en","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/share-en.png","mainEntity":{"@type":"SoftwareSourceCode","@id":"https://bizcupid.com/#skill","name":"BizCupid","description":"Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.","programmingLanguage":"Python","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/about/"},"codeRepository":"https://github.com/mastas3/opportunity-scout","isAccessibleForFree":true}}]}</script>
@@ -55,15 +55,16 @@
           </button>
           <details class="read">
             <summary>Read it first</summary>
-            <textarea id="setup" readonly dir="ltr" aria-label="Install and run">Install BizCupid for my current coding agent. It is published as the opportunity-scout skill at https://github.com/mastas3/opportunity-scout and I want exactly 8eab717590886a2589bd654bc94175aa47a5f22f. Verify the commit, inspect skills/opportunity-scout and install only that directory for my account. Preserve edits and existing settings. No administrator access or credentials. If unsupported, tell me.
+            <textarea id="setup" readonly dir="ltr" aria-label="Install and run">Install BizCupid for my current coding agent. It is published as the opportunity-scout skill at https://github.com/mastas3/opportunity-scout and I want exactly ec04ef156bc5d2b03da2b22238ebb7bd6ebff067. Verify the commit, inspect skills/opportunity-scout and install only that directory for my account. Preserve edits and existing settings. No administrator access or credentials. If unsupported, tell me.
 
-Read SKILL.md and give me the first reply it describes. Use the context I have already authorized, run discover --network with your own temporary summaries and read public cards only.
+Read SKILL.md and give me the first reply it describes. Use the context I have already authorized, run discover --network with your own temporary summaries and read public cards only. For this install, make part 5 a private draft of my optional network card, ready for me to review.
 
 Keep the first check private. Ask separately before saving briefs, listening in the background, changing startup settings, publishing anything on GitHub, contacting anyone, enabling telemetry or spending money.</textarea>
           </details>
           <p class="status" role="status" id="m2"></p>
+          <button type="button" class="ghost" id="share-setup" aria-describedby="m2" hidden>Share prompt to another device</button>
         </div>
-        <p class="tip">Paste into <b>Codex</b> or <b>Claude Code</b>. The first check reads public cards and posts nothing.</p>
+        <p class="tip">Paste into <b>Codex</b> or <b>Claude Code</b>. Get one test and a private draft of your network card. Installation posts nothing.</p>
       </div>
       <div class="exhibit">
         <figure class="reply" aria-labelledby="reply-label">

@@ -3,9 +3,23 @@ const localize = (a,b) => he ? a : b
 const labels = {
   guestPrompt: localize('הועתק. מדביקים בצ׳אט שבו כבר עובדים.', 'Copied. Paste in the chat you already use.'),
   prompt: localize('הועתק. עכשיו מדביקים בסוכן שבו התקנת את BizCupid.', 'Copied. Paste into the coding agent where you installed BizCupid.'),
-  setup: localize('הועתק. עכשיו מדביקים בסוכן הקוד שכבר עובדים איתו ושולחים.', 'Copied. Now paste it into the coding agent you already use and send.')
+  setup: localize('הועתק. מדביקים בצ׳אט עם סוכן הקוד. תקבלו טיוטה פרטית ותוכלו לבחור אם לפרסם ב־GitHub.', 'Copied. Paste into your coding agent. Review the private network card draft before deciding whether to post it on GitHub.')
 }
 
+// On phones the coding agent may be on another device. Share only the
+// reviewed install prompt, never page queries, clipboard contents or private drafts.
+const transfer = document.getElementById('share-setup')
+let installText = ''
+transfer?.addEventListener('click',async () => {
+  if (!installText || !navigator.share) return
+  try {
+    await navigator.share({text:installText})
+    window.bizCount?.('share')
+  } catch (error) {
+    if (error.name !== 'AbortError') document.getElementById('m2').textContent =
+      localize('השיתוף לא זמין. אפשר להעתיק את הבקשה ולהדביק בצ׳אט.', 'Sharing is unavailable. Copy the prompt and paste it into your chat.')
+  }
+})
 for (const button of document.querySelectorAll('button[data-source]')) {
   const source = document.getElementById(button.dataset.source)
   const status = document.getElementById(button.getAttribute('aria-describedby'))
@@ -14,9 +28,10 @@ for (const button of document.querySelectorAll('button[data-source]')) {
   let timeout
   button.hidden = false
   button.addEventListener('click',async () => {
+    const textToCopy = source.value
     let copied = false
     try {
-      await navigator.clipboard.writeText(source.value)
+      await navigator.clipboard.writeText(textToCopy)
       copied = true
     } catch {
       source.closest('details').open = true
@@ -26,6 +41,14 @@ for (const button of document.querySelectorAll('button[data-source]')) {
       try { copied = document.execCommand('copy') } catch {}
     }
     if (copied) window.bizCount?.(({setup:'setup',guestPrompt:'guest',prompt:'followup'})[source.id])
+    if (source.id === 'setup') {
+      const tip = button.closest('.actions')?.nextElementSibling
+      if (tip?.classList.contains('tip')) tip.hidden = copied
+      if (transfer && typeof navigator.share === 'function' && window.innerWidth < 790) {
+        installText = textToCopy
+        transfer.hidden = false
+      }
+    }
     clearTimeout(timeout)
     status.textContent = copied ? labels[source.id] : localize('הטקסט מסומן. אפשר להעתיק אותו ידנית ולהדביק בצ׳אט.', 'The text is selected. Copy it manually and paste it into your chat.')
     button.classList.toggle('done',copied)

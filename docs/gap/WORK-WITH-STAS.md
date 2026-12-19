@@ -18,7 +18,7 @@ Or in Hebrew
 
 ## 2. Reach out yourself
 
-If you want to go ahead, use the contact options at [BizCupid](https://bizcupid.com/gap/#hello). Your username and comment will be public. A neutral hello is enough. You can also message Stas privately on Facebook. Keep your private plan out of it. Your agent never contacts anyone or shares anything on its own.
+Start with a short [private hello](https://bizcupid.com/gap/#quick) or [כתבו לסטס בעברית](https://bizcupid.com/he/gap/#quick). Copy the opener if it helps. Review and send it yourself in Messenger. If you choose the [public GitHub option](https://bizcupid.com/gap/#hello), everyone can see your username and comment. Keep your private plan out of it. Your agent never contacts anyone or shares anything on its own.
 
 ## 3. Agree before connecting
 

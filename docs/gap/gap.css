@@ -9,11 +9,24 @@
 :root[dir=rtl] .kicker{font-size:.9em;letter-spacing:0}
 
 /* Hero and step 1 */
-.gap-hero{padding-block:24px 34px}
+.gap-hero{padding-block:14px 30px}
 .gap-hero>*{min-width:0}
-:root .gap-hero h1{font-size:clamp(40px,11.5vw,64px)}
-:root[dir=rtl] .gap-hero h1{font-size:clamp(46px,13.5vw,76px)}
-.gap-hero .lead{max-width:40ch;margin:18px 0 14px}
+:root .gap-hero h1{font-size:clamp(34px,9.6vw,56px)}
+:root[dir=rtl] .gap-hero h1{font-size:clamp(38px,11vw,64px)}
+.gap-hero .lead{max-width:40ch;margin:10px 0 0}
+
+/* Messenger shortcut. The person copies, pastes and sends. */
+.quick{margin-top:12px;padding:10px 14px 10px;max-width:52ch;background:var(--card);border:1px solid var(--rule);border-inline-start:4px solid var(--teal);border-radius:3px;scroll-margin-top:12px}
+.quick .kicker{margin-bottom:2px}
+.gap .quick textarea{height:5.9em;margin-block:6px 2px;padding:9px 12px;font-size:16px;resize:vertical;line-height:1.38}
+@media(max-width:370px){.gap .quick textarea{height:7.1em}}
+.gap .quick .actions{gap:2px 12px}
+.quick .copy.ghost{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.quick .go{justify-content:center}
+@media(max-width:480px){.quick .copy,.quick .go{flex:auto}}
+.quick .copy,.quick .go{min-height:48px;margin-block:6px;padding:10px 20px}
+.quick .fine{margin-top:6px}
+.quick+.fine{margin-top:12px}
 .path{display:flex;flex-wrap:wrap;gap:0 18px;padding:0;margin:0;list-style:none;counter-reset:step;font-size:.88em;font-weight:650}
 .path li{counter-increment:step;display:flex}
 .path a{gap:.45em;color:var(--teal);text-decoration:none}
@@ -103,7 +116,9 @@
   .gap-hero{grid-template-columns:1fr 1.02fr;gap:6%;align-items:center}
   :root .gap-hero h1{font-size:clamp(46px,5.2vw,74px)}
   :root[dir=rtl] .gap-hero h1{font-size:clamp(56px,6.3vw,88px)}
-  .gap-hero .lead{margin:clamp(20px,2vw,30px) 0 clamp(16px,1.6vw,24px)}
+  .gap-hero{padding-block:24px 34px}
+  .gap-hero .lead{margin:clamp(20px,2vw,30px) 0 0}
+  .quick{margin-top:clamp(16px,1.6vw,24px);padding:14px 18px 12px}
   .gap textarea{height:13.5em}
   .gap-what{align-items:center}
   .hoopoe{max-width:540px}
@@ -117,4 +132,6 @@
   .path{gap:0 12px;font-size:.84em}
   .sheet{padding-inline:15px}
   .go{padding-inline:18px}
+  .quick{padding-inline:12px}
+  .quick .copy,.quick .go{padding-inline:16px}
 }

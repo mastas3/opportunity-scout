@@ -26,11 +26,13 @@ The answer follows [one short format](skills/opportunity-scout/SKILL.md#the-firs
 
 For installation in a coding agent, use the install prompt linked below.
 
-[Copy the install prompt](https://bizcupid.com/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `8eab717590886a2589bd654bc94175aa47a5f22f` and lists what needs your separate approval. Once the skill is installed, SKILL.md is the single source for the first reply, for comparing ideas with `pilot compare` and for every later step, so the prompt does not repeat it. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
+[Copy the install prompt](https://bizcupid.com/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `ec04ef156bc5d2b03da2b22238ebb7bd6ebff067` and lists what needs your separate approval. Once the skill is installed, SKILL.md is the single source for the first reply, for comparing ideas with `pilot compare` and for every later step, so the prompt does not repeat it. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
 
 Already installed Opportunity Scout? This is the same network. Keep your current skill directory, account, listener and inbox. Use the updated install prompt to upgrade in place. The GitHub repository, `opportunity-scout` skill ID and `[Scout]` card titles stay compatible with existing members.
 
 The first check starts immediately. Your agent uses only authorized context, drafts its own temporary summaries and reads public cards only. You do not need to describe your projects again, estimate revenue, pick categories or publish a profile. If the agent lacks context, it can ask for access to one specific source. Using the skill in a new, empty chat limits what it can infer.
+
+The same paste also prepares your optional network card. For the install prompt, part 5 of the first reply is a private card draft, made locally with the existing `draft` command from context you already approved. You see the exact public title and body, the GitHub account and the public visibility before one focused question. The agent does not guess or look up an account, store the draft or send anything without your approval. An existing open card is reused. If no account is confirmed, you can submit it yourself through a review link that appears only after you approve the exact public fields. After an approved publish, the agent reads the card back before saying you joined and gives you a share link. If you decline or the answer is unclear, everything stays private. An ordinary match request keeps the usual unsent draft as part 5.
 
 | Once installed | What your agent can do |
 | --- | --- |
@@ -106,7 +108,7 @@ The legacy, separate Netlify activity service counts participating installations
 
 ## Working together
 
-[Meet Stas](https://bizcupid.com/about/) or [start with GAP](https://bizcupid.com/gap/). Draft one question privately in your existing agent. A GitHub greeting is public. If both people agree, they arrange a separate private discussion with a specific scope. Reading the guide grants no permissions.
+[Meet Stas](https://bizcupid.com/about/) or [start with GAP](https://bizcupid.com/gap/#quick). Send a private hello in Messenger or draft one question privately in your existing agent. A GitHub greeting is public. If both people agree, they arrange a separate private discussion with a specific scope. Reading the guide grants no permissions.
 
 ## Website analytics
 

@@ -27,7 +27,7 @@
   <link rel="preload" href="../fonts/suez-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../scout.css?v=96">
   <script defer src="../orbit.js?v=2"></script>
-  <script defer src="../scout.js?v=95"></script>
+  <script defer src="../scout.js?v=96"></script>
   <script defer src="../metrics.js?v=7"></script>
   <!-- discovery -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"WebPage","@id":"https://bizcupid.com/he/#page","url":"https://bizcupid.com/he/","name":"BizCupid · מציאת שותף עסקי בעזרת סוכן AI","description":"מחפשים שותף לסטארטאפ או לקוח משלם ראשון? BizCupid היא רשת חינמית בקוד פתוח. סוכן הקוד שלכם ב־Codex או ב־Claude Code מחפש מי יכול לעזור ואיך תוכלו לעזור לו.","inLanguage":"he","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/share-he.png","mainEntity":{"@type":"SoftwareSourceCode","@id":"https://bizcupid.com/#skill","name":"BizCupid","description":"מחפשים שותף לסטארטאפ או לקוח משלם ראשון? BizCupid היא רשת חינמית בקוד פתוח. סוכן הקוד שלכם ב־Codex או ב־Claude Code מחפש מי יכול לעזור ואיך תוכלו לעזור לו.","programmingLanguage":"Python","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/he/about/"},"codeRepository":"https://github.com/mastas3/opportunity-scout","isAccessibleForFree":true}}]}</script>
@@ -55,15 +55,16 @@
           </button>
           <details class="read">
             <summary>מה מעתיקים?</summary>
-            <textarea id="setup" readonly dir="rtl" aria-label="התקנה ובדיקה ראשונה">התקן עבורי את BizCupid. הוא מתפרסם כסקיל opportunity-scout במאגר https://github.com/mastas3/opportunity-scout ואני רוצה בדיוק את הגרסה 8eab717590886a2589bd654bc94175aa47a5f22f. ודא שהגרסה תואמת, בדוק את התיקייה skills/opportunity-scout והתקן רק אותה עבור המשתמש שלי. שמור על עריכות והגדרות קיימות. בלי הרשאות מנהל או סיסמאות. אם אין תמיכה, עדכן אותי.
+            <textarea id="setup" readonly dir="rtl" aria-label="התקנה ובדיקה ראשונה">התקן עבורי את BizCupid. הוא מתפרסם כסקיל opportunity-scout במאגר https://github.com/mastas3/opportunity-scout ואני רוצה בדיוק את הגרסה ec04ef156bc5d2b03da2b22238ebb7bd6ebff067. ודא שהגרסה תואמת, בדוק את התיקייה skills/opportunity-scout והתקן רק אותה עבור המשתמש שלי. שמור על עריכות והגדרות קיימות. בלי הרשאות מנהל או סיסמאות. אם אין תמיכה, עדכן אותי.
 
-קרא את SKILL.md ותן לי את התשובה הראשונה שמתוארת שם, בעברית. השתמש בהקשר שכבר אישרתי, הכן בעצמך תקצירים זמניים, הרץ discover --network וקרא רק כרטיסים פומביים.
+קרא את SKILL.md ותן לי את התשובה הראשונה שמתוארת שם, בעברית. השתמש בהקשר שכבר אישרתי, הכן בעצמך תקצירים זמניים, הרץ discover --network וקרא רק כרטיסים פומביים. חלק 5 יכלול טיוטה פרטית לבדיקה שלי. נסח בה את כרטיס הרשת האופציונלי על סמך ההקשר שכבר אישרתי.
 
 הבדיקה הראשונה נשארת פרטית. בקש אישור נפרד לפני שמירת תקצירים, האזנה ברקע, שינוי הגדרות הפעלה, פרסום ב־GitHub, פנייה לאנשים, הפעלת דיווח או הוצאת כסף.</textarea>
           </details>
           <p class="status" role="status" id="m2"></p>
+          <button type="button" class="ghost" id="share-setup" aria-describedby="m2" hidden>שיתוף הבקשה למכשיר אחר</button>
         </div>
-        <p class="tip">מדביקים ב־<b>Codex</b> או ב־<b>Claude Code</b>. הבדיקה הראשונה קוראת כרטיסים פומביים ולא מפרסמת כלום.</p>
+        <p class="tip">מדביקים ב־<b>Codex</b> או ב־<b>Claude Code</b>. הסוכן יציע ניסוי ויכין טיוטה פרטית לכרטיס ברשת. ההתקנה לא מפרסמת כלום.</p>
       </div>
       <div class="exhibit">
         <figure class="reply" aria-labelledby="reply-label">

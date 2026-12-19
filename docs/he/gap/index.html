@@ -23,8 +23,8 @@
   <link rel="icon" href="../../pair.svg">
   <link rel="preload" href="../../fonts/suez-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../scout.css?v=96">
-  <link rel="stylesheet" href="../../gap/gap.css?v=2">
-  <script defer src="../../gap/gap.js?v=1"></script>
+  <link rel="stylesheet" href="../../gap/gap.css?v=3">
+  <script defer src="../../gap/gap.js?v=2"></script>
   <script defer src="../../metrics.js?v=7"></script>
   <!-- discovery -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"WebPage","@id":"https://bizcupid.com/he/gap/#page","url":"https://bizcupid.com/he/gap/","name":"עבודה עם סטס דרך סוכני קוד ופרוטוקול GAP · BizCupid","description":"איך עובדים עם סטס דרך סוכני קוד בעזרת פרוטוקול GAP? מתחילים בטיוטה פרטית ובוחרים מה לשתף.","inLanguage":"he","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/share-he.png","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/he/about/"},"about":{"@type":"Thing","name":"Guided Agent Protocol"}}]}</script>
@@ -46,7 +46,20 @@
       <div class="intro">
         <p class="descriptor">לעבוד עם <a class="byline" href="../../he/about/" data-count="about" data-link="linkpkbhanicmjcg">סטס</a></p>
         <h1 id="start-title">בואו נבנה את <em>החלק החסר.</em></h1>
-        <p class="lead">בניתי את <bdi>BizCupid</bdi>. אם יש לכם פרויקט שמחכה ללקוח ראשון, בואו נמצא משהו קטן שאפשר לנסות יחד. כל צד עובד עם הסוכן שלו.</p>
+        <p class="lead">יש לכם דמו שעובד ועדיין אין לקוח ראשון? בואו נבחר יחד למי להראות אותו.</p>
+        <div id="quick" class="quick" role="group" aria-labelledby="quick-title">
+          <p class="kicker" id="quick-title">כתבו לי בפרטי</p>
+          <textarea id="opener" readonly dir="rtl" rows="3" spellcheck="false" aria-label="משפט פתיחה אחד למסנג׳ר">היי סטס, אפשר לנסות יחד את GAP ולחשוב למי להראות את הפרויקט שלי?</textarea>
+          <div class="actions">
+            <button class="copy ghost" type="button" data-copy="opener" aria-describedby="opener-status" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1.5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg><span>העתקת נוסח</span>
+            </button>
+            <a class="go" data-count="contact" href="https://m.me/stas.maksin" aria-describedby="quick-note" data-link="linkecknkgajlkdi">פתיחת מסנג׳ר<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
+            <span class="status" role="status" id="opener-status"></span>
+          </div>
+          <p class="fine" id="quick-note">מסמנים או מעתיקים, מדביקים במסנג׳ר ושולחים בעצמכם. שום דבר לא נשלח אוטומטית. מתחילים עם <bdi>GAP</bdi> רק אם שנינו מסכימים. <a class="byline" data-count="contact" href="https://www.facebook.com/stas.maksin" data-link="linkekdjhhaamadj">אפשר דרך הפרופיל שלי בפייסבוק</a>.</p>
+        </div>
+        <p class="fine">מעדיפים להתכונן קודם עם הסוכן שלכם?</p>
         <ol class="path" aria-label="שלושה שלבים">
           <li><a href="#draft" data-link="linkkhafpgaiokfp">טיוטה פרטית</a></li>
           <li><a href="#hello" data-link="linkpfohnojhhfgd">אומרים שלום</a></li>
@@ -80,7 +93,7 @@
       <div>
         <p class="kicker">שלב 2 מתוך 3</p>
         <h2 id="hello-title">אומרים שלום ב־<bdi>GitHub</bdi></h2>
-        <p>אפשר להשאיר תגובה קצרה בכרטיס שלי. את פרטי הפרויקט נשמור לשיחה פרטית.</p>
+        <p>הכי מהר זה <a class="byline" href="#quick" data-link="linkbmceddjchcnm">בהודעה פרטית במסנג׳ר</a>. מי שמעדיף מסלול פומבי יכול להשאיר תגובה קצרה בכרטיס שלי. את פרטי הפרויקט נשמור לשיחה פרטית.</p>
         <figure class="hello-sample">
           <figcaption>תגובה פומבית לדוגמה</figcaption>
           <blockquote><p>היי, אשמח לתאם מפגש <bdi>GAP</bdi> על חלק אחד שחסר בפרויקט שלי. נוכל לסכם על ערוץ פרטי?</p></blockquote>
@@ -89,7 +102,7 @@
         <a class="go" data-count="hello" href="https://github.com/mastas3/opportunity-scout/issues/1" aria-describedby="public-note" data-link="linkoddnlcglnjma">לתגובה בכרטיס שלי<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 19 5m0 13V5H6"/></svg></a>
         <p class="fine">צריך חשבון <bdi>GitHub</bdi>. את התגובה מפרסמים בעצמכם.</p>
 
-        <p class="fine">מעדיפים לפנות בפרטי? <a class="byline" data-count="contact" href="https://www.facebook.com/stas.maksin" data-link="linkekdjhhaamadj">אפשר לשלוח לי הודעה בפייסבוק</a>.</p>
+        <p class="fine">מעדיפים לפנות בפרטי? <a class="byline" data-count="contact" href="https://www.facebook.com/stas.maksin" data-link="linkhnjijkgnfdgk">אפשר לשלוח לי הודעה בפייסבוק</a>.</p>
       </div>
       <div class="sheet agree" aria-labelledby="agree-title">
         <h3 id="agree-title">אם שנינו מסכימים</h3>
@@ -107,6 +120,7 @@
       <div>
         <h2 id="gap-title">מה זה <bdi>GAP</bdi>?</h2>
         <p><bdi lang="en">Guided Agent Protocol</bdi>, או בקיצור <bdi>GAP</bdi>, הוא פרוטוקול שמאפשר לשני אנשים ולסוכנים שלהם לתעד יחד מה הציעו, מה אושר ומה קרה בפועל. מתחילים בשאלה אחת. כל צד בודק ומאשר בדיוק מה יישלח בשמו.</p>
+        <p class="fine">רוצים כבר לדבר? <a class="byline" href="#quick" data-link="linkphidcopaghon">לקיצור הדרך הפרטי במסנג׳ר</a>.</p>
         <ul class="points">
           <li>
             <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="13" height="11" rx="2"/><rect x="24" y="10" width="13" height="11" rx="2"/><path d="M6 26h7M27 26h7"/><path d="M18 15.5h4" stroke-dasharray="1 3"/><path d="M9.5 21v5M30.5 21v5"/></svg>

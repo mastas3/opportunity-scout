@@ -797,6 +797,13 @@
     "page": "/he/blog/two-agents/",
     "target": "7515a996888d9369"
   },
+  "linkbmceddjchcnm": {
+    "area": "main",
+    "destination": "/he/gap/#quick",
+    "label": "בהודעה פרטית במסנג׳ר",
+    "page": "/he/gap/",
+    "target": "2a729607a7231d37"
+  },
   "linkbmhjkijkcnjc": {
     "area": "footer",
     "destination": "https://2027prophecy.com/radar/",
@@ -1006,6 +1013,13 @@
     "label": "Portable Intention",
     "page": "/he/play/",
     "target": "7515a996888d9369"
+  },
+  "linkcfcekjaegedb": {
+    "area": "main",
+    "destination": "https://m.me/stas.maksin",
+    "label": "Open Messenger",
+    "page": "/gap/",
+    "target": "5bb1dd4bcb5e679c"
   },
   "linkcffaeicnlmdc": {
     "area": "footer",
@@ -1700,6 +1714,13 @@
     "page": "/blog/who-connects-us/",
     "target": "cfa60c8effe874ec"
   },
+  "linkecknkgajlkdi": {
+    "area": "main",
+    "destination": "https://m.me/stas.maksin",
+    "label": "פתיחת מסנג׳ר",
+    "page": "/he/gap/",
+    "target": "5bb1dd4bcb5e679c"
+  },
   "linkeclhngfkepgd": {
     "area": "nav",
     "destination": "/he/blog/accidental-invention/",
@@ -1948,7 +1969,7 @@
   "linkekdjhhaamadj": {
     "area": "main",
     "destination": "https://www.facebook.com/stas.maksin",
-    "label": "אפשר לשלוח לי הודעה בפייסבוק",
+    "label": "אפשר דרך הפרופיל שלי בפייסבוק",
     "page": "/he/gap/",
     "target": "2d8fcc45c6535e4b"
   },
@@ -2105,13 +2126,6 @@
     "label": "BizCupid",
     "page": "/he/blog/accidental-invention/",
     "target": "7c5b7ec97b99695d"
-  },
-  "linkfbnempnpmleo": {
-    "area": "main",
-    "destination": "/gap/#start",
-    "label": "Work with me via GAP →",
-    "page": "/about/",
-    "target": "c5281192765f7e7f"
   },
   "linkfchhjclcoime": {
     "area": "article",
@@ -2567,6 +2581,13 @@
     "label": "What if I’m the only person here?",
     "page": "/blog/time-saved/",
     "target": "e14c4789f3da2429"
+  },
+  "linkgccocpkdlaca": {
+    "area": "main",
+    "destination": "/he/gap/#quick",
+    "label": "בואו נעבוד יחד דרך GAP ←",
+    "page": "/he/about/",
+    "target": "2a729607a7231d37"
   },
   "linkgcejimmaodcm": {
     "area": "footer",
@@ -3187,7 +3208,7 @@
   "linkhlfdgpdkgkho": {
     "area": "main",
     "destination": "https://www.facebook.com/stas.maksin",
-    "label": "Message me on Facebook",
+    "label": "Or use my Facebook profile",
     "page": "/gap/",
     "target": "2d8fcc45c6535e4b"
   },
@@ -3260,6 +3281,13 @@
     "label": "רשימות מהשטח",
     "page": "/he/blog/who-connects-us/",
     "target": "b4ead564b78c7031"
+  },
+  "linkhnjijkgnfdgk": {
+    "area": "main",
+    "destination": "https://www.facebook.com/stas.maksin",
+    "label": "אפשר לשלוח לי הודעה בפייסבוק",
+    "page": "/he/gap/",
+    "target": "2d8fcc45c6535e4b"
   },
   "linkhnjpbpjpjpei": {
     "area": "footer",
@@ -4199,13 +4227,6 @@
     "page": "/he/play/",
     "target": "cfa60c8effe874ec"
   },
-  "linkjogalojoafjb": {
-    "area": "main",
-    "destination": "/he/gap/#start",
-    "label": "בואו נעבוד יחד דרך GAP ←",
-    "page": "/he/about/",
-    "target": "fedcd29fca433464"
-  },
   "linkjonlfjbnjjnl": {
     "area": "nav",
     "destination": "/he/blog/",
@@ -4450,6 +4471,13 @@
     "label": "Work with me via GAP →",
     "page": "/blog/who-connects-us/",
     "target": "c5281192765f7e7f"
+  },
+  "linkkfinfijipecg": {
+    "area": "main",
+    "destination": "/gap/#quick",
+    "label": "private Messenger shortcut",
+    "page": "/gap/",
+    "target": "a1490e5ac602e28c"
   },
   "linkkflhokeciggc": {
     "area": "footer",
@@ -5921,6 +5949,13 @@
     "page": "/he/blog/two-agents/",
     "target": "ef6dd4728c136221"
   },
+  "linknlghgificppg": {
+    "area": "main",
+    "destination": "/gap/#quick",
+    "label": "Go to the private Messenger shortcut",
+    "page": "/gap/",
+    "target": "a1490e5ac602e28c"
+  },
   "linknljacmmhened": {
     "area": "footer",
     "destination": "https://pardes.studio/",
@@ -6446,6 +6481,13 @@
     "page": "/he/play/",
     "target": "dac19ec47d18006f"
   },
+  "linkpdehdkkdpdaf": {
+    "area": "main",
+    "destination": "https://www.facebook.com/stas.maksin",
+    "label": "Message me on Facebook",
+    "page": "/gap/",
+    "target": "2d8fcc45c6535e4b"
+  },
   "linkpdggajhklljh": {
     "area": "article",
     "destination": "/about/",
@@ -6544,6 +6586,13 @@
     "page": "/blog/find-a-marketing-partner/",
     "target": "5aa768608d2182de"
   },
+  "linkphidcopaghon": {
+    "area": "main",
+    "destination": "/he/gap/#quick",
+    "label": "לקיצור הדרך הפרטי במסנג׳ר",
+    "page": "/he/gap/",
+    "target": "2a729607a7231d37"
+  },
   "linkphklkfmeddic": {
     "area": "nav",
     "destination": "/blog/empty-network/",
@@ -6592,6 +6641,13 @@
     "label": "Hidden Village Tycoon",
     "page": "/he/about/",
     "target": "ff6be41109efa072"
+  },
+  "linkpjaadlinlnjp": {
+    "area": "main",
+    "destination": "/gap/#quick",
+    "label": "Work with me via GAP →",
+    "page": "/about/",
+    "target": "a1490e5ac602e28c"
   },
   "linkpjbmobjdmgem": {
     "area": "footer",
