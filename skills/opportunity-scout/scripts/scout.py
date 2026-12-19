@@ -2113,7 +2113,9 @@ def main():
         trials.add_parser(action).add_argument("alias")
     args = parser.parse_args()
     os.umask(0o077)
-    db = database(Path.home() / ".opportunity-scout")
+    db = None
+    if args.command not in ("draft", "invite"):
+        db = database(Path.home() / ".opportunity-scout")
     try:
         cmd = args.command
         if cmd == "count":
@@ -2233,7 +2235,8 @@ def main():
             )
         print(json.dumps(result, ensure_ascii=True))
     finally:
-        db.close()
+        if db is not None:
+            db.close()
 
 
 if __name__ == "__main__":
