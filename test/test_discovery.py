@@ -20,6 +20,8 @@ class Head(HTMLParser):
         self.title = ''
         self.inside = None
         self.graph = []
+        self.describedby = []
+        self.rss = []
         self.feed(path.read_text(encoding='utf8'))
 
     def handle_starttag(self, tag, attrs):
@@ -29,6 +31,10 @@ class Head(HTMLParser):
             if key in self.links:
                 raise ValueError('Repeated ' + key)
             self.links[key] = a['href']
+        elif tag == 'link' and a.get('rel') == 'describedby':
+            self.describedby.append(a)
+        elif tag == 'link' and a.get('type') == 'application/rss+xml':
+            self.rss.append(a)
         elif tag == 'meta':
             self.meta[a.get('property', a.get('name'))] = a.get('content')
         elif tag == 'title' or (tag == 'script' and a.get('type') == 'application/ld+json'):
@@ -52,6 +58,29 @@ class DiscoveryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.heads = {SITE + file.relative_to(DOCS).as_posix()[:-len('index.html')]: Head(file)
                      for file in DOCS.rglob('index.html')}
+
+    def test_home_invitation_format_and_feed_autodiscovery(self):
+        text = (DOCS / 'invite.json').read_text(encoding='utf8')
+        json.loads(text)
+        self.assertIn('example', text)
+        self.assertIn('#pair-', text)
+        homes = {SITE: 'en', SITE + 'en/': 'en', SITE + 'he/': 'he'}
+        for url, lang in homes.items():
+            with self.subTest(url=url):
+                head = self.heads[url]
+                path = ('' if lang == 'en' else 'he/') + 'blog/feed.xml'
+                self.assertEqual(len(head.describedby), 1)
+                self.assertEqual(head.describedby[0].get('type'), 'application/json')
+                self.assertEqual(head.describedby[0].get('href'), SITE + 'invite.json')
+                self.assertTrue(head.describedby[0].get('title'))
+                self.assertEqual(len(head.rss), 1)
+                self.assertEqual(head.rss[0].get('rel'), 'alternate')
+                self.assertEqual(head.rss[0].get('href'), SITE + path)
+                self.assertTrue(head.rss[0].get('title'))
+                channel = ET.parse(DOCS / path).getroot().find('channel')
+                self.assertIsNotNone(channel)
+                language = channel.findtext('language') or ''
+                self.assertEqual(language.split('-')[0].lower(), lang)
 
     def test_canonical_sitemap_and_language_pairs(self):
         tree = ET.parse(DOCS/'sitemap.xml')
