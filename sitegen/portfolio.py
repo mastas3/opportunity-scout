@@ -1,8 +1,7 @@
 # IDs are also the closed set of project link events in metrics.js and firestore.rules.
 # {locale} allows different English and Hebrew URL bases.
 # The footer keeps every project behind one summary row. About pages show it open.
-# {n} is the number of projects, counted by the generator.
-shelf = ('All {n} projects', 'כל {n} הפרויקטים')
+shelf = ('Selected projects', 'פרויקטים נבחרים')
 groups = {
     'human_design': ('Human Design', 'עיצוב אנושי'),
     'more': ('Creative tools and games', 'כלים ליוצרים ומשחקים'),

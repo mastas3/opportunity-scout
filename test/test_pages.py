@@ -111,7 +111,7 @@ class PageTests(unittest.TestCase):
             self.assertNotIn('<details', visible, page)
             # The shelf opens in place with a summary and keeps every project link.
             self.assertTrue(shelf.lstrip().startswith(
-                f'<summary>{"כל 15 הפרויקטים" if he else "All 15 projects"}</summary>'), page)
+                f'<summary>{"פרויקטים נבחרים" if he else "Selected projects"}</summary>'), page)
             self.assertTrue(shelf.rstrip().endswith('</details>'), page)
             self.assertEqual(shelf.count('<details'), 0, page)
             self.assertEqual(shelf.count('</details>'), 1, page)

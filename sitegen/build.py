@@ -289,9 +289,8 @@ def footer(source, base, local, lang, full=False):
           </a>''')
         return '\n'.join(links)
 
-    count = len(featured) + len(human_design) + len(more)
     return head + f'''<details class="shelf"{' open' if full else ''}>
-        <summary>{shelf_label[h].format(n=count)}</summary>
+        <summary>{shelf_label[h]}</summary>
         <div class="prints">
 {prints(featured)}
         </div>
