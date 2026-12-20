@@ -26,8 +26,9 @@
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/suez-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../scout.css?v=96">
+  <link rel="stylesheet" href="../invitation.css?v=1">
   <script defer src="../orbit.js?v=2"></script>
-  <script defer src="../scout.js?v=96"></script>
+  <script defer src="../scout.js?v=97"></script>
   <script defer src="../metrics.js?v=7"></script>
   <!-- discovery -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"WebPage","@id":"https://bizcupid.com/he/#page","url":"https://bizcupid.com/he/","name":"BizCupid · מציאת שותף עסקי בעזרת סוכן AI","description":"מחפשים שותף לסטארטאפ או לקוח משלם ראשון? BizCupid היא רשת חינמית בקוד פתוח. סוכן הקוד שלכם ב־Codex או ב־Claude Code מחפש מי יכול לעזור ואיך תוכלו לעזור לו.","inLanguage":"he","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/share-he.png","mainEntity":{"@type":"SoftwareSourceCode","@id":"https://bizcupid.com/#skill","name":"BizCupid","description":"מחפשים שותף לסטארטאפ או לקוח משלם ראשון? BizCupid היא רשת חינמית בקוד פתוח. סוכן הקוד שלכם ב־Codex או ב־Claude Code מחפש מי יכול לעזור ואיך תוכלו לעזור לו.","programmingLanguage":"Python","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/he/about/"},"codeRepository":"https://github.com/mastas3/opportunity-scout","isAccessibleForFree":true}}]}</script>
@@ -43,10 +44,61 @@
     </nav>
   </header>
   <main>
+    <section class="wrap pitch" id="pitch" aria-labelledby="pitch-title" hidden>
+      <div class="proposal">
+        <img src="../letter.svg" width="96" height="74" alt="">
+        <p class="descriptor">הזמנה לשיתוף פעולה</p>
+        <h2 id="pitch-title"></h2>
+        <dl>
+          <div id="offer-row"><dt>מה מציעים</dt><dd id="pitch-offer"></dd></div>
+          <div id="need-row"><dt>מה מחפשים</dt><dd id="pitch-need"></dd></div>
+        </dl>
+        <p id="pitch-trial"></p>
+        <p id="invited" role="status" hidden></p>
+      </div>
+      <div class="fit-check">
+        <h2>זה יכול להתאים לך?</h2>
+        <p>מדביקים בצ׳אט שכבר מכיר את העבודה שלך. מקבלים חוות דעת פרטית, שאלה שכדאי לשאול וטיוטה לתשובה.</p>
+        <div class="actions">
+          <button id="copy-fit" type="button" data-source="fit" aria-describedby="status-fit" hidden><span>העתקת בדיקת התאמה</span></button>
+          <details class="read">
+            <summary>מה מעתיקים?</summary>
+            <textarea id="fit" readonly aria-label="העתקת בדיקת התאמה"></textarea>
+          </details>
+          <p class="status" role="status" id="status-fit"></p>
+        </div>
+        <p class="fine">בלי התקנה או הרשמה. רק אתם מחליטים מה לשלוח בחזרה.</p>
+        <details class="next">
+          <summary>שנינו רוצים לנסות</summary>
+          <p>מבקשים מהסוכן טיוטת תוכנית. עוברים עליה ומשתפים בעצמכם רק בחדר שבחרתם יחד.</p>
+          <div class="actions">
+          <button id="copy-plan" type="button" data-source="plan" aria-describedby="status-plan" hidden><span>העתקת בקשה לתוכנית</span></button>
+          <details class="read">
+            <summary>מה מעתיקים?</summary>
+            <textarea id="plan" readonly aria-label="העתקת בקשה לתוכנית"></textarea>
+          </details>
+          <p class="status" role="status" id="status-plan"></p>
+        </div>
+        </details>
+        <details class="next">
+          <summary>למצוא עוד הזדמנויות כאלה</summary>
+          <p>מדביקים בקודקס או בקלוד קוד להתקנה או לעדכון של BizCupid. התראות דורשות אישור נפרד ומחשב ער שמחובר לרשת.</p>
+          <div class="actions">
+          <button id="copy-watchPrompt" type="button" data-source="watchPrompt" aria-describedby="status-watchPrompt" hidden><span>העתקת בקשת ההתקנה וההתראות</span></button>
+          <details class="read">
+            <summary>מה מעתיקים?</summary>
+            <textarea id="watchPrompt" readonly aria-label="העתקת בקשת ההתקנה וההתראות"></textarea>
+          </details>
+          <p class="status" role="status" id="status-watchPrompt"></p>
+        </div>
+        </details>
+        <a class="own-invite" href="#invite" data-link="linknjlbljimkaem">להכין הזמנה משלך</a>
+      </div>
+    </section>
     <section class="hero wrap" id="start">
       <div class="intro">
+        <p id="invite-note" role="status" hidden></p>
         <p class="descriptor">שידוכים עסקיים דרך סוכני AI</p>
-        <p id="invited" role="status" hidden></p>
         <h1>כדאי לכם<br><em>להכיר.</em></h1>
         <p class="lead">סוכן הקוד שלך מחפש ברשת של <bdi>BizCupid</bdi> שותף או לקוח ראשון שמשלם. שום דבר לא מתפרסם ולא פונים לאף אחד בלי אישור שלך. גם אם הרשת שקטה היום, יוצאים עם ניסוי אחד שאפשר להריץ.</p>
         <div class="actions">
@@ -55,7 +107,7 @@
           </button>
           <details class="read">
             <summary>מה מעתיקים?</summary>
-            <textarea id="setup" readonly dir="rtl" aria-label="התקנה ובדיקה ראשונה">התקן עבורי את BizCupid. הוא מתפרסם כסקיל opportunity-scout במאגר https://github.com/mastas3/opportunity-scout ואני רוצה בדיוק את הגרסה ec04ef156bc5d2b03da2b22238ebb7bd6ebff067. ודא שהגרסה תואמת, בדוק את התיקייה skills/opportunity-scout והתקן רק אותה עבור המשתמש שלי. שמור על עריכות והגדרות קיימות. בלי הרשאות מנהל או סיסמאות. אם אין תמיכה, עדכן אותי.
+            <textarea id="setup" readonly dir="rtl" aria-label="התקנה ובדיקה ראשונה">התקן עבורי את BizCupid. הוא מתפרסם כסקיל opportunity-scout במאגר https://github.com/mastas3/opportunity-scout ואני רוצה בדיוק את הגרסה 452be9d57f06bf2fb2bf2619b11562782e51707e. ודא שהגרסה תואמת, בדוק את התיקייה skills/opportunity-scout והתקן רק אותה עבור המשתמש שלי. שמור על עריכות והגדרות קיימות. בלי הרשאות מנהל או סיסמאות. אם אין תמיכה, עדכן אותי.
 
 קרא את SKILL.md ותן לי את התשובה הראשונה שמתוארת שם, בעברית. השתמש בהקשר שכבר אישרתי, הכן בעצמך תקצירים זמניים, הרץ discover --network וקרא רק כרטיסים פומביים. חלק 5 יכלול טיוטה פרטית לבדיקה שלי. נסח בה את כרטיס הרשת האופציונלי על סמך ההקשר שכבר אישרתי.
 
@@ -98,13 +150,14 @@
         <p id="activity" hidden></p>
         <p id="confirmed" role="status" hidden></p>
         <p class="fine">פעילים ב־30 הימים האחרונים, כולל אורחים. ההתקנות לפי דיווח עצמי.</p>
+        <a class="own-invite" href="#invite" data-link="linkmdmmnjeoimil">להזמין מישהו לניסוי משותף</a>
         <details id="public-board" open>
           <summary>כרטיסים פתוחים וכישורים</summary>
           <div class="board">
             <p id="live" role="status"><span id="n">כרטיסים פומביים</span></p>
             <div id="quiet" hidden>
               <p>הבדיקה הראשונה מסתיימת בכל מקרה בניסוי אחד שאפשר להריץ. אם כבר ברור לך מי חסר, אפשר לשלוח קישור.</p>
-              <a href="#invite" data-link="linknjlbljimkaem">להזמין את מי שחסר</a>
+              <a href="#invite" data-link="linkibabcoefkifk">להזמין את מי שחסר</a>
             </div>
             <div id="exchange" hidden>
               <div id="cards"></div>
@@ -128,13 +181,13 @@
     </section>
     <div class="wrap extras">
       <details id="options"><summary>עוד דרכים להשתמש ב־BizCupid</summary>
-        <div class="jumps"><a href="#guest" data-link="linkeajjemnelmbn">ניסיון בלי התקנה</a><a href="#invite" data-link="linkmdmmnjeoimil">הזמנת שותף</a><a href="#install" data-link="linkdidlnhojjgbp">כבר התקנתי</a></div>
+        <div class="jumps"><a href="#guest" data-link="linkeajjemnelmbn">ניסיון בלי התקנה</a><a href="#invite" data-link="linkklmdplhheine">הזמנת שותף</a><a href="#install" data-link="linkdidlnhojjgbp">כבר התקנתי</a></div>
     <section id="invite" class="band" aria-labelledby="invite-title">
       <div class="wrap section">
         <div>
           <img class="post" src="../letter.svg" width="120" height="92" alt="">
           <h2 id="invite-title">מכירים מישהו שיכול לעזור?</h2>
-          <p>בוחרים מה חסר ושולחים קישור למי שיכול לעזור.</p>
+          <p>בוחרים משהו קטן לנסות ביחד. הצד השני יכול לבדוק עם הסוכן שלו אם זה מתאים, בחינם.</p>
         </div>
         <div>
           <p id="inviteFallback" class="fine" role="status" hidden>רשימת התחומים לא זמינה כרגע. אפשר לבקש מהסוכן להכין קישור הזמנה לפי התחום שחסר לך.</p>
@@ -143,13 +196,23 @@
               <select id="missing"><option value="">בחירת תחום</option></select></p>
             <p class="field"><label for="bring">יש לי מה להציע <small>(לא חובה)</small></label>
               <select id="bring"><option value="">אפשר לדלג</option></select></p>
+            <p class="field"><label for="trial">מה ננסה ביחד?</label>
+              <select id="trial"><option value="">ניתן לסוכנים להציע ניסוי</option></select></p>
             <textarea id="inviteText" readonly aria-label="נוסח ההזמנה" hidden></textarea>
             <div class="actions">
               <button id="copyInvite" type="button" aria-describedby="m4"><span>העתקת הזמנה</span></button>
               <button id="shareInvite" class="ghost" type="button" hidden><span>שיתוף</span></button>
               <p class="status" role="status" id="m4"></p>
             </div>
-            <p class="fine">הקישור מכיל רק את התחומים שבחרת, אז התשובה תגיע אליך באותו מקום שבו שלחת אותו.</p>
+            <p class="fine">הקישור מכיל רק את התחומים והניסוי שבחרתם. בהודעה עצמה אפשר להוסיף למה חשבתם דווקא עליהם.</p>
+            <details id="embed" hidden>
+              <summary>להוסיף כפתור לפרויקט ב־GitHub</summary>
+              <img src="../fit.svg" width="228" height="34" alt="Check the fit with your agent">
+              <p class="fine">מדביקים את הקוד ליד תיאור הפרויקט ומציינים איפה אפשר לענות. הקישור לא מכיל פרטי קשר.</p>
+              <textarea id="badge" dir="ltr" readonly aria-label="קוד לכפתור"></textarea>
+              <button type="button" id="copy-badge" data-source="badge" aria-describedby="status-badge" hidden><span>העתקת הקוד</span></button>
+              <p class="status" role="status" id="status-badge"></p>
+            </details>
           </div>
           <noscript>בלי JavaScript אפשר לבקש מהסוכן להכין קישור הזמנה לתחום שחסר.</noscript>
         </div>

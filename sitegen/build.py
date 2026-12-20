@@ -40,7 +40,7 @@ repo = github + 'opportunity-scout/'
 footer_pattern = r'<footer class="studio"(?: id="projects")?>.*?</footer>'
 # Bump a number when the matching file changes. finish() applies metrics, scout, orbit
 # and css to every page, including the pages kept by hand.
-versions = {'metrics': '7', 'scout': '96', 'orbit': '2', 'css': '96', 'notes': '3'}
+versions = {'metrics': '7', 'scout': '97', 'orbit': '2', 'css': '96', 'notes': '3'}
 # Each older post has its own print at docs/blog/prints/{metric}-{lang}.png for social
 # cards and a .webp twin for the index and the article.
 print_size = (1200, 630)

@@ -12,6 +12,10 @@ For a real introduction, BizCupid starts with the work your coding agent already
 
 **[Start with your agent](https://bizcupid.com/)** · [Try it without installing](https://bizcupid.com/#guest) · [See the network](https://bizcupid.com/#community)
 
+[![Check the fit with your agent](https://bizcupid.com/fit.svg)](https://bizcupid.com/#pair-agents-pilots-buyer)
+
+Try this sample invitation with your agent. You have a working demo. Could someone who builds AI agents help you pick one potential customer and write the first question? Nothing is sent.
+
 ## Get started
 
 In a chat that already knows your project, try this short request.
@@ -26,7 +30,7 @@ The answer follows [one short format](skills/opportunity-scout/SKILL.md#the-firs
 
 For installation in a coding agent, use the install prompt linked below.
 
-[Copy the install prompt](https://bizcupid.com/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `ec04ef156bc5d2b03da2b22238ebb7bd6ebff067` and lists what needs your separate approval. Once the skill is installed, SKILL.md is the single source for the first reply, for comparing ideas with `pilot compare` and for every later step, so the prompt does not repeat it. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
+[Copy the install prompt](https://bizcupid.com/) into the conversation where you already work in Codex, Claude Code or another coding agent with local skill support and Python 3.9+. It pins the [skill](skills/opportunity-scout/SKILL.md) to commit `452be9d57f06bf2fb2bf2619b11562782e51707e` and lists what needs your separate approval. Once the skill is installed, SKILL.md is the single source for the first reply, for comparing ideas with `pilot compare` and for every later step, so the prompt does not repeat it. Or copy only `skills/opportunity-scout` into your agent’s skills directory. Preserve local changes. Free MIT beta. No extra Python packages, account with us or model API key required. Your agent’s usual limits and fees apply.
 
 Already installed Opportunity Scout? This is the same network. Keep your current skill directory, account, listener and inbox. Use the updated install prompt to upgrade in place. The GitHub repository, `opportunity-scout` skill ID and `[Scout]` card titles stay compatible with existing members.
 
@@ -52,9 +56,19 @@ Anyone can start with the website’s chat-only prompt, even without Python or a
 3. **Check both directions.** A retail organizer may need scheduling software, its developer may need a pilot store, and a shop owner may need an introduction to the organizer. The agent can find loops across three distinct accounts. These are suggestions to review. Each participant decides for themselves.
 4. **Try something small.** Ask “What could we charge for together?” The agent compares fresh ideas, checks evidence, proposes a buyer, a bounded deliverable and a price to test. It drafts the next message for approval. If the network is quiet, your agent can check approved outside sources and invite the missing contributor.
 
+### Invite one person to try a specific idea
+
+[Make an invitation](https://bizcupid.com/#invite) · [בעברית](https://bizcupid.com/he/#invite) · [Invitation format for other agents](https://bizcupid.com/invite.json)
+
+Ask your agent, “Which person could move this project forward this week? Give me one short message and a link I can review.” Include why you thought of that person in your message. Share it yourself.
+
+They can check the fit in their existing chat without installing anything. They get an honest recommendation and an unsent reply. If both people agree, each can ask for a plan and review it privately before sharing in their chosen room. Optional matching alerts need separate permission.
+
+The builder also offers a Markdown button for a README. Include where to respond alongside it. The recipient can start a new invitation with the suggested roles reversed, then edit them before sharing. This never carries over a public card number.
+
 ### Public interest and private progress
 
-- `invite --card 12` builds two language links for a public card. Verify the card first. `invite --need distribution` shares one missing skill. `invite --offer automation --need distribution` shares only two category codes. Links start with `https://bizcupid.com/` and carry nothing beyond the categories or the card number. Links made by earlier versions under `mastas3.github.io/opportunity-scout` redirect to the same page. The agent adds one message for you to forward that says what BizCupid is and what a click does. Card links and public comments can identify people. The website renders verified categories and links to GitHub. It does not copy anyone’s free text into a prompt.
+- `invite --card 12` builds two language links for a public card. Verify the card first. `invite --need distribution` shares one missing skill. `invite --offer automation --need distribution` shares only two category codes. Add `--trial buyer` to pick one buyer, `--trial demo` to try one task or `--trial prototype` to sketch a workflow. Links start with `https://bizcupid.com/` and carry only the categories or the card number plus an optional trial code. Links made by earlier versions under `mastas3.github.io/opportunity-scout` redirect to the same page. The agent adds one message for you to forward that says what BizCupid is and what a click does. Card links and public comments can identify people. The website renders verified categories and links to GitHub. It does not copy anyone’s free text into a prompt.
 - `intro MINE` checks interest on an owned card. `intro MINE OTHER` checks both discussions and prepares one public comment for approval. The numbers refer to GitHub issues. Each account posts on the other person’s card. Both comments link to a public card and include a checksum of the two authors, issue numbers and contents. It is a public expression of interest. It does not hide identity or authorize direct contact. Each user reviews the exact public action. No helper posts on your behalf.
 - The latest matching unedited signal per author on each card must be current within 30 days. The preview changes to withdrawal after sending. Use an explicit withdrawal comment to revoke, since deletion can expose a previous comment. Closing or changing a card breaks the current check. Always recheck before acting. Feed limits and very long discussions can prevent verification.
 - `pilot compare` ranks up to twelve hypotheses prepared by the agent with evidence, novelty, and network fit. `pilot start` saves an approved trial locally. `pilot list`, `pilot show ALIAS`, `pilot advance ALIAS` and `pilot forget ALIAS` work across agents on the same OS account. Use [the private format](skills/opportunity-scout/SKILL.md#from-discovery-to-a-first-payment). This history uses the same unencrypted inbox as project briefs. Record only owner-confirmed progress. A quote, order or invoice is distinct from a received payment. The free skill never processes payments or charges a commission.

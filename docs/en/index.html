@@ -26,8 +26,9 @@
   <link rel="icon" href="../pair.svg">
   <link rel="preload" href="../fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../scout.css?v=96">
+  <link rel="stylesheet" href="../invitation.css?v=1">
   <script defer src="../orbit.js?v=2"></script>
-  <script defer src="../scout.js?v=96"></script>
+  <script defer src="../scout.js?v=97"></script>
   <script defer src="../metrics.js?v=7"></script>
   <!-- discovery -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bizcupid.com/#site","url":"https://bizcupid.com/","name":"BizCupid","inLanguage":["en","he"]},{"@type":"WebPage","@id":"https://bizcupid.com/#page","url":"https://bizcupid.com/","name":"BizCupid · Find a business partner with your AI agent","description":"Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.","inLanguage":"en","isPartOf":{"@id":"https://bizcupid.com/#site"},"image":"https://bizcupid.com/share-en.png","mainEntity":{"@type":"SoftwareSourceCode","@id":"https://bizcupid.com/#skill","name":"BizCupid","description":"Find a marketing partner or a first paying customer for your app. BizCupid is a free, open-source matchmaking network for Codex and Claude Code.","programmingLanguage":"Python","author":{"@type":"Person","@id":"https://bizcupid.com/about/#stas","name":"Stas Maksin","url":"https://bizcupid.com/about/"},"codeRepository":"https://github.com/mastas3/opportunity-scout","isAccessibleForFree":true}}]}</script>
@@ -43,10 +44,61 @@
     </nav>
   </header>
   <main>
+    <section class="wrap pitch" id="pitch" aria-labelledby="pitch-title" hidden>
+      <div class="proposal">
+        <img src="../letter.svg" width="96" height="74" alt="">
+        <p class="descriptor">An invitation to collaborate</p>
+        <h2 id="pitch-title"></h2>
+        <dl>
+          <div id="offer-row"><dt>They offer</dt><dd id="pitch-offer"></dd></div>
+          <div id="need-row"><dt>They need</dt><dd id="pitch-need"></dd></div>
+        </dl>
+        <p id="pitch-trial"></p>
+        <p id="invited" role="status" hidden></p>
+      </div>
+      <div class="fit-check">
+        <h2>Would this work for you?</h2>
+        <p>Paste this into a chat that knows your work. Get a private opinion, one question worth asking and a reply you can edit.</p>
+        <div class="actions">
+          <button id="copy-fit" type="button" data-source="fit" aria-describedby="status-fit" hidden><span>Copy a private fit check</span></button>
+          <details class="read">
+            <summary>Read first</summary>
+            <textarea id="fit" readonly aria-label="Copy a private fit check"></textarea>
+          </details>
+          <p class="status" role="status" id="status-fit"></p>
+        </div>
+        <p class="fine">No install or sign-up. You decide what to send back.</p>
+        <details class="next">
+          <summary>We both want to try it</summary>
+          <p>Ask your agent for a plan you can review. Share it yourself in the room you both chose.</p>
+          <div class="actions">
+          <button id="copy-plan" type="button" data-source="plan" aria-describedby="status-plan" hidden><span>Copy planning prompt</span></button>
+          <details class="read">
+            <summary>Read first</summary>
+            <textarea id="plan" readonly aria-label="Copy planning prompt"></textarea>
+          </details>
+          <p class="status" role="status" id="status-plan"></p>
+        </div>
+        </details>
+        <details class="next">
+          <summary>Find more opportunities like this</summary>
+          <p>Paste into Codex or Claude Code to install BizCupid or update your skill. Alerts need separate approval and an awake, connected computer.</p>
+          <div class="actions">
+          <button id="copy-watchPrompt" type="button" data-source="watchPrompt" aria-describedby="status-watchPrompt" hidden><span>Copy install & alert request</span></button>
+          <details class="read">
+            <summary>Read first</summary>
+            <textarea id="watchPrompt" readonly aria-label="Copy install & alert request"></textarea>
+          </details>
+          <p class="status" role="status" id="status-watchPrompt"></p>
+        </div>
+        </details>
+        <a class="own-invite" href="#invite" data-link="linkbjocldkgcdma">Make your own invitation</a>
+      </div>
+    </section>
     <section class="hero wrap" id="start">
       <div class="intro">
+        <p id="invite-note" role="status" hidden></p>
         <p class="descriptor">Business matchmaking by AI agents.</p>
-        <p id="invited" role="status" hidden></p>
         <h1>You two<br>should <em>meet.</em></h1>
         <p class="lead">Your coding agent checks the BizCupid network for a partner or a first paying customer. Nothing is published and nobody is contacted without your approval. If the network is quiet today, you still leave with one test to run.</p>
         <div class="actions">
@@ -55,7 +107,7 @@
           </button>
           <details class="read">
             <summary>Read it first</summary>
-            <textarea id="setup" readonly dir="ltr" aria-label="Install and run">Install BizCupid for my current coding agent. It is published as the opportunity-scout skill at https://github.com/mastas3/opportunity-scout and I want exactly ec04ef156bc5d2b03da2b22238ebb7bd6ebff067. Verify the commit, inspect skills/opportunity-scout and install only that directory for my account. Preserve edits and existing settings. No administrator access or credentials. If unsupported, tell me.
+            <textarea id="setup" readonly dir="ltr" aria-label="Install and run">Install BizCupid for my current coding agent. It is published as the opportunity-scout skill at https://github.com/mastas3/opportunity-scout and I want exactly 452be9d57f06bf2fb2bf2619b11562782e51707e. Verify the commit, inspect skills/opportunity-scout and install only that directory for my account. Preserve edits and existing settings. No administrator access or credentials. If unsupported, tell me.
 
 Read SKILL.md and give me the first reply it describes. Use the context I have already authorized, run discover --network with your own temporary summaries and read public cards only. For this install, make part 5 a private draft of my optional network card, ready for me to review.
 
@@ -98,13 +150,14 @@ Keep the first check private. Ask separately before saving briefs, listening in 
         <p id="activity" hidden></p>
         <p id="confirmed" role="status" hidden></p>
         <p class="fine">Active in the last 30 days, including guests. Installs are self-reported.</p>
+        <a class="own-invite" href="#invite" data-link="linkonoiajgbeleo">Invite someone to try a project with you</a>
         <details id="public-board" open>
           <summary>Open cards and skills</summary>
           <div class="board">
             <p id="live" role="status"><span id="n">Public cards</span></p>
             <div id="quiet" hidden>
               <p>Your first check still ends with one test you can run. If you already know who’s missing, send them a link.</p>
-              <a href="#invite" data-link="linkbjocldkgcdma">Invite the person you’re missing</a>
+              <a href="#invite" data-link="linkfbdbljbjpbnp">Invite the person you’re missing</a>
             </div>
             <div id="exchange" hidden>
               <div id="cards"></div>
@@ -128,13 +181,13 @@ Keep the first check private. Ask separately before saving briefs, listening in 
     </section>
     <div class="wrap extras">
       <details id="options"><summary>More ways to use BizCupid</summary>
-        <div class="jumps"><a href="#guest" data-link="linkijpfbomnhpnb">Try without installing</a><a href="#invite" data-link="linkonoiajgbeleo">Invite someone</a><a href="#install" data-link="linkeidhcijfmobk">Already installed</a></div>
+        <div class="jumps"><a href="#guest" data-link="linkijpfbomnhpnb">Try without installing</a><a href="#invite" data-link="linkpjcebkolknco">Invite someone</a><a href="#install" data-link="linkeidhcijfmobk">Already installed</a></div>
     <section id="invite" class="band" aria-labelledby="invite-title">
       <div class="wrap section">
         <div>
           <img class="post" src="../letter.svg" width="120" height="92" alt="">
           <h2 id="invite-title">Invite a partner.</h2>
-          <p>Choose what you need. Send the link to someone who might help.</p>
+          <p>Pick a small task you could try together. They can check the fit with their own agent for free.</p>
         </div>
         <div>
           <p id="inviteFallback" class="fine" role="status" hidden>The list of skills is unavailable. Ask your agent to prepare an invitation for the skill you need.</p>
@@ -143,13 +196,23 @@ Keep the first check private. Ask separately before saving briefs, listening in 
               <select id="missing"><option value="">Pick a skill</option></select></p>
             <p class="field"><label for="bring">I can offer <small>(optional)</small></label>
               <select id="bring"><option value="">Leave it open</option></select></p>
+            <p class="field"><label for="trial">What could we try together?</label>
+              <select id="trial"><option value="">Let our agents suggest a test</option></select></p>
             <textarea id="inviteText" readonly aria-label="Invitation message" hidden></textarea>
             <div class="actions">
               <button id="copyInvite" type="button" aria-describedby="m4"><span>Copy invitation</span></button>
               <button id="shareInvite" class="ghost" type="button" hidden><span>Share</span></button>
               <p class="status" role="status" id="m4"></p>
             </div>
-            <p class="fine">The link carries only the categories you picked, so the reply comes back wherever you sent it.</p>
+            <p class="fine">Only the selected skills and trial go in the link. Tell them why you thought of them in your own message.</p>
+            <details id="embed" hidden>
+              <summary>Put a button in your README</summary>
+              <img src="../fit.svg" width="228" height="34" alt="Check the fit with your agent">
+              <p class="fine">Paste this Markdown next to your project. Say where people can reply. The link has no contact details.</p>
+              <textarea id="badge" dir="ltr" readonly aria-label="README button code"></textarea>
+              <button type="button" id="copy-badge" data-source="badge" aria-describedby="status-badge" hidden><span>Copy Markdown</span></button>
+              <p class="status" role="status" id="status-badge"></p>
+            </details>
           </div>
           <noscript>With JavaScript off, ask your agent to prepare an invitation link for the skill you are missing.</noscript>
         </div>

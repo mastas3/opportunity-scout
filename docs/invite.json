@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "BizCupid",
+  "guide": "https://bizcupid.com/llms.txt",
+  "languages": {"en": "https://bizcupid.com/", "he": "https://bizcupid.com/he/"},
+  "categories": "https://bizcupid.com/categories.json",
+  "public_cards": {
+    "feed": "https://api.github.com/repos/mastas3/opportunity-scout/issues?state=open&sort=updated&direction=desc&per_page=100",
+    "canonical": "https://github.com/mastas3/opportunity-scout/issues/{number}",
+    "rules": "https://github.com/mastas3/opportunity-scout#how-the-network-works",
+    "max_age_days": 30,
+    "require_open_unlocked": true,
+    "exclude_pull_requests": true,
+    "require_valid_card": true,
+    "stop_if_unverified": true
+  },
+  "fragments": ["#need-{need}", "#pair-{offer}-{need}", "#card-{number}"],
+  "variables": {
+    "offer": "A category code the sender offers",
+    "need": "A category code the sender needs",
+    "number": "A public card number from 1 through 999999999"
+  },
+  "optional_suffix": "-{trial}",
+  "trials": {
+    "buyer": "Pick a prospective customer and draft one question to test demand.",
+    "demo": "Try one task with a working demo and find the first obstacle.",
+    "prototype": "Sketch one workflow to prototype by Friday."
+  },
+  "example": "https://bizcupid.com/#pair-agents-pilots-buyer",
+  "guest_check": "Evaluate both sides privately. Give one reason to try or pass, one uncertainty and an unsent reply.",
+  "sender": "Only include fixed codes in links. The sender reviews any accompanying message and chooses where to share.",
+  "automatic_actions": [],
+  "requires_install_to_check": false,
+  "requires_account_to_check": false
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="34" viewBox="0 0 228 34" role="img" aria-label="BizCupid · Check the fit with your agent">
+ <rect width="228" height="34" rx="8" fill="#103d46"/>
+ <path d="M8 17l5 5 8-11" fill="none" stroke="#faf4e6" stroke-width="3.1" stroke-linecap="round"/>
+ <path d="M18 17l5 5 8-11" fill="none" stroke="#ff995a" stroke-width="3.1" stroke-linecap="round"/>
+ <path d="M4 21l31-8m-3-1 3 1-2 3" stroke="#fffdf6" stroke-width="1.2" fill="none"/>
+ <text x="41" y="21.8" font-family="Verdana,Arial,sans-serif" font-size="12.5" font-weight="bold" fill="#fffdf6" textLength="175" lengthAdjust="spacingAndGlyphs">Check the fit with your agent</text>
+</svg>

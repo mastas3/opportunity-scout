@@ -723,7 +723,7 @@
   "linkbjocldkgcdma": {
     "area": "main",
     "destination": "/en/#invite",
-    "label": "Invite the person you’re missing",
+    "label": "Make your own invitation",
     "page": "/en/",
     "target": "f592f811041be817"
   },
@@ -2120,6 +2120,13 @@
     "page": "/",
     "target": "255d0fecfbc256e1"
   },
+  "linkfbdbljbjpbnp": {
+    "area": "main",
+    "destination": "/en/#invite",
+    "label": "Invite the person you’re missing",
+    "page": "/en/",
+    "target": "f592f811041be817"
+  },
   "linkfbkcppegehkm": {
     "area": "header",
     "destination": "/he/",
@@ -2550,7 +2557,7 @@
   "linkgaonohlnophj": {
     "area": "main",
     "destination": "/#invite",
-    "label": "Invite someone",
+    "label": "Invite someone to try a project with you",
     "page": "/",
     "target": "896fc0dac8e10b32"
   },
@@ -3408,6 +3415,13 @@
     "page": "/he/blog/accidental-invention/",
     "target": "255d0fecfbc256e1"
   },
+  "linkibabcoefkifk": {
+    "area": "main",
+    "destination": "/he/#invite",
+    "label": "להזמין את מי שחסר",
+    "page": "/he/",
+    "target": "5c3a8d45c427c3d0"
+  },
   "linkibagfjngmffj": {
     "area": "footer",
     "destination": "/he/gap/#gap",
@@ -3551,7 +3565,7 @@
   "linkiglajppghnlj": {
     "area": "main",
     "destination": "/#invite",
-    "label": "Invite the person you’re missing",
+    "label": "Make your own invitation",
     "page": "/",
     "target": "896fc0dac8e10b32"
   },
@@ -3967,6 +3981,13 @@
     "label": "English",
     "page": "/he/blog/three-agents/",
     "target": "b0f622643660639c"
+  },
+  "linkjfofjanncdpf": {
+    "area": "main",
+    "destination": "/#invite",
+    "label": "Invite the person you’re missing",
+    "page": "/",
+    "target": "896fc0dac8e10b32"
   },
   "linkjfoljbghjaab": {
     "area": "footer",
@@ -4668,6 +4689,13 @@
     "page": "/blog/",
     "target": "5aa768608d2182de"
   },
+  "linkklmdplhheine": {
+    "area": "main",
+    "destination": "/he/#invite",
+    "label": "הזמנת שותף",
+    "page": "/he/",
+    "target": "5c3a8d45c427c3d0"
+  },
   "linkkmfkbchpehmc": {
     "area": "footer",
     "destination": "/gap/#gap",
@@ -5322,7 +5350,7 @@
   "linkmdmmnjeoimil": {
     "area": "main",
     "destination": "/he/#invite",
-    "label": "הזמנת שותף",
+    "label": "להזמין מישהו לניסוי משותף",
     "page": "/he/",
     "target": "5c3a8d45c427c3d0"
   },
@@ -5896,7 +5924,7 @@
   "linknjlbljimkaem": {
     "area": "main",
     "destination": "/he/#invite",
-    "label": "להזמין את מי שחסר",
+    "label": "להכין הזמנה משלך",
     "page": "/he/",
     "target": "5c3a8d45c427c3d0"
   },
@@ -6011,6 +6039,13 @@
     "label": "איך GAP עובד",
     "page": "/he/blog/time-saved/",
     "target": "ed9e884e015aca1b"
+  },
+  "linknokldjdegakc": {
+    "area": "main",
+    "destination": "/#invite",
+    "label": "Invite someone",
+    "page": "/",
+    "target": "896fc0dac8e10b32"
   },
   "linknooaojddfoaf": {
     "area": "article",
@@ -6344,7 +6379,7 @@
   "linkonoiajgbeleo": {
     "area": "main",
     "destination": "/en/#invite",
-    "label": "Invite someone",
+    "label": "Invite someone to try a project with you",
     "page": "/en/",
     "target": "f592f811041be817"
   },
@@ -6655,6 +6690,13 @@
     "label": "The Space Between",
     "page": "/blog/empty-network/",
     "target": "847f56a60fe5bc27"
+  },
+  "linkpjcebkolknco": {
+    "area": "main",
+    "destination": "/en/#invite",
+    "label": "Invite someone",
+    "page": "/en/",
+    "target": "f592f811041be817"
   },
   "linkpjijbphhdpch": {
     "area": "footer",

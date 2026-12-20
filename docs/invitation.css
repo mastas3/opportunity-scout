@@ -1,0 +1,44 @@
+/* One invitation, two audiences. Only an explicit copy takes a draft out of the page. */
+.pitch{display:grid;gap:25px;align-items:center;padding:28px 0 32px;border-bottom:1.5px solid var(--ink)}
+.pitch>*{min-width:0}
+.proposal{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:clamp(18px,3vw,42px);box-shadow:calc(5px*var(--dx)) 6px 0 var(--teal)}
+.proposal>img{position:absolute;inset-inline-end:4%;top:8px;width:clamp(52px,11vw,96px);height:auto}
+.proposal .descriptor{min-height:32px;padding-inline-end:22%;margin-bottom:16px;font-size:.82em}
+.proposal h2{color:var(--teal-deep);max-width:16ch;line-height:1.02}
+.proposal dl{margin:20px 0 14px;padding-block:13px;border-block:1.5px dashed var(--rule);font-size:.97em}
+.proposal dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.proposal dt{color:var(--muted);font-size:.91em;flex:none}
+.proposal dd{text-align:end;font-weight:700}
+#invited{margin:14px 0 0;padding:0;border:0;background:none;color:var(--muted);font-size:.83em;font-weight:500}
+#invited a{color:var(--teal);font-weight:700}
+#invite-note{border-inline-start:4px solid var(--burnt);background:var(--burnt-tint);padding:10px 14px;margin-bottom:14px}
+.fit-check>p,.next>p{margin-block:12px 16px;max-width:42ch}
+.fit-check .next{border-top:1px solid var(--rule)}
+.next>summary{width:100%;justify-content:space-between;color:var(--teal-deep);text-decoration:none;font-size:.96em;padding-block:6px}
+.fit-check .actions{gap:4px 16px}
+#copy-fit{box-shadow:calc(3px*var(--dx)) 3px 0 var(--burnt);margin-bottom:5px}
+.own-invite{font-size:.91em;font-weight:700;color:var(--burnt-ink);text-underline-offset:4px}
+#embed img{display:block;max-width:100%;height:auto;margin-block:5px 12px}
+#badge{height:7em;min-height:0;margin-bottom:12px}
+#inviter{grid-template-columns:minmax(0,1fr)}
+#inviter>*{min-width:0}
+#inviteText{height:12em}
+@media(min-width:790px){
+  .pitch{grid-template-columns:1fr 1fr;gap:8%;padding-block:clamp(42px,6vw,88px)}
+  .proposal{rotate:calc(-1deg*var(--dx))}
+  .proposal .descriptor{min-height:44px;padding-inline-end:25%}
+  .proposal>img{width:min(22%,102px)}
+  .fit-check h2{max-width:16ch}
+}
+@media(max-width:480px){
+  .pitch{padding-top:15px;gap:24px}
+  .pitch h2{font-size:clamp(28px,8vw,36px)}
+  .proposal .descriptor{margin-bottom:6px}
+  .proposal dl{margin:12px 0 10px;padding-block:8px}
+  .proposal dd,.proposal dt{font-size:.91em}
+  #pitch-trial,.fit-check>p:not(.fine){font-size:.97em;line-height:1.36}
+  #invited,.fit-check>p{margin-block:8px}
+  .fit-check .actions{column-gap:12px}
+  #copy-fit{font-size:16px;padding-inline:16px;min-height:48px}
+  :root[dir=rtl] #copy-fit{font-size:18px}
+}
