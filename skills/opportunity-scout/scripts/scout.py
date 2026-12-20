@@ -984,10 +984,15 @@ MARKER = re.compile(
 )
 
 
-def invite(offer=None, need=None, number=None):
-    """Only fixed categories or a public card number may enter an invitation."""
+TRIALS = ("buyer", "demo", "prototype")
+
+
+def invite(offer=None, need=None, number=None, trial=None):
+    """Only fixed categories, a public card number and a fixed trial may enter an invitation."""
+    if trial is not None and (type(trial) is not str or trial not in TRIALS):
+        raise ValueError("Choose buyer, demo or prototype as the trial.")
     if number is not None:
-        if offer or need or type(number) is not int or not 0 < number < 10**9:
+        if offer is not None or need is not None or type(number) is not int or not 0 < number < 10**9:
             raise ValueError("Use one public card number.")
         fragment = "#card-" + str(number)
     elif offer is None and need in CATALOG:
@@ -996,6 +1001,8 @@ def invite(offer=None, need=None, number=None):
         fragment = "#pair-" + offer + "-" + need
     else:
         raise ValueError("Choose a need, optionally with an offer, or pass --card.")
+    if trial is not None:
+        fragment += "-" + trial
     return {"en": SITE + fragment, "he": SITE + "he/" + fragment}
 
 
@@ -2101,6 +2108,7 @@ def main():
     link.add_argument("--offer", choices=sorted(CATALOG))
     link.add_argument("--need", choices=sorted(CATALOG))
     link.add_argument("--card", type=int)
+    link.add_argument("--trial", choices=TRIALS)
     intro = commands.add_parser("intro")
     intro.add_argument("mine", type=int)
     intro.add_argument("other", type=int, nargs="?")
@@ -2139,7 +2147,7 @@ def main():
                 db, args.topic, args.source, args.offer, args.need, args.my_id
             )
         elif cmd == "invite":
-            result = invite(args.offer, args.need, args.card)
+            result = invite(args.offer, args.need, args.card, args.trial)
         elif cmd == "intro":
             result = introduction(db, args.mine, args.other)
         elif cmd == "pilot":
